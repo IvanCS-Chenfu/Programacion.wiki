@@ -1,13 +1,9 @@
 # Programación
 
-Wiki dedicada a lenguajes, herramientas y fundamentos de programación.
+Wiki dedicada a lenguajes, fundamentos y herramientas de programación.
 
 ## Lenguajes
 
-- [C++ — curso completo de cero a avanzado](https://github.com/IvanCS-Chenfu/Programacion/wiki/C%2B%2B)
+- [C++ — curso completo de cero a avanzado](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
 
-## Filosofía
-
-Cada lenguaje tendrá su propia hoja lógica, dividida en varias páginas físicas cuando sea necesario, y sus códigos/recursos vivirán en el repositorio [Programacion](https://github.com/IvanCS-Chenfu/Programacion).
-
-> Actualmente la hoja completa preparada es **C++**.
+El código, imágenes y vídeos de la hoja C++ se almacenarán en el repositorio [Programacion](https://github.com/IvanCS-Chenfu/Programacion).

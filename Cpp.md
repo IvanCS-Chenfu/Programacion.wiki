@@ -2,10 +2,7 @@
 
 # C++
 
-> Hoja explicativa de la subwiki **Programación** dedicada al lenguaje C++, desde sus fundamentos hasta conceptos de C++ moderno y su aplicación en robótica, ROS 2, visión artificial, cálculo numérico y software de alto rendimiento.
-
-> **Estado de la hoja:** Primera versión estructural y didáctica  
-> **Objetivo actual:** establecer una base completa de C++ que pueda ampliarse progresivamente con códigos, imágenes, vídeos, ejercicios y proyectos almacenados en el repositorio `Programacion`.
+> Curso completo de **C++ desde cero hasta nivel avanzado**, diseñado como base de programación para el resto de repositorios y wikis del proyecto.
 
 ---
 
@@ -14,43 +11,27 @@
 | Campo | Información |
 |---|---|
 | Disciplina | Programación |
-| Hoja | C++ |
-| Nivel | Básico → Intermedio → Avanzado |
-| Requisitos | Lógica de programación básica recomendada, pero no obligatoria |
-| Herramientas | GCC / Clang / MSVC, CMake, GDB / LLDB, Git |
 | Lenguaje | C++ |
-| Paradigmas | Procedimental, orientación a objetos, programación genérica, programación funcional |
-| Aplicaciones | Robótica, ROS 2, visión artificial, simulación, sistemas embebidos, videojuegos, algoritmos, cálculo científico |
-| Proyecto relacionado | ROS 2, OpenCV, Gazebo, SLAM, Robot Manipulador |
-| Código del repositorio | `cpp/` — pendiente de crear |
-| Estado de imágenes | TODO |
-| Estado de vídeos | TODO |
+| Nivel | Cero → Básico → Intermedio → Avanzado |
+| Estándar principal | C++20 |
+| Sistema principal | Ubuntu/Linux |
+| Compilador principal | GCC/G++ |
+| Build system | CMake |
+| Testing | GoogleTest + CTest |
+| Debugging | GDB, sanitizers, Valgrind |
+| Biblioteca estándar | STL, ranges, utilities, filesystem, chrono, etc. |
+| Biblioteca externa tratada | Eigen |
+| Otras disciplinas | Se enlazan, pero no se duplican ROS 2, OpenCV, concurrencia ni teoría de algoritmos |
 
 ---
 
-## 🧭 Antes de leer esta página
+## 🧭 Antes de leer esta hoja
 
-No es obligatorio conocer previamente otro lenguaje de programación.
+No se presupone experiencia previa programando. La progresión comienza explicando qué es un programa, cómo se construye un ejecutable y cómo C++ representa tipos y objetos.
 
-Sin embargo, resultará útil tener presentes conceptos generales como:
+La referencia principal es **C++20**. Las construcciones históricas se explican cuando son necesarias para comprender código existente o el modelo del lenguaje, pero la forma recomendada será la idiomática de C++ moderno.
 
-- qué es un algoritmo;
-- qué es una variable;
-- qué significa ejecutar una instrucción;
-- operaciones matemáticas básicas;
-- lógica booleana;
-- manejo básico de una terminal.
-
-C++ será especialmente importante en otras áreas del proyecto porque aparece con frecuencia en:
-
-- ROS 2;
-- control de robots;
-- SLAM;
-- OpenCV;
-- procesamiento de sensores;
-- simuladores;
-- sistemas embebidos;
-- aplicaciones donde el rendimiento y el control de recursos son importantes.
+Los ejemplos completos, imágenes y vídeos se crearán posteriormente en el repositorio `Programacion`. Cuando un recurso sea necesario, el subapartado ya describe **qué deberá mostrar** y **dónde se almacenará**, sin inventar enlaces a archivos todavía inexistentes.
 
 ---
 
@@ -58,3459 +39,3134 @@ C++ será especialmente importante en otras áreas del proyecto porque aparece c
 
 ## 📑 Índice general
 
-1. **Introducción a C++ y al proceso de compilación**
-   - [1.1. Qué es C++](#1-1-que-es-cpp)
-   - [1.2. Primer programa: Hola mundo](#1-2-primer-programa)
-   - [1.3. Estructura básica de un programa](#1-3-estructura-programa)
-   - [1.4. Compilación, enlazado y ejecución](#1-4-compilacion)
-   - [1.5. Archivos de cabecera e `#include`](#1-5-includes)
-   - [1.6. Espacios de nombres](#1-6-namespaces)
-
-2. **Fundamentos del lenguaje**
-   - [2.1. Variables y tipos de datos](#2-1-variables)
-   - [2.2. `const`, `constexpr` y `auto`](#2-2-const-auto)
-   - [2.3. Operadores](#2-3-operadores)
-   - [2.4. Entrada y salida](#2-4-entrada-salida)
-   - [2.5. Conversiones de tipos](#2-5-conversiones)
-   - [2.6. Enumeraciones](#2-6-enum)
-   - [2.7. `struct`](#2-7-struct)
-
-3. **Control de flujo y funciones**
-   - [3.1. Condicionales](#3-1-condicionales)
-   - [3.2. Bucles](#3-2-bucles)
-   - [3.3. Funciones](#3-3-funciones)
-   - [3.4. Paso por valor y referencia](#3-4-parametros)
-   - [3.5. Sobrecarga de funciones](#3-5-sobrecarga)
-   - [3.6. Ámbito y tiempo de vida](#3-6-ambito)
-
-4. **Memoria, referencias y punteros**
-   - [4.1. Direcciones de memoria](#4-1-memoria)
-   - [4.2. Referencias](#4-2-referencias)
-   - [4.3. Punteros](#4-3-punteros)
-   - [4.4. Stack y heap](#4-4-stack-heap)
-   - [4.5. Memoria dinámica](#4-5-memoria-dinamica)
-   - [4.6. RAII](#4-6-raii)
-   - [4.7. Smart pointers](#4-7-smart-pointers)
-
-5. **Contenedores y Standard Library**
-   - [5.1. Arrays](#5-1-arrays)
-   - [5.2. `std::array`](#5-2-std-array)
-   - [5.3. `std::vector`](#5-3-vector)
-   - [5.4. `std::string`](#5-4-string)
-   - [5.5. Mapas y conjuntos](#5-5-mapas)
-   - [5.6. Pilas, colas y `deque`](#5-6-colas)
-   - [5.7. Iteradores](#5-7-iteradores)
-   - [5.8. Algoritmos de la STL](#5-8-algoritmos)
-
-6. **Programación orientada a objetos**
-   - [6.1. Clases y objetos](#6-1-clases)
-   - [6.2. Encapsulación](#6-2-encapsulacion)
-   - [6.3. Constructores y destructores](#6-3-constructores)
-   - [6.4. Herencia](#6-4-herencia)
-   - [6.5. Polimorfismo](#6-5-polimorfismo)
-   - [6.6. Clases abstractas](#6-6-abstractas)
-   - [6.7. Composición frente a herencia](#6-7-composicion)
-
-7. **C++ moderno y programación genérica**
-   - [7.1. Templates](#7-1-templates)
-   - [7.2. Lambdas](#7-2-lambdas)
-   - [7.3. Semántica de copia y movimiento](#7-3-move)
-   - [7.4. `std::optional` y `std::variant`](#7-4-optional)
-   - [7.5. Deducción de tipos](#7-5-deduccion)
-   - [7.6. Principios de C++ moderno](#7-6-cpp-moderno)
-
-8. **Errores, concurrencia y rendimiento**
-   - [8.1. Errores de compilación, enlazado y ejecución](#8-1-errores)
-   - [8.2. Excepciones](#8-2-excepciones)
-   - [8.3. Comportamiento indefinido](#8-3-ub)
-   - [8.4. Threads](#8-4-threads)
-   - [8.5. Mutex y condiciones de carrera](#8-5-mutex)
-   - [8.6. Variables atómicas](#8-6-atomic)
-   - [8.7. Rendimiento y optimización](#8-7-rendimiento)
-
-9. **Organización de proyectos C++**
-   - [9.1. Separación `.hpp` / `.cpp`](#9-1-hpp-cpp)
-   - [9.2. Proyectos con varios archivos](#9-2-varios-archivos)
-   - [9.3. CMake](#9-3-cmake)
-   - [9.4. Bibliotecas](#9-4-bibliotecas)
-   - [9.5. Debugging](#9-5-debugging)
-   - [9.6. Testing](#9-6-testing)
-
-10. **C++ aplicado a robótica**
-   - [10.1. Por qué se utiliza C++ en robótica](#10-1-robotica)
-   - [10.2. C++ y ROS 2](#10-2-ros2)
-   - [10.3. C++ y Eigen](#10-3-eigen)
-   - [10.4. C++ y OpenCV](#10-4-opencv)
-   - [10.5. Diseño de software robótico](#10-5-diseno-robotico)
-   - [10.6. Ejemplo conceptual de un robot](#10-6-ejemplo-robot)
-
-11. **Ejercicios, códigos y conexiones**
-   - [11.1. Ejercicios progresivos](#11-1-ejercicios)
-   - [11.2. Proyecto final](#11-2-proyecto)
-   - [11.3. Tabla de códigos](#11-3-codigos)
-   - [11.4. Errores frecuentes](#11-4-errores)
-   - [11.5. Resumen rápido](#11-5-resumen)
-   - [11.6. Conexiones con otras hojas](#11-6-conexiones)
+1. **[Programar, C++ y el proceso de construcción](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-programar-cpp-y-el-proceso-de-construccion)**
+   - [1.1. Qué significa programar](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-que-significa-programar)
+   - [1.2. Qué es C++ y qué problemas resuelve](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-que-es-cpp-y-que-problemas-resuelve)
+   - [1.3. Historia y estándares de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-historia-y-estandares-de-cpp)
+   - [1.4. Preparar Ubuntu: GCC, G++ y herramientas básicas](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-preparar-ubuntu-gcc-g-y-herramientas-basicas)
+   - [1.5. Primer programa y función main](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-5-primer-programa-y-funcion-main)
+   - [1.6. De .cpp a ejecutable: preprocesado, compilación y enlazado](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-de-cpp-a-ejecutable-preprocesado-compilacion-y-enlazado)
+   - [1.7. Comentarios, formato y legibilidad](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-7-comentarios-formato-y-legibilidad)
+2. **[Objetos, tipos, variables, expresiones y entrada/salida](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-objetos-tipos-variables-expresiones-y-entrada-salida)**
+   - [2.1. Objeto, valor, tipo y variable](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-1-objeto-valor-tipo-y-variable)
+   - [2.2. Tipos fundamentales](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-tipos-fundamentales)
+   - [2.3. Declaración, definición e inicialización](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-3-declaracion-definicion-e-inicializacion)
+   - [2.4. Literales y sufijos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-4-literales-y-sufijos)
+   - [2.5. const, constexpr, consteval y constinit](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-const-constexpr-consteval-y-constinit)
+   - [2.6. auto, decltype y deducción de tipos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-6-auto-decltype-y-deduccion-de-tipos)
+   - [2.7. Operadores, precedencia y cortocircuito](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-7-operadores-precedencia-y-cortocircuito)
+   - [2.8. Conversiones y casts](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-8-conversiones-y-casts)
+   - [2.9. Entrada, salida y std::string](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-entrada-salida-y-std-string)
+   - [2.10. Enumeraciones, enum class y alias de tipo](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-enumeraciones-enum-class-y-alias-de-tipo)
+3. **[Control de flujo, ámbito y decisiones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-control-de-flujo-ambito-y-decisiones)**
+   - [3.1. if, else y condiciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-1-if-else-y-condiciones)
+   - [3.2. switch y estados discretos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-2-switch-y-estados-discretos)
+   - [3.3. for, while y do-while](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-3-for-while-y-do-while)
+   - [3.4. range-for, break y continue](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-4-range-for-break-y-continue)
+   - [3.5. Ámbito de bloque y vida local](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-5-ambito-de-bloque-y-vida-local)
+4. **[Funciones, interfaces y descomposición del programa](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-funciones-interfaces-y-descomposicion-del-programa)**
+   - [4.1. Declarar, definir y llamar funciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-1-declarar-definir-y-llamar-funciones)
+   - [4.2. Parámetros por valor](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-2-parametros-por-valor)
+   - [4.3. Referencias y const reference como parámetros](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-3-referencias-y-const-reference-como-parametros)
+   - [4.4. Valores de retorno y múltiples resultados](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-4-valores-de-retorno-y-multiples-resultados)
+   - [4.5. Sobrecarga y argumentos por defecto](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-5-sobrecarga-y-argumentos-por-defecto)
+   - [4.6. Funciones inline, constexpr y noexcept](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-6-funciones-inline-constexpr-y-noexcept)
+   - [4.7. Punteros a función, lambdas y std::function](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-7-punteros-a-funcion-lambdas-y-std-function)
+   - [4.8. Recursión](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-8-recursion)
+5. **[Referencias, punteros, arrays y tiempo de vida](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-referencias-punteros-arrays-y-tiempo-de-vida)**
+   - [5.1. Direcciones, referencias y alias](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-1-direcciones-referencias-y-alias)
+   - [5.2. Punteros y nullptr](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-2-punteros-y-nullptr)
+   - [5.3. Arrays nativos y aritmética de punteros](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-3-arrays-nativos-y-aritmetica-de-punteros)
+   - [5.4. std::array, std::vector y std::span como alternativas modernas](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-4-std-array-std-vector-y-std-span-como-alternativas-modernas)
+   - [5.5. Duración de almacenamiento](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-5-duracion-de-almacenamiento)
+   - [5.6. Tiempo de vida y referencias colgantes](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-6-tiempo-de-vida-y-referencias-colgantes)
+   - [5.7. new/delete y por qué no son el estilo por defecto](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-7-new-delete-y-por-que-no-son-el-estilo-por-defecto)
+   - [5.8. Memoria contigua, sizeof y alignof](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-8-memoria-contigua-sizeof-y-alignof)
+   - [5.9. Modelo mental de ownership](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-9-modelo-mental-de-ownership)
+6. **[Clases, objetos y diseño orientado a objetos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-clases-objetos-y-diseno-orientado-a-objetos)**
+   - [6.1. class, struct, miembros y encapsulación](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-1-class-struct-miembros-y-encapsulacion)
+   - [6.2. Constructores y listas de inicialización](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-2-constructores-y-listas-de-inicializacion)
+   - [6.3. Destructores y RAII dentro de una clase](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-3-destructores-y-raii-dentro-de-una-clase)
+   - [6.4. this, métodos const, static y friend](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-4-this-metodos-const-static-y-friend)
+   - [6.5. Sobrecarga de operadores](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-5-sobrecarga-de-operadores)
+   - [6.6. Herencia y relación is-a](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-6-herencia-y-relacion-is-a)
+   - [6.7. Polimorfismo dinámico y funciones virtuales](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-7-polimorfismo-dinamico-y-funciones-virtuales)
+   - [6.8. Object slicing y copias a través de la base](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-8-object-slicing-y-copias-a-traves-de-la-base)
+   - [6.9. Herencia múltiple, interfaces y virtual inheritance](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-9-herencia-multiple-interfaces-y-virtual-inheritance)
+   - [6.10. Composición, dependencia y diseño de tipos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-10-composicion-dependencia-y-diseno-de-tipos)
+   - [6.11. PImpl, ocultación de implementación y estabilidad de interfaces](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-11-pimpl-ocultacion-de-implementacion-y-estabilidad-de-interfaces)
+7. **[Copy/move, RAII y gestión moderna de recursos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-copy-move-raii-y-gestion-moderna-de-recursos)**
+   - [7.1. Special member functions y Rule of Zero/Three/Five](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-1-special-member-functions-y-rule-of-zero-three-five)
+   - [7.2. Semántica de copia](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-2-semantica-de-copia)
+   - [7.3. Semántica de movimiento](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-3-semantica-de-movimiento)
+   - [7.4. RAII más allá de memoria](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-4-raii-mas-alla-de-memoria)
+   - [7.5. std::unique_ptr](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-5-std-unique-ptr)
+   - [7.6. std::shared_ptr y std::weak_ptr](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-6-std-shared-ptr-y-std-weak-ptr)
+   - [7.7. Exception safety y recursos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-7-exception-safety-y-recursos)
+8. **[Biblioteca estándar: contenedores, utilidades y vocabulario](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-biblioteca-estandar-contenedores-utilidades-y-vocabulario)**
+   - [8.1. std::string y std::string_view](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-1-std-string-y-std-string-view)
+   - [8.2. std::array y std::vector](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-2-std-array-y-std-vector)
+   - [8.3. deque, list y forward_list](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-3-deque-list-y-forward-list)
+   - [8.4. map, unordered_map, set y unordered_set](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-4-map-unordered-map-set-y-unordered-set)
+   - [8.5. stack, queue y priority_queue](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-5-stack-queue-y-priority-queue)
+   - [8.6. pair, tuple y structured bindings](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-6-pair-tuple-y-structured-bindings)
+   - [8.7. optional, variant y any](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-7-optional-variant-y-any)
+   - [8.8. chrono, filesystem y random](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-8-chrono-filesystem-y-random)
+   - [8.9. numeric, limits, bitset y utilidades numéricas](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-9-numeric-limits-bitset-y-utilidades-numericas)
+   - [8.10. Vistas no propietarias y lifetime](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-10-vistas-no-propietarias-y-lifetime)
+   - [8.11. Ficheros, streams y formateo](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-11-ficheros-streams-y-formateo)
+9. **[Iteradores, algoritmos, lambdas y ranges](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-iteradores-algoritmos-lambdas-y-ranges)**
+   - [9.1. Modelo de iteradores](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-1-modelo-de-iteradores)
+   - [9.2. Algoritmos no modificadores](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-2-algoritmos-no-modificadores)
+   - [9.3. Algoritmos modificadores y ordenación](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-3-algoritmos-modificadores-y-ordenacion)
+   - [9.4. Lambdas en profundidad](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-4-lambdas-en-profundidad)
+   - [9.5. Ranges C++20](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-5-ranges-cpp20)
+   - [9.6. Views y evaluación perezosa](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-6-views-y-evaluacion-perezosa)
+   - [9.7. Complejidad y elección de herramientas](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-7-complejidad-y-eleccion-de-herramientas)
+10. **[Templates, concepts y metaprogramación](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-templates-concepts-y-metaprogramacion)**
+   - [10.1. Function templates y class templates](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-1-function-templates-y-class-templates)
+   - [10.2. Deducción, CTAD y deduction guides](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-2-deduccion-ctad-y-deduction-guides)
+   - [10.3. Especialización y partial specialization](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-3-especializacion-y-partial-specialization)
+   - [10.4. Parameter packs y variadic templates](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-4-parameter-packs-y-variadic-templates)
+   - [10.5. Fold expressions](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-5-fold-expressions)
+   - [10.6. Type traits y programación en compilación](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-6-type-traits-y-programacion-en-compilacion)
+   - [10.7. SFINAE y std::enable_if](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-7-sfinae-y-std-enable-if)
+   - [10.8. Concepts y requires](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-8-concepts-y-requires)
+   - [10.9. Perfect forwarding y std::forward](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-9-perfect-forwarding-y-std-forward)
+   - [10.10. Metaprogramación avanzada, CRTP y técnicas de diseño](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-10-metaprogramacion-avanzada-crtp-y-tecnicas-de-diseno)
+11. **[Preprocesador, translation units, linkage y organización física](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-preprocesador-translation-units-linkage-y-organizacion-fisica)**
+   - [11.1. Preprocesador y directivas](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-1-preprocesador-y-directivas)
+   - [11.2. Headers, include guards y pragma once](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-2-headers-include-guards-y-pragma-once)
+   - [11.3. Translation units](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-3-translation-units)
+   - [11.4. Declaración, definición y ODR](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-4-declaracion-definicion-y-odr)
+   - [11.5. Linkage: internal, external y nombres](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-5-linkage-internal-external-y-nombres)
+   - [11.6. Namespaces y ADL](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-6-namespaces-y-adl)
+   - [11.7. Separar .hpp y .cpp](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-7-separar-hpp-y-cpp)
+   - [11.8. Bibliotecas estáticas, compartidas y ABI](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-8-bibliotecas-estaticas-compartidas-y-abi)
+   - [11.9. Modules C++20](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-9-modules-cpp20)
+12. **[Errores, excepciones, contratos y comportamiento indefinido](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-errores-excepciones-contratos-y-comportamiento-indefinido)**
+   - [12.1. Errores de compilación, linker, runtime y lógica](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-1-errores-de-compilacion-linker-runtime-y-logica)
+   - [12.2. Excepciones: throw, try y catch](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-2-excepciones-throw-try-y-catch)
+   - [12.3. noexcept y destructores](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-3-noexcept-y-destructores)
+   - [12.4. Errores esperables: optional, códigos y tipos de resultado](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-4-errores-esperables-optional-codigos-y-tipos-de-resultado)
+   - [12.5. assert y precondiciones internas](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-5-assert-y-precondiciones-internas)
+   - [12.6. Undefined, unspecified e implementation-defined](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-6-undefined-unspecified-e-implementation-defined)
+   - [12.7. Errores de memoria y sanitizers como conexión](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-7-errores-de-memoria-y-sanitizers-como-conexion)
+13. **[Modelo avanzado del lenguaje y C++20](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-modelo-avanzado-del-lenguaje-y-cpp20)**
+   - [13.1. lvalue, xvalue, prvalue y glvalue](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-1-lvalue-xvalue-prvalue-y-glvalue)
+   - [13.2. Rvalue references y reference collapsing](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-2-rvalue-references-y-reference-collapsing)
+   - [13.3. std::move, std::forward y perfect forwarding](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-3-std-move-std-forward-y-perfect-forwarding)
+   - [13.4. Temporales, lifetime extension y dangling](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-4-temporales-lifetime-extension-y-dangling)
+   - [13.5. Copy elision y RVO](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-5-copy-elision-y-rvo)
+   - [13.6. Object representation, padding y alineamiento](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-6-object-representation-padding-y-alineamiento)
+   - [13.7. Aliasing, reinterpret_cast y acceso a bytes](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-7-aliasing-reinterpret-cast-y-acceso-a-bytes)
+   - [13.8. Placement new y gestión manual de lifetime](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-8-placement-new-y-gestion-manual-de-lifetime)
+   - [13.9. constexpr avanzada y programación en compilación](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-9-constexpr-avanzada-y-programacion-en-compilacion)
+   - [13.10. Coroutines C++20](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-10-coroutines-cpp20)
+   - [13.11. Attributes y metainformación del compilador](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-11-attributes-y-metainformacion-del-compilador)
+   - [13.12. Spaceship operator <=> y comparaciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-12-spaceship-operator-y-comparaciones)
+   - [13.13. User-defined literals](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-13-user-defined-literals)
+   - [13.14. Unions, bit-fields, endianness y representación](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-14-unions-bit-fields-endianness-y-representacion)
+   - [13.15. Allocators, std::pmr y estrategias de memoria](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-15-allocators-std-pmr-y-estrategias-de-memoria)
+   - [13.16. volatile y acceso a hardware: qué garantiza y qué no](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-16-volatile-y-acceso-a-hardware-que-garantiza-y-que-no)
+14. **[Compiladores, CMake y estructura de proyectos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-compiladores-cmake-y-estructura-de-proyectos)**
+   - [14.1. Opciones de compilación útiles](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-1-opciones-de-compilacion-utiles)
+   - [14.2. Estructura src/include/tests](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-2-estructura-src-include-tests)
+   - [14.3. CMake mínimo y targets](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-3-cmake-minimo-y-targets)
+   - [14.4. Bibliotecas con add_library](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-4-bibliotecas-con-add-library)
+   - [14.5. PUBLIC, PRIVATE e INTERFACE](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-5-public-private-e-interface)
+   - [14.6. Configure, build y generators](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-6-configure-build-y-generators)
+   - [14.7. Dependencias externas](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-7-dependencias-externas)
+   - [14.8. Instalación, export y paquetes](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-8-instalacion-export-y-paquetes)
+15. **[Debugging, sanitizers, análisis estático y testing](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-debugging-sanitizers-analisis-estatico-y-testing)**
+   - [15.1. Warnings como primera línea de defensa](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-1-warnings-como-primera-linea-de-defensa)
+   - [15.2. GDB: breakpoints, step, backtrace y variables](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-2-gdb-breakpoints-step-backtrace-y-variables)
+   - [15.3. AddressSanitizer y UBSan](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-3-addresssanitizer-y-ubsan)
+   - [15.4. Valgrind como herramienta complementaria](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-4-valgrind-como-herramienta-complementaria)
+   - [15.5. clang-format y clang-tidy](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-5-clang-format-y-clang-tidy)
+   - [15.6. GoogleTest: unidades y fixtures](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-6-googletest-unidades-y-fixtures)
+   - [15.7. CTest e integración con CMake](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-7-ctest-e-integracion-con-cmake)
+   - [15.8. Diseño para testabilidad](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-8-diseno-para-testabilidad)
+16. **[Eigen y consumo de bibliotecas externas](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-eigen-y-consumo-de-bibliotecas-externas)**
+   - [16.1. Qué aporta una biblioteca externa](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-1-que-aporta-una-biblioteca-externa)
+   - [16.2. Eigen como biblioteca header-only](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-2-eigen-como-biblioteca-header-only)
+   - [16.3. Operaciones básicas con Eigen](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-3-operaciones-basicas-con-eigen)
+   - [16.4. Alineamiento, expresiones y temporales en Eigen](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-4-alineamiento-expresiones-y-temporales-en-eigen)
+   - [16.5. Integración con CMake](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-5-integracion-con-cmake)
+17. **[Rendimiento, coste y diseño eficiente](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-rendimiento-coste-y-diseno-eficiente)**
+   - [17.1. Medir antes de optimizar](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-1-medir-antes-de-optimizar)
+   - [17.2. Copias, movimientos y asignaciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-2-copias-movimientos-y-asignaciones)
+   - [17.3. Capacidad y reservas](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-3-capacidad-y-reservas)
+   - [17.4. Localidad de memoria](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-4-localidad-de-memoria)
+   - [17.5. Optimización del compilador](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-5-optimizacion-del-compilador)
+   - [17.6. Assembly como herramienta puntual](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-6-assembly-como-herramienta-puntual)
+   - [17.7. Zero-cost abstractions como objetivo de diseño](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-7-zero-cost-abstractions-como-objetivo-de-diseno)
+   - [17.8. Rendimiento frente a seguridad y mantenibilidad](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-8-rendimiento-frente-a-seguridad-y-mantenibilidad)
+18. **[Proyecto integrador, mapa de códigos y conexiones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-proyecto-integrador-mapa-de-codigos-y-conexiones)**
+   - [18.1. Proyecto final: simulador de robot 2D en C++ puro](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-1-proyecto-final-simulador-de-robot-2d-en-cpp-puro)
+   - [18.2. Arquitectura del proyecto final](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-arquitectura-del-proyecto-final)
+   - [18.3. Modelo cinemático mínimo como caso de uso](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-3-modelo-cinematico-minimo-como-caso-de-uso)
+   - [18.4. Mapa de códigos previstos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-4-mapa-de-codigos-previstos)
+   - [18.5. Mapa de imágenes y vídeos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-5-mapa-de-imagenes-y-videos)
+   - [18.6. Conexiones con otras wikis y siguientes lecturas](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-6-conexiones-con-otras-wikis-y-siguientes-lecturas)
 
 ---
 
-<a id="mapa-general"></a>
+<a id="mapa-mental-general"></a>
 
-## 🧠 Mapa general de la hoja
+## 🧠 Mapa mental general de la hoja
+
+> Este mapa está escrito con `flowchart LR` para leerse de izquierda a derecha.  
+> Cada recuadro agrupa un **apartado principal** y coloca sus subapartados en paralelo, siguiendo la misma filosofía visual de la hoja de Grafos.  
+> Los nodos utilizan **URLs absolutas** hacia `Cpp`, `Cpp-(2)`, etc., para que el visor interno de Mermaid de GitHub pueda resolver correctamente la navegación.  
+> Para verlo mejor en GitHub, abre el diagrama con el botón de ampliar y utiliza zoom/desplazamiento.  
+> Si cambia un nombre o una página física, deben actualizarse tanto el índice maestro como los enlaces `click` del Mermaid.
 
 ```mermaid
+%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    CPP([C++])
-
-    A["1. Introducción<br/>y compilación"]
-    B["2. Fundamentos<br/>del lenguaje"]
-    C["3. Control de flujo<br/>y funciones"]
-    D["4. Memoria,<br/>referencias y punteros"]
-    E["5. Contenedores<br/>y STL"]
-    F["6. Programación<br/>orientada a objetos"]
-    G["7. C++ moderno<br/>y templates"]
-    H["8. Errores, concurrencia<br/>y rendimiento"]
-    I["9. Organización<br/>de proyectos"]
-    J["10. C++ aplicado<br/>a robótica"]
-    K["11. Ejercicios,<br/>códigos y conexiones"]
-
-    CPP --> A
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
-    F --> G
-    G --> H
-    H --> I
-    I --> J
-    J --> K
-
-    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/C%2B%2B#1-introduccion-a-c-y-al-proceso-de-compilacion"
-    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/C%2B%2B#2-fundamentos-del-lenguaje"
-    click C "https://github.com/IvanCS-Chenfu/Programacion/wiki/C%2B%2B#3-control-de-flujo-y-funciones"
-    click D "https://github.com/IvanCS-Chenfu/Programacion/wiki/C%2B%2B#4-memoria-referencias-y-punteros"
-    click E "https://github.com/IvanCS-Chenfu/Programacion/wiki/C%2B%2B#5-contenedores-y-standard-library"
-    click F "https://github.com/IvanCS-Chenfu/Programacion/wiki/C%2B%2B#6-programacion-orientada-a-objetos"
-    click G "https://github.com/IvanCS-Chenfu/Programacion/wiki/C%2B%2B#7-c-moderno-y-programacion-generica"
-    click H "https://github.com/IvanCS-Chenfu/Programacion/wiki/C%2B%2B#8-errores-concurrencia-y-rendimiento"
-    click I "https://github.com/IvanCS-Chenfu/Programacion/wiki/C%2B%2B#9-organizacion-de-proyectos-c"
-    click J "https://github.com/IvanCS-Chenfu/Programacion/wiki/C%2B%2B#10-c-aplicado-a-robotica"
-    click K "https://github.com/IvanCS-Chenfu/Programacion/wiki/C%2B%2B#11-ejercicios-codigos-y-conexiones"
-```
-
-La hoja sigue una progresión intencionada:
-
-```text
-Sintaxis
-   ↓
-Control del programa
-   ↓
-Memoria
-   ↓
-Estructuras de datos
-   ↓
-Diseño de software
-   ↓
-C++ moderno
-   ↓
-Proyectos reales
-   ↓
-Robótica
+    CPP(["C++"])
+    subgraph G1["1. Programar, C++ y el proceso de construcción"]
+        direction LR
+        C1["1. Programar, C++ y el proceso de construcción"]
+        C1 --> C1_1["1.1. Qué significa programar"]
+        C1_1 --> C1_2["1.2. Qué es C++ y qué problemas resuelve"]
+        C1_2 --> C1_3["1.3. Historia y estándares de C++"]
+        C1_3 --> C1_4["1.4. Preparar Ubuntu: GCC, G++ y herramientas básicas"]
+        C1_4 --> C1_5["1.5. Primer programa y función main"]
+        C1_5 --> C1_6["1.6. De .cpp a ejecutable: preprocesado, compilación y enlazado"]
+        C1_6 --> C1_7["1.7. Comentarios, formato y legibilidad"]
+    end
+    CPP --> C1
+    subgraph G2["2. Objetos, tipos, variables, expresiones y entrada/salida"]
+        direction LR
+        C2["2. Objetos, tipos, variables, expresiones y entrada/salida"]
+        C2 --> C2_1["2.1. Objeto, valor, tipo y variable"]
+        C2_1 --> C2_2["2.2. Tipos fundamentales"]
+        C2_2 --> C2_3["2.3. Declaración, definición e inicialización"]
+        C2_3 --> C2_4["2.4. Literales y sufijos"]
+        C2_4 --> C2_5["2.5. const, constexpr, consteval y constinit"]
+        C2_5 --> C2_6["2.6. auto, decltype y deducción de tipos"]
+        C2_6 --> C2_7["2.7. Operadores, precedencia y cortocircuito"]
+        C2_7 --> C2_8["2.8. Conversiones y casts"]
+        C2_8 --> C2_9["2.9. Entrada, salida y std::string"]
+        C2_9 --> C2_10["2.10. Enumeraciones, enum class y alias de tipo"]
+    end
+    CPP --> C2
+    subgraph G3["3. Control de flujo, ámbito y decisiones"]
+        direction LR
+        C3["3. Control de flujo, ámbito y decisiones"]
+        C3 --> C3_1["3.1. if, else y condiciones"]
+        C3_1 --> C3_2["3.2. switch y estados discretos"]
+        C3_2 --> C3_3["3.3. for, while y do-while"]
+        C3_3 --> C3_4["3.4. range-for, break y continue"]
+        C3_4 --> C3_5["3.5. Ámbito de bloque y vida local"]
+    end
+    CPP --> C3
+    subgraph G4["4. Funciones, interfaces y descomposición del programa"]
+        direction LR
+        C4["4. Funciones, interfaces y descomposición del programa"]
+        C4 --> C4_1["4.1. Declarar, definir y llamar funciones"]
+        C4_1 --> C4_2["4.2. Parámetros por valor"]
+        C4_2 --> C4_3["4.3. Referencias y const reference como parámetros"]
+        C4_3 --> C4_4["4.4. Valores de retorno y múltiples resultados"]
+        C4_4 --> C4_5["4.5. Sobrecarga y argumentos por defecto"]
+        C4_5 --> C4_6["4.6. Funciones inline, constexpr y noexcept"]
+        C4_6 --> C4_7["4.7. Punteros a función, lambdas y std::function"]
+        C4_7 --> C4_8["4.8. Recursión"]
+    end
+    CPP --> C4
+    subgraph G5["5. Referencias, punteros, arrays y tiempo de vida"]
+        direction LR
+        C5["5. Referencias, punteros, arrays y tiempo de vida"]
+        C5 --> C5_1["5.1. Direcciones, referencias y alias"]
+        C5_1 --> C5_2["5.2. Punteros y nullptr"]
+        C5_2 --> C5_3["5.3. Arrays nativos y aritmética de punteros"]
+        C5_3 --> C5_4["5.4. std::array, std::vector y std::span como alternativas modernas"]
+        C5_4 --> C5_5["5.5. Duración de almacenamiento"]
+        C5_5 --> C5_6["5.6. Tiempo de vida y referencias colgantes"]
+        C5_6 --> C5_7["5.7. new/delete y por qué no son el estilo por defecto"]
+        C5_7 --> C5_8["5.8. Memoria contigua, sizeof y alignof"]
+        C5_8 --> C5_9["5.9. Modelo mental de ownership"]
+    end
+    CPP --> C5
+    subgraph G6["6. Clases, objetos y diseño orientado a objetos"]
+        direction LR
+        C6["6. Clases, objetos y diseño orientado a objetos"]
+        C6 --> C6_1["6.1. class, struct, miembros y encapsulación"]
+        C6_1 --> C6_2["6.2. Constructores y listas de inicialización"]
+        C6_2 --> C6_3["6.3. Destructores y RAII dentro de una clase"]
+        C6_3 --> C6_4["6.4. this, métodos const, static y friend"]
+        C6_4 --> C6_5["6.5. Sobrecarga de operadores"]
+        C6_5 --> C6_6["6.6. Herencia y relación is-a"]
+        C6_6 --> C6_7["6.7. Polimorfismo dinámico y funciones virtuales"]
+        C6_7 --> C6_8["6.8. Object slicing y copias a través de la base"]
+        C6_8 --> C6_9["6.9. Herencia múltiple, interfaces y virtual inheritance"]
+        C6_9 --> C6_10["6.10. Composición, dependencia y diseño de tipos"]
+        C6_10 --> C6_11["6.11. PImpl, ocultación de implementación y estabilidad de interfaces"]
+    end
+    CPP --> C6
+    subgraph G7["7. Copy/move, RAII y gestión moderna de recursos"]
+        direction LR
+        C7["7. Copy/move, RAII y gestión moderna de recursos"]
+        C7 --> C7_1["7.1. Special member functions y Rule of Zero/Three/Five"]
+        C7_1 --> C7_2["7.2. Semántica de copia"]
+        C7_2 --> C7_3["7.3. Semántica de movimiento"]
+        C7_3 --> C7_4["7.4. RAII más allá de memoria"]
+        C7_4 --> C7_5["7.5. std::unique_ptr"]
+        C7_5 --> C7_6["7.6. std::shared_ptr y std::weak_ptr"]
+        C7_6 --> C7_7["7.7. Exception safety y recursos"]
+    end
+    CPP --> C7
+    subgraph G8["8. Biblioteca estándar: contenedores, utilidades y vocabulario"]
+        direction LR
+        C8["8. Biblioteca estándar: contenedores, utilidades y vocabulario"]
+        C8 --> C8_1["8.1. std::string y std::string_view"]
+        C8_1 --> C8_2["8.2. std::array y std::vector"]
+        C8_2 --> C8_3["8.3. deque, list y forward_list"]
+        C8_3 --> C8_4["8.4. map, unordered_map, set y unordered_set"]
+        C8_4 --> C8_5["8.5. stack, queue y priority_queue"]
+        C8_5 --> C8_6["8.6. pair, tuple y structured bindings"]
+        C8_6 --> C8_7["8.7. optional, variant y any"]
+        C8_7 --> C8_8["8.8. chrono, filesystem y random"]
+        C8_8 --> C8_9["8.9. numeric, limits, bitset y utilidades numéricas"]
+        C8_9 --> C8_10["8.10. Vistas no propietarias y lifetime"]
+        C8_10 --> C8_11["8.11. Ficheros, streams y formateo"]
+    end
+    CPP --> C8
+    subgraph G9["9. Iteradores, algoritmos, lambdas y ranges"]
+        direction LR
+        C9["9. Iteradores, algoritmos, lambdas y ranges"]
+        C9 --> C9_1["9.1. Modelo de iteradores"]
+        C9_1 --> C9_2["9.2. Algoritmos no modificadores"]
+        C9_2 --> C9_3["9.3. Algoritmos modificadores y ordenación"]
+        C9_3 --> C9_4["9.4. Lambdas en profundidad"]
+        C9_4 --> C9_5["9.5. Ranges C++20"]
+        C9_5 --> C9_6["9.6. Views y evaluación perezosa"]
+        C9_6 --> C9_7["9.7. Complejidad y elección de herramientas"]
+    end
+    CPP --> C9
+    subgraph G10["10. Templates, concepts y metaprogramación"]
+        direction LR
+        C10["10. Templates, concepts y metaprogramación"]
+        C10 --> C10_1["10.1. Function templates y class templates"]
+        C10_1 --> C10_2["10.2. Deducción, CTAD y deduction guides"]
+        C10_2 --> C10_3["10.3. Especialización y partial specialization"]
+        C10_3 --> C10_4["10.4. Parameter packs y variadic templates"]
+        C10_4 --> C10_5["10.5. Fold expressions"]
+        C10_5 --> C10_6["10.6. Type traits y programación en compilación"]
+        C10_6 --> C10_7["10.7. SFINAE y std::enable_if"]
+        C10_7 --> C10_8["10.8. Concepts y requires"]
+        C10_8 --> C10_9["10.9. Perfect forwarding y std::forward"]
+        C10_9 --> C10_10["10.10. Metaprogramación avanzada, CRTP y técnicas de diseño"]
+    end
+    CPP --> C10
+    subgraph G11["11. Preprocesador, translation units, linkage y organización física"]
+        direction LR
+        C11["11. Preprocesador, translation units, linkage y organización física"]
+        C11 --> C11_1["11.1. Preprocesador y directivas"]
+        C11_1 --> C11_2["11.2. Headers, include guards y pragma once"]
+        C11_2 --> C11_3["11.3. Translation units"]
+        C11_3 --> C11_4["11.4. Declaración, definición y ODR"]
+        C11_4 --> C11_5["11.5. Linkage: internal, external y nombres"]
+        C11_5 --> C11_6["11.6. Namespaces y ADL"]
+        C11_6 --> C11_7["11.7. Separar .hpp y .cpp"]
+        C11_7 --> C11_8["11.8. Bibliotecas estáticas, compartidas y ABI"]
+        C11_8 --> C11_9["11.9. Modules C++20"]
+    end
+    CPP --> C11
+    subgraph G12["12. Errores, excepciones, contratos y comportamiento indefinido"]
+        direction LR
+        C12["12. Errores, excepciones, contratos y comportamiento indefinido"]
+        C12 --> C12_1["12.1. Errores de compilación, linker, runtime y lógica"]
+        C12_1 --> C12_2["12.2. Excepciones: throw, try y catch"]
+        C12_2 --> C12_3["12.3. noexcept y destructores"]
+        C12_3 --> C12_4["12.4. Errores esperables: optional, códigos y tipos de resultado"]
+        C12_4 --> C12_5["12.5. assert y precondiciones internas"]
+        C12_5 --> C12_6["12.6. Undefined, unspecified e implementation-defined"]
+        C12_6 --> C12_7["12.7. Errores de memoria y sanitizers como conexión"]
+    end
+    CPP --> C12
+    subgraph G13["13. Modelo avanzado del lenguaje y C++20"]
+        direction LR
+        C13["13. Modelo avanzado del lenguaje y C++20"]
+        C13 --> C13_1["13.1. lvalue, xvalue, prvalue y glvalue"]
+        C13_1 --> C13_2["13.2. Rvalue references y reference collapsing"]
+        C13_2 --> C13_3["13.3. std::move, std::forward y perfect forwarding"]
+        C13_3 --> C13_4["13.4. Temporales, lifetime extension y dangling"]
+        C13_4 --> C13_5["13.5. Copy elision y RVO"]
+        C13_5 --> C13_6["13.6. Object representation, padding y alineamiento"]
+        C13_6 --> C13_7["13.7. Aliasing, reinterpret_cast y acceso a bytes"]
+        C13_7 --> C13_8["13.8. Placement new y gestión manual de lifetime"]
+        C13_8 --> C13_9["13.9. constexpr avanzada y programación en compilación"]
+        C13_9 --> C13_10["13.10. Coroutines C++20"]
+        C13_10 --> C13_11["13.11. Attributes y metainformación del compilador"]
+        C13_11 --> C13_12["13.12. Spaceship operator &lt;=&gt; y comparaciones"]
+        C13_12 --> C13_13["13.13. User-defined literals"]
+        C13_13 --> C13_14["13.14. Unions, bit-fields, endianness y representación"]
+        C13_14 --> C13_15["13.15. Allocators, std::pmr y estrategias de memoria"]
+        C13_15 --> C13_16["13.16. volatile y acceso a hardware: qué garantiza y qué no"]
+    end
+    CPP --> C13
+    subgraph G14["14. Compiladores, CMake y estructura de proyectos"]
+        direction LR
+        C14["14. Compiladores, CMake y estructura de proyectos"]
+        C14 --> C14_1["14.1. Opciones de compilación útiles"]
+        C14_1 --> C14_2["14.2. Estructura src/include/tests"]
+        C14_2 --> C14_3["14.3. CMake mínimo y targets"]
+        C14_3 --> C14_4["14.4. Bibliotecas con add_library"]
+        C14_4 --> C14_5["14.5. PUBLIC, PRIVATE e INTERFACE"]
+        C14_5 --> C14_6["14.6. Configure, build y generators"]
+        C14_6 --> C14_7["14.7. Dependencias externas"]
+        C14_7 --> C14_8["14.8. Instalación, export y paquetes"]
+    end
+    CPP --> C14
+    subgraph G15["15. Debugging, sanitizers, análisis estático y testing"]
+        direction LR
+        C15["15. Debugging, sanitizers, análisis estático y testing"]
+        C15 --> C15_1["15.1. Warnings como primera línea de defensa"]
+        C15_1 --> C15_2["15.2. GDB: breakpoints, step, backtrace y variables"]
+        C15_2 --> C15_3["15.3. AddressSanitizer y UBSan"]
+        C15_3 --> C15_4["15.4. Valgrind como herramienta complementaria"]
+        C15_4 --> C15_5["15.5. clang-format y clang-tidy"]
+        C15_5 --> C15_6["15.6. GoogleTest: unidades y fixtures"]
+        C15_6 --> C15_7["15.7. CTest e integración con CMake"]
+        C15_7 --> C15_8["15.8. Diseño para testabilidad"]
+    end
+    CPP --> C15
+    subgraph G16["16. Eigen y consumo de bibliotecas externas"]
+        direction LR
+        C16["16. Eigen y consumo de bibliotecas externas"]
+        C16 --> C16_1["16.1. Qué aporta una biblioteca externa"]
+        C16_1 --> C16_2["16.2. Eigen como biblioteca header-only"]
+        C16_2 --> C16_3["16.3. Operaciones básicas con Eigen"]
+        C16_3 --> C16_4["16.4. Alineamiento, expresiones y temporales en Eigen"]
+        C16_4 --> C16_5["16.5. Integración con CMake"]
+    end
+    CPP --> C16
+    subgraph G17["17. Rendimiento, coste y diseño eficiente"]
+        direction LR
+        C17["17. Rendimiento, coste y diseño eficiente"]
+        C17 --> C17_1["17.1. Medir antes de optimizar"]
+        C17_1 --> C17_2["17.2. Copias, movimientos y asignaciones"]
+        C17_2 --> C17_3["17.3. Capacidad y reservas"]
+        C17_3 --> C17_4["17.4. Localidad de memoria"]
+        C17_4 --> C17_5["17.5. Optimización del compilador"]
+        C17_5 --> C17_6["17.6. Assembly como herramienta puntual"]
+        C17_6 --> C17_7["17.7. Zero-cost abstractions como objetivo de diseño"]
+        C17_7 --> C17_8["17.8. Rendimiento frente a seguridad y mantenibilidad"]
+    end
+    CPP --> C17
+    subgraph G18["18. Proyecto integrador, mapa de códigos y conexiones"]
+        direction LR
+        C18["18. Proyecto integrador, mapa de códigos y conexiones"]
+        C18 --> C18_1["18.1. Proyecto final: simulador de robot 2D en C++ puro"]
+        C18_1 --> C18_2["18.2. Arquitectura del proyecto final"]
+        C18_2 --> C18_3["18.3. Modelo cinemático mínimo como caso de uso"]
+        C18_3 --> C18_4["18.4. Mapa de códigos previstos"]
+        C18_4 --> C18_5["18.5. Mapa de imágenes y vídeos"]
+        C18_5 --> C18_6["18.6. Conexiones con otras wikis y siguientes lecturas"]
+    end
+    CPP --> C18
+    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
+    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
+    class CPP root;
+    click C1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-programar-cpp-y-el-proceso-de-construccion" "Ir al apartado 1"
+    click C1_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-que-significa-programar" "Ir a 1.1"
+    click C1_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-que-es-cpp-y-que-problemas-resuelve" "Ir a 1.2"
+    click C1_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-historia-y-estandares-de-cpp" "Ir a 1.3"
+    click C1_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-preparar-ubuntu-gcc-g-y-herramientas-basicas" "Ir a 1.4"
+    click C1_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-5-primer-programa-y-funcion-main" "Ir a 1.5"
+    click C1_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-de-cpp-a-ejecutable-preprocesado-compilacion-y-enlazado" "Ir a 1.6"
+    click C1_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-7-comentarios-formato-y-legibilidad" "Ir a 1.7"
+    click C2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-objetos-tipos-variables-expresiones-y-entrada-salida" "Ir al apartado 2"
+    click C2_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-1-objeto-valor-tipo-y-variable" "Ir a 2.1"
+    click C2_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-tipos-fundamentales" "Ir a 2.2"
+    click C2_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-3-declaracion-definicion-e-inicializacion" "Ir a 2.3"
+    click C2_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-4-literales-y-sufijos" "Ir a 2.4"
+    click C2_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-const-constexpr-consteval-y-constinit" "Ir a 2.5"
+    click C2_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-6-auto-decltype-y-deduccion-de-tipos" "Ir a 2.6"
+    click C2_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-7-operadores-precedencia-y-cortocircuito" "Ir a 2.7"
+    click C2_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-8-conversiones-y-casts" "Ir a 2.8"
+    click C2_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-entrada-salida-y-std-string" "Ir a 2.9"
+    click C2_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-enumeraciones-enum-class-y-alias-de-tipo" "Ir a 2.10"
+    click C3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-control-de-flujo-ambito-y-decisiones" "Ir al apartado 3"
+    click C3_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-1-if-else-y-condiciones" "Ir a 3.1"
+    click C3_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-2-switch-y-estados-discretos" "Ir a 3.2"
+    click C3_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-3-for-while-y-do-while" "Ir a 3.3"
+    click C3_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-4-range-for-break-y-continue" "Ir a 3.4"
+    click C3_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-5-ambito-de-bloque-y-vida-local" "Ir a 3.5"
+    click C4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-funciones-interfaces-y-descomposicion-del-programa" "Ir al apartado 4"
+    click C4_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-1-declarar-definir-y-llamar-funciones" "Ir a 4.1"
+    click C4_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-2-parametros-por-valor" "Ir a 4.2"
+    click C4_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-3-referencias-y-const-reference-como-parametros" "Ir a 4.3"
+    click C4_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-4-valores-de-retorno-y-multiples-resultados" "Ir a 4.4"
+    click C4_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-5-sobrecarga-y-argumentos-por-defecto" "Ir a 4.5"
+    click C4_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-6-funciones-inline-constexpr-y-noexcept" "Ir a 4.6"
+    click C4_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-7-punteros-a-funcion-lambdas-y-std-function" "Ir a 4.7"
+    click C4_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-8-recursion" "Ir a 4.8"
+    click C5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-referencias-punteros-arrays-y-tiempo-de-vida" "Ir al apartado 5"
+    click C5_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-1-direcciones-referencias-y-alias" "Ir a 5.1"
+    click C5_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-2-punteros-y-nullptr" "Ir a 5.2"
+    click C5_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-3-arrays-nativos-y-aritmetica-de-punteros" "Ir a 5.3"
+    click C5_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-4-std-array-std-vector-y-std-span-como-alternativas-modernas" "Ir a 5.4"
+    click C5_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-5-duracion-de-almacenamiento" "Ir a 5.5"
+    click C5_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-6-tiempo-de-vida-y-referencias-colgantes" "Ir a 5.6"
+    click C5_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-7-new-delete-y-por-que-no-son-el-estilo-por-defecto" "Ir a 5.7"
+    click C5_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-8-memoria-contigua-sizeof-y-alignof" "Ir a 5.8"
+    click C5_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-9-modelo-mental-de-ownership" "Ir a 5.9"
+    click C6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-clases-objetos-y-diseno-orientado-a-objetos" "Ir al apartado 6"
+    click C6_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-1-class-struct-miembros-y-encapsulacion" "Ir a 6.1"
+    click C6_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-2-constructores-y-listas-de-inicializacion" "Ir a 6.2"
+    click C6_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-3-destructores-y-raii-dentro-de-una-clase" "Ir a 6.3"
+    click C6_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-4-this-metodos-const-static-y-friend" "Ir a 6.4"
+    click C6_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-5-sobrecarga-de-operadores" "Ir a 6.5"
+    click C6_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-6-herencia-y-relacion-is-a" "Ir a 6.6"
+    click C6_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-7-polimorfismo-dinamico-y-funciones-virtuales" "Ir a 6.7"
+    click C6_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-8-object-slicing-y-copias-a-traves-de-la-base" "Ir a 6.8"
+    click C6_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-9-herencia-multiple-interfaces-y-virtual-inheritance" "Ir a 6.9"
+    click C6_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-10-composicion-dependencia-y-diseno-de-tipos" "Ir a 6.10"
+    click C6_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-11-pimpl-ocultacion-de-implementacion-y-estabilidad-de-interfaces" "Ir a 6.11"
+    click C7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-copy-move-raii-y-gestion-moderna-de-recursos" "Ir al apartado 7"
+    click C7_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-1-special-member-functions-y-rule-of-zero-three-five" "Ir a 7.1"
+    click C7_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-2-semantica-de-copia" "Ir a 7.2"
+    click C7_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-3-semantica-de-movimiento" "Ir a 7.3"
+    click C7_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-4-raii-mas-alla-de-memoria" "Ir a 7.4"
+    click C7_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-5-std-unique-ptr" "Ir a 7.5"
+    click C7_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-6-std-shared-ptr-y-std-weak-ptr" "Ir a 7.6"
+    click C7_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-7-exception-safety-y-recursos" "Ir a 7.7"
+    click C8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-biblioteca-estandar-contenedores-utilidades-y-vocabulario" "Ir al apartado 8"
+    click C8_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-1-std-string-y-std-string-view" "Ir a 8.1"
+    click C8_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-2-std-array-y-std-vector" "Ir a 8.2"
+    click C8_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-3-deque-list-y-forward-list" "Ir a 8.3"
+    click C8_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-4-map-unordered-map-set-y-unordered-set" "Ir a 8.4"
+    click C8_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-5-stack-queue-y-priority-queue" "Ir a 8.5"
+    click C8_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-6-pair-tuple-y-structured-bindings" "Ir a 8.6"
+    click C8_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-7-optional-variant-y-any" "Ir a 8.7"
+    click C8_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-8-chrono-filesystem-y-random" "Ir a 8.8"
+    click C8_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-9-numeric-limits-bitset-y-utilidades-numericas" "Ir a 8.9"
+    click C8_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-10-vistas-no-propietarias-y-lifetime" "Ir a 8.10"
+    click C8_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-11-ficheros-streams-y-formateo" "Ir a 8.11"
+    click C9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-iteradores-algoritmos-lambdas-y-ranges" "Ir al apartado 9"
+    click C9_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-1-modelo-de-iteradores" "Ir a 9.1"
+    click C9_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-2-algoritmos-no-modificadores" "Ir a 9.2"
+    click C9_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-3-algoritmos-modificadores-y-ordenacion" "Ir a 9.3"
+    click C9_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-4-lambdas-en-profundidad" "Ir a 9.4"
+    click C9_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-5-ranges-cpp20" "Ir a 9.5"
+    click C9_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-6-views-y-evaluacion-perezosa" "Ir a 9.6"
+    click C9_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-7-complejidad-y-eleccion-de-herramientas" "Ir a 9.7"
+    click C10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-templates-concepts-y-metaprogramacion" "Ir al apartado 10"
+    click C10_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-1-function-templates-y-class-templates" "Ir a 10.1"
+    click C10_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-2-deduccion-ctad-y-deduction-guides" "Ir a 10.2"
+    click C10_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-3-especializacion-y-partial-specialization" "Ir a 10.3"
+    click C10_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-4-parameter-packs-y-variadic-templates" "Ir a 10.4"
+    click C10_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-5-fold-expressions" "Ir a 10.5"
+    click C10_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-6-type-traits-y-programacion-en-compilacion" "Ir a 10.6"
+    click C10_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-7-sfinae-y-std-enable-if" "Ir a 10.7"
+    click C10_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-8-concepts-y-requires" "Ir a 10.8"
+    click C10_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-9-perfect-forwarding-y-std-forward" "Ir a 10.9"
+    click C10_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-10-metaprogramacion-avanzada-crtp-y-tecnicas-de-diseno" "Ir a 10.10"
+    click C11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-preprocesador-translation-units-linkage-y-organizacion-fisica" "Ir al apartado 11"
+    click C11_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-1-preprocesador-y-directivas" "Ir a 11.1"
+    click C11_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-2-headers-include-guards-y-pragma-once" "Ir a 11.2"
+    click C11_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-3-translation-units" "Ir a 11.3"
+    click C11_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-4-declaracion-definicion-y-odr" "Ir a 11.4"
+    click C11_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-5-linkage-internal-external-y-nombres" "Ir a 11.5"
+    click C11_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-6-namespaces-y-adl" "Ir a 11.6"
+    click C11_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-7-separar-hpp-y-cpp" "Ir a 11.7"
+    click C11_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-8-bibliotecas-estaticas-compartidas-y-abi" "Ir a 11.8"
+    click C11_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-9-modules-cpp20" "Ir a 11.9"
+    click C12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-errores-excepciones-contratos-y-comportamiento-indefinido" "Ir al apartado 12"
+    click C12_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-1-errores-de-compilacion-linker-runtime-y-logica" "Ir a 12.1"
+    click C12_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-2-excepciones-throw-try-y-catch" "Ir a 12.2"
+    click C12_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-3-noexcept-y-destructores" "Ir a 12.3"
+    click C12_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-4-errores-esperables-optional-codigos-y-tipos-de-resultado" "Ir a 12.4"
+    click C12_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-5-assert-y-precondiciones-internas" "Ir a 12.5"
+    click C12_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-6-undefined-unspecified-e-implementation-defined" "Ir a 12.6"
+    click C12_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-7-errores-de-memoria-y-sanitizers-como-conexion" "Ir a 12.7"
+    click C13 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-modelo-avanzado-del-lenguaje-y-cpp20" "Ir al apartado 13"
+    click C13_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-1-lvalue-xvalue-prvalue-y-glvalue" "Ir a 13.1"
+    click C13_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-2-rvalue-references-y-reference-collapsing" "Ir a 13.2"
+    click C13_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-3-std-move-std-forward-y-perfect-forwarding" "Ir a 13.3"
+    click C13_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-4-temporales-lifetime-extension-y-dangling" "Ir a 13.4"
+    click C13_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-5-copy-elision-y-rvo" "Ir a 13.5"
+    click C13_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-6-object-representation-padding-y-alineamiento" "Ir a 13.6"
+    click C13_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-7-aliasing-reinterpret-cast-y-acceso-a-bytes" "Ir a 13.7"
+    click C13_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-8-placement-new-y-gestion-manual-de-lifetime" "Ir a 13.8"
+    click C13_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-9-constexpr-avanzada-y-programacion-en-compilacion" "Ir a 13.9"
+    click C13_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-10-coroutines-cpp20" "Ir a 13.10"
+    click C13_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-11-attributes-y-metainformacion-del-compilador" "Ir a 13.11"
+    click C13_12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-12-spaceship-operator-y-comparaciones" "Ir a 13.12"
+    click C13_13 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-13-user-defined-literals" "Ir a 13.13"
+    click C13_14 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-14-unions-bit-fields-endianness-y-representacion" "Ir a 13.14"
+    click C13_15 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-15-allocators-std-pmr-y-estrategias-de-memoria" "Ir a 13.15"
+    click C13_16 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-16-volatile-y-acceso-a-hardware-que-garantiza-y-que-no" "Ir a 13.16"
+    click C14 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-compiladores-cmake-y-estructura-de-proyectos" "Ir al apartado 14"
+    click C14_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-1-opciones-de-compilacion-utiles" "Ir a 14.1"
+    click C14_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-2-estructura-src-include-tests" "Ir a 14.2"
+    click C14_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-3-cmake-minimo-y-targets" "Ir a 14.3"
+    click C14_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-4-bibliotecas-con-add-library" "Ir a 14.4"
+    click C14_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-5-public-private-e-interface" "Ir a 14.5"
+    click C14_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-6-configure-build-y-generators" "Ir a 14.6"
+    click C14_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-7-dependencias-externas" "Ir a 14.7"
+    click C14_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-8-instalacion-export-y-paquetes" "Ir a 14.8"
+    click C15 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-debugging-sanitizers-analisis-estatico-y-testing" "Ir al apartado 15"
+    click C15_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-1-warnings-como-primera-linea-de-defensa" "Ir a 15.1"
+    click C15_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-2-gdb-breakpoints-step-backtrace-y-variables" "Ir a 15.2"
+    click C15_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-3-addresssanitizer-y-ubsan" "Ir a 15.3"
+    click C15_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-4-valgrind-como-herramienta-complementaria" "Ir a 15.4"
+    click C15_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-5-clang-format-y-clang-tidy" "Ir a 15.5"
+    click C15_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-6-googletest-unidades-y-fixtures" "Ir a 15.6"
+    click C15_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-7-ctest-e-integracion-con-cmake" "Ir a 15.7"
+    click C15_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-8-diseno-para-testabilidad" "Ir a 15.8"
+    click C16 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-eigen-y-consumo-de-bibliotecas-externas" "Ir al apartado 16"
+    click C16_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-1-que-aporta-una-biblioteca-externa" "Ir a 16.1"
+    click C16_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-2-eigen-como-biblioteca-header-only" "Ir a 16.2"
+    click C16_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-3-operaciones-basicas-con-eigen" "Ir a 16.3"
+    click C16_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-4-alineamiento-expresiones-y-temporales-en-eigen" "Ir a 16.4"
+    click C16_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-5-integracion-con-cmake" "Ir a 16.5"
+    click C17 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-rendimiento-coste-y-diseno-eficiente" "Ir al apartado 17"
+    click C17_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-1-medir-antes-de-optimizar" "Ir a 17.1"
+    click C17_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-2-copias-movimientos-y-asignaciones" "Ir a 17.2"
+    click C17_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-3-capacidad-y-reservas" "Ir a 17.3"
+    click C17_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-4-localidad-de-memoria" "Ir a 17.4"
+    click C17_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-5-optimizacion-del-compilador" "Ir a 17.5"
+    click C17_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-6-assembly-como-herramienta-puntual" "Ir a 17.6"
+    click C17_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-7-zero-cost-abstractions-como-objetivo-de-diseno" "Ir a 17.7"
+    click C17_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-8-rendimiento-frente-a-seguridad-y-mantenibilidad" "Ir a 17.8"
+    click C18 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-proyecto-integrador-mapa-de-codigos-y-conexiones" "Ir al apartado 18"
+    click C18_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-1-proyecto-final-simulador-de-robot-2d-en-cpp-puro" "Ir a 18.1"
+    click C18_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-arquitectura-del-proyecto-final" "Ir a 18.2"
+    click C18_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-3-modelo-cinematico-minimo-como-caso-de-uso" "Ir a 18.3"
+    click C18_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-4-mapa-de-codigos-previstos" "Ir a 18.4"
+    click C18_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-5-mapa-de-imagenes-y-videos" "Ir a 18.5"
+    click C18_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-6-conexiones-con-otras-wikis-y-siguientes-lecturas" "Ir a 18.6"
 ```
 
 ---
 
-# 1. Introducción a C++ y al proceso de compilación
+<a id="1-programar-cpp-y-el-proceso-de-construccion"></a>
+
+# 1. Programar, C++ y el proceso de construcción
 
 ## Bibliografía y enlaces de interés
 
-- ISO C++ / Standard C++ Foundation.
-- C++ Core Guidelines.
-- Bjarne Stroustrup — *A Tour of C++*.
-- Documentación de GCC y Clang.
+- [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Programar, C++ y el proceso de construcción**.
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
+- [WG21 — Comité de estandarización de C++](https://www.open-std.org/jtc1/sc22/wg21/) — Portal del comité de estandarización; útil para entender la evolución del lenguaje y localizar documentos normativos y propuestas.
+- [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
+- [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
+- [GCC — Standards](https://gcc.gnu.org/onlinedocs/gcc/Standards.html) — Documentación del compilador principal utilizado en esta wiki sobre estándares, opciones, diagnóstico y construcción.
+- [GCC — manual](https://gcc.gnu.org/onlinedocs/gcc/) — Documentación del compilador principal utilizado en esta wiki sobre estándares, opciones, diagnóstico y construcción.
 
----
+Este apartado parte de cero. Antes de memorizar sintaxis, el lector debe entender qué es un programa, qué diferencia existe entre código fuente y ejecutable y qué papel desempeñan compilador, linker y sistema operativo.
 
-<a id="1-1-que-es-cpp"></a>
+Este bloque agrupa los conceptos **1.1–1.7**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
 
-## 1.1. Qué es C++
+## Mapa del apartado
 
-C++ es un lenguaje de programación compilado y de propósito general.
+```mermaid
+%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
+flowchart LR
+    CPP(["C++"])
+    CPP --> MAIN["1. Programar, C++ y el proceso de construcción"]
+    MAIN --> T1["1.1. Qué significa programar"]
+    MAIN --> T2["1.2. Qué es C++ y qué problemas resuelve"]
+    MAIN --> T3["1.3. Historia y estándares de C++"]
+    MAIN --> T4["1.4. Preparar Ubuntu: GCC, G++ y herramientas básicas"]
+    MAIN --> T5["1.5. Primer programa y función main"]
+    MAIN --> T6["1.6. De .cpp a ejecutable: preprocesado, compilación y enlazado"]
+    MAIN --> T7["1.7. Comentarios, formato y legibilidad"]
+    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
+    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
+    class CPP root;
+    class MAIN main;
+    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-programar-cpp-y-el-proceso-de-construccion" "Ir al apartado 1"
+    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-que-significa-programar" "Ir a 1.1"
+    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-que-es-cpp-y-que-problemas-resuelve" "Ir a 1.2"
+    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-historia-y-estandares-de-cpp" "Ir a 1.3"
+    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-preparar-ubuntu-gcc-g-y-herramientas-basicas" "Ir a 1.4"
+    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-5-primer-programa-y-funcion-main" "Ir a 1.5"
+    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-de-cpp-a-ejecutable-preprocesado-compilacion-y-enlazado" "Ir a 1.6"
+    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-7-comentarios-formato-y-legibilidad" "Ir a 1.7"
+```
 
-Permite trabajar a varios niveles de abstracción.
+<a id="1-1-que-significa-programar"></a>
 
-Podemos escribir algo relativamente sencillo:
+## 1.1. Qué significa programar
+
+> **Nivel orientativo:** 🟢 Básico
+
+Programar consiste en describir, mediante un lenguaje formal, una secuencia de operaciones y decisiones que una máquina puede ejecutar. Un programa no es solo código: también contiene datos, reglas, estados y una intención que debe poder verificarse.
+
+### Mapa del subapartado
+
+```mermaid
+%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
+flowchart LR
+    N1_1["1.1. Qué significa programar"]
+    N1_1 --> N1_1_1["1.1.1. Idea intuitiva y objetivo"]
+    N1_1_1 --> N1_1_2["1.1.2. Conceptos fundamentales"]
+    N1_1_2 --> N1_1_3["1.1.3. Cómo interpretar este concepto en C++"]
+    N1_1_3 --> N1_1_4["1.1.4. Ejemplo mínimo"]
+    N1_1_4 --> N1_1_5["1.1.5. Código ejemplo previsto"]
+    N1_1_5 --> N1_1_6["1.1.6. Imágenes y resultado visual previstos"]
+    N1_1_6 --> N1_1_7["1.1.7. Buenas prácticas"]
+    N1_1_7 --> N1_1_8["1.1.8. Errores frecuentes"]
+    N1_1_8 --> N1_1_9["1.1.9. Mini resumen"]
+    N1_1_9 --> N1_1_10["1.1.10. Conexiones con otros apartados"]
+    N1_1_10 --> N1_1_11["1.1.11. Posibles relaciones con otras disciplinas"]
+    N1_1_11 --> N1_1_12["1.1.12. Siguiente lectura recomendada"]
+    click N1_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-que-significa-programar"
+    click N1_1_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-1-idea-intuitiva-y-objetivo"
+    click N1_1_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-2-conceptos-fundamentales"
+    click N1_1_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-3-como-interpretar-este-concepto-en-cpp"
+    click N1_1_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-4-ejemplo-minimo"
+    click N1_1_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-5-codigo-ejemplo-previsto"
+    click N1_1_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-6-imagenes-y-resultado-visual-previstos"
+    click N1_1_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-7-buenas-practicas"
+    click N1_1_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-8-errores-frecuentes"
+    click N1_1_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-9-mini-resumen"
+    click N1_1_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-10-conexiones-con-otros-apartados"
+    click N1_1_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-11-posibles-relaciones-con-otras-disciplinas"
+    click N1_1_12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-12-siguiente-lectura-recomendada"
+```
+
+<a id="1-1-1-idea-intuitiva-y-objetivo"></a>
+
+### 1.1.1. Idea intuitiva y objetivo
+
+Programar consiste en describir, mediante un lenguaje formal, una secuencia de operaciones y decisiones que una máquina puede ejecutar. Un programa no es solo código: también contiene datos, reglas, estados y una intención que debe poder verificarse.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="1-1-2-conceptos-fundamentales"></a>
+
+### 1.1.2. Conceptos fundamentales
+
+- **algoritmo frente a implementación.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **entrada, procesamiento y salida.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **estado y flujo de control.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **errores de especificación frente a errores de código.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="1-1-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 1.1.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="1-1-4-ejemplo-minimo"></a>
+
+### 1.1.4. Ejemplo mínimo
 
 ```cpp
-int suma(int a, int b)
-{
-    return a + b;
+double temperatura = 23.5;
+if (temperatura > 30.0) {
+    // Decisión que formará parte del algoritmo.
 }
 ```
 
-pero también controlar de forma precisa:
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
 
-- memoria;
-- recursos;
-- representación de datos;
-- concurrencia;
-- objetos;
-- hardware;
-- rendimiento.
+<a id="1-1-5-codigo-ejemplo-previsto"></a>
 
-Esta combinación hace que C++ aparezca frecuentemente en aplicaciones donde necesitamos simultáneamente:
+### 1.1.5. Código ejemplo previsto
 
-```text
-Abstracción + Rendimiento + Control
-```
+**Ruta prevista:** `C++/01_programar_cpp_y_el_proceso_de_construccion/01_que_significa_programar.cpp`
 
-En robótica esto es especialmente interesante porque un mismo programa puede tener que:
+El código completo deberá aislar **Qué significa programar** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
-- recibir datos de sensores;
-- procesar imágenes;
-- calcular trayectorias;
-- controlar actuadores;
-- intercambiar mensajes mediante ROS 2;
-- realizar operaciones matriciales;
-- cumplir restricciones temporales.
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="1-1-6-imagenes-y-resultado-visual-previstos"></a>
+
+### 1.1.6. Imágenes y resultado visual previstos
+
+Esquema entrada → procesamiento → salida y estado interno.
+
+**Ruta prevista:** `C++/assets/01_programar_cpp_y_el_proceso_de_construccion/01_que_significa_programar.png`
+
+La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
+
+<a id="1-1-7-buenas-practicas"></a>
+
+### 1.1.7. Buenas prácticas
+
+Preferir la forma que haga explícitas intención, ownership, lifetime y restricciones; reutilizar la biblioteca estándar antes de duplicar una abstracción existente.
+
+<a id="1-1-8-errores-frecuentes"></a>
+
+### 1.1.8. Errores frecuentes
+
+Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o invalidación de referencias e iteradores.
+
+<a id="1-1-9-mini-resumen"></a>
+
+### 1.1.9. Mini resumen
+
+- **Qué es:** Qué significa programar.
+- **Idea central:** Programar consiste en describir, mediante un lenguaje formal, una secuencia de operaciones y decisiones que una máquina puede ejecutar.
+- **Recordatorio:** algoritmo frente a implementación.
+- **Recordatorio:** entrada, procesamiento y salida.
+- **Recordatorio:** estado y flujo de control.
+- **Recordatorio:** errores de especificación frente a errores de código.
+
+<a id="1-1-10-conexiones-con-otros-apartados"></a>
+
+### 1.1.10. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [1.2. Qué es C++ y qué problemas resuelve](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-que-es-cpp-y-que-problemas-resuelve) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [2.1. Objeto, valor, tipo y variable](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-1-objeto-valor-tipo-y-variable) | Conecta este concepto con **Objetos, tipos, variables, expresiones y entrada/salida**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="1-1-11-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 1.1.11. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="1-1-12-siguiente-lectura-recomendada"></a>
+
+### 1.1.12. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [1.2. Qué es C++ y qué problemas resuelve](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-que-es-cpp-y-que-problemas-resuelve)
 
 ---
 
-<a id="1-2-primer-programa"></a>
+<a id="1-2-que-es-cpp-y-que-problemas-resuelve"></a>
 
-## 1.2. Primer programa: Hola mundo
+## 1.2. Qué es C++ y qué problemas resuelve
 
-El programa C++ más sencillo suele ser:
+> **Nivel orientativo:** 🟢 Básico
+
+C++ es un lenguaje compilado, de tipado estático y multiparadigma. Permite trabajar con abstracciones de alto nivel sin perder la posibilidad de controlar representación, tiempo de vida y costes de ejecución cuando el problema lo exige.
+
+### Mapa del subapartado
+
+```mermaid
+%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
+flowchart LR
+    N1_2["1.2. Qué es C++ y qué problemas resuelve"]
+    N1_2 --> N1_2_1["1.2.1. Idea intuitiva y objetivo"]
+    N1_2_1 --> N1_2_2["1.2.2. Conceptos fundamentales"]
+    N1_2_2 --> N1_2_3["1.2.3. Cómo interpretar este concepto en C++"]
+    N1_2_3 --> N1_2_4["1.2.4. Ejemplo mínimo"]
+    N1_2_4 --> N1_2_5["1.2.5. Resultado esperado"]
+    N1_2_5 --> N1_2_6["1.2.6. Código ejemplo previsto"]
+    N1_2_6 --> N1_2_7["1.2.7. Imágenes y resultado visual previstos"]
+    N1_2_7 --> N1_2_8["1.2.8. Vídeo previsto"]
+    N1_2_8 --> N1_2_9["1.2.9. Buenas prácticas"]
+    N1_2_9 --> N1_2_10["1.2.10. Errores frecuentes"]
+    N1_2_10 --> N1_2_11["1.2.11. Mini resumen"]
+    N1_2_11 --> N1_2_12["1.2.12. Conexiones con otros apartados"]
+    N1_2_12 --> N1_2_13["1.2.13. Posibles relaciones con otras disciplinas"]
+    N1_2_13 --> N1_2_14["1.2.14. Siguiente lectura recomendada"]
+    click N1_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-que-es-cpp-y-que-problemas-resuelve"
+    click N1_2_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-1-idea-intuitiva-y-objetivo"
+    click N1_2_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-2-conceptos-fundamentales"
+    click N1_2_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-3-como-interpretar-este-concepto-en-cpp"
+    click N1_2_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-4-ejemplo-minimo"
+    click N1_2_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-5-resultado-esperado"
+    click N1_2_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-6-codigo-ejemplo-previsto"
+    click N1_2_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-7-imagenes-y-resultado-visual-previstos"
+    click N1_2_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-8-video-previsto"
+    click N1_2_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-9-buenas-practicas"
+    click N1_2_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-10-errores-frecuentes"
+    click N1_2_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-11-mini-resumen"
+    click N1_2_12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-12-conexiones-con-otros-apartados"
+    click N1_2_13 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-13-posibles-relaciones-con-otras-disciplinas"
+    click N1_2_14 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-14-siguiente-lectura-recomendada"
+```
+
+<a id="1-2-1-idea-intuitiva-y-objetivo"></a>
+
+### 1.2.1. Idea intuitiva y objetivo
+
+C++ es un lenguaje compilado, de tipado estático y multiparadigma. Permite trabajar con abstracciones de alto nivel sin perder la posibilidad de controlar representación, tiempo de vida y costes de ejecución cuando el problema lo exige.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="1-2-2-conceptos-fundamentales"></a>
+
+### 1.2.2. Conceptos fundamentales
+
+- **tipado estático.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **compilación nativa.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **programación procedural, orientada a objetos y genérica.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **abstracciones de coste controlable.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="1-2-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 1.2.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="1-2-4-ejemplo-minimo"></a>
+
+### 1.2.4. Ejemplo mínimo
 
 ```cpp
 #include <iostream>
 
-int main()
-{
+int main() {
+    std::cout << "Hola, C++\n";
+}
+```
+
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
+
+<a id="1-2-5-resultado-esperado"></a>
+
+### 1.2.5. Resultado esperado
+
+```text
+Hola, C++
+```
+
+<a id="1-2-6-codigo-ejemplo-previsto"></a>
+
+### 1.2.6. Código ejemplo previsto
+
+**Ruta prevista:** `C++/01_programar_cpp_y_el_proceso_de_construccion/02_que_es_cpp_y_que_problemas_resuelve.cpp`
+
+El código completo deberá aislar **Qué es C++ y qué problemas resuelve** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="1-2-7-imagenes-y-resultado-visual-previstos"></a>
+
+### 1.2.7. Imágenes y resultado visual previstos
+
+Mapa de capas: código C++ → biblioteca estándar → compilador → sistema.
+
+**Ruta prevista:** `C++/assets/01_programar_cpp_y_el_proceso_de_construccion/02_que_es_cpp_y_que_problemas_resuelve.png`
+
+La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
+
+<a id="1-2-8-video-previsto"></a>
+
+### 1.2.8. Vídeo previsto
+
+Vídeo corto mostrando edición, compilación y ejecución del primer programa.
+
+**Ruta prevista:** `C++/assets/01_programar_cpp_y_el_proceso_de_construccion/02_que_es_cpp_y_que_problemas_resuelve.mp4`
+
+El vídeo será corto y demostrativo: deberá mostrar la ejecución o evolución temporal que una captura estática no puede representar adecuadamente.
+
+<a id="1-2-9-buenas-practicas"></a>
+
+### 1.2.9. Buenas prácticas
+
+Usar C++ moderno como punto de partida; no imitar patrones de C cuando la biblioteca estándar ofrece una abstracción mejor.
+
+<a id="1-2-10-errores-frecuentes"></a>
+
+### 1.2.10. Errores frecuentes
+
+Pensar que C++ es simplemente 'C con clases' o que todo debe hacerse a bajo nivel.
+
+---
+
+<a id="1-2-11-mini-resumen"></a>
+
+### 1.2.11. Mini resumen
+
+- **Qué es:** Qué es C++ y qué problemas resuelve.
+- **Idea central:** C++ es un lenguaje compilado, de tipado estático y multiparadigma.
+- **Recordatorio:** tipado estático.
+- **Recordatorio:** compilación nativa.
+- **Recordatorio:** programación procedural, orientada a objetos y genérica.
+- **Recordatorio:** abstracciones de coste controlable.
+
+<a id="1-2-12-conexiones-con-otros-apartados"></a>
+
+### 1.2.12. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [1.1. Qué significa programar](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-1-que-significa-programar) | Es el concepto anterior y aporta el contexto inmediato para **Qué es C++ y qué problemas resuelve**. |
+| [1.3. Historia y estándares de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-historia-y-estandares-de-cpp) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [2.1. Objeto, valor, tipo y variable](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-1-objeto-valor-tipo-y-variable) | Conecta este concepto con **Objetos, tipos, variables, expresiones y entrada/salida**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="1-2-13-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 1.2.13. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="1-2-14-siguiente-lectura-recomendada"></a>
+
+### 1.2.14. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [1.3. Historia y estándares de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-historia-y-estandares-de-cpp)
+
+---
+
+<a id="1-3-historia-y-estandares-de-cpp"></a>
+
+## 1.3. Historia y estándares de C++
+
+> **Nivel orientativo:** 🟢 Básico
+
+El lenguaje ha evolucionado durante décadas. Para leer código real conviene reconocer C++98/03, la gran modernización de C++11 y las ampliaciones posteriores. Esta wiki toma C++20 como referencia didáctica y menciona versiones posteriores cuando ayudan a entender la evolución.
+
+### Mapa del subapartado
+
+```mermaid
+%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
+flowchart LR
+    N1_3["1.3. Historia y estándares de C++"]
+    N1_3 --> N1_3_1["1.3.1. Idea intuitiva y objetivo"]
+    N1_3_1 --> N1_3_2["1.3.2. Conceptos fundamentales"]
+    N1_3_2 --> N1_3_3["1.3.3. Cómo interpretar este concepto en C++"]
+    N1_3_3 --> N1_3_4["1.3.4. Ejemplo mínimo"]
+    N1_3_4 --> N1_3_5["1.3.5. Código ejemplo previsto"]
+    N1_3_5 --> N1_3_6["1.3.6. Imágenes y resultado visual previstos"]
+    N1_3_6 --> N1_3_7["1.3.7. Buenas prácticas"]
+    N1_3_7 --> N1_3_8["1.3.8. Errores frecuentes"]
+    N1_3_8 --> N1_3_9["1.3.9. Mini resumen"]
+    N1_3_9 --> N1_3_10["1.3.10. Conexiones con otros apartados"]
+    N1_3_10 --> N1_3_11["1.3.11. Posibles relaciones con otras disciplinas"]
+    N1_3_11 --> N1_3_12["1.3.12. Siguiente lectura recomendada"]
+    click N1_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-historia-y-estandares-de-cpp"
+    click N1_3_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-1-idea-intuitiva-y-objetivo"
+    click N1_3_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-2-conceptos-fundamentales"
+    click N1_3_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-3-como-interpretar-este-concepto-en-cpp"
+    click N1_3_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-4-ejemplo-minimo"
+    click N1_3_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-5-codigo-ejemplo-previsto"
+    click N1_3_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-6-imagenes-y-resultado-visual-previstos"
+    click N1_3_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-7-buenas-practicas"
+    click N1_3_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-8-errores-frecuentes"
+    click N1_3_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-9-mini-resumen"
+    click N1_3_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-10-conexiones-con-otros-apartados"
+    click N1_3_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-11-posibles-relaciones-con-otras-disciplinas"
+    click N1_3_12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-12-siguiente-lectura-recomendada"
+```
+
+<a id="1-3-1-idea-intuitiva-y-objetivo"></a>
+
+### 1.3.1. Idea intuitiva y objetivo
+
+El lenguaje ha evolucionado durante décadas. Para leer código real conviene reconocer C++98/03, la gran modernización de C++11 y las ampliaciones posteriores. Esta wiki toma C++20 como referencia didáctica y menciona versiones posteriores cuando ayudan a entender la evolución.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="1-3-2-conceptos-fundamentales"></a>
+
+### 1.3.2. Conceptos fundamentales
+
+- **C++98/03 como base histórica.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **C++11: move semantics, lambdas, smart pointers y mucho más.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **C++14/17: evolución incremental.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **C++20: concepts, ranges, coroutines y modules.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **versiones posteriores como contexto, no como requisito.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="1-3-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 1.3.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="1-3-4-ejemplo-minimo"></a>
+
+### 1.3.4. Ejemplo mínimo
+
+```cpp
+static_assert(__cplusplus >= 202002L, "Esta demo requiere C++20");
+```
+
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
+
+<a id="1-3-5-codigo-ejemplo-previsto"></a>
+
+### 1.3.5. Código ejemplo previsto
+
+**Ruta prevista:** `C++/01_programar_cpp_y_el_proceso_de_construccion/03_historia_y_estandares_de_cpp.cpp`
+
+El código completo deberá aislar **Historia y estándares de C++** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="1-3-6-imagenes-y-resultado-visual-previstos"></a>
+
+### 1.3.6. Imágenes y resultado visual previstos
+
+Línea temporal C++98 → C++11 → C++14 → C++17 → C++20 → estándares posteriores.
+
+**Ruta prevista:** `C++/assets/01_programar_cpp_y_el_proceso_de_construccion/03_historia_y_estandares_de_cpp.png`
+
+La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
+
+<a id="1-3-7-buenas-practicas"></a>
+
+### 1.3.7. Buenas prácticas
+
+Preferir la forma que haga explícitas intención, ownership, lifetime y restricciones; reutilizar la biblioteca estándar antes de duplicar una abstracción existente.
+
+<a id="1-3-8-errores-frecuentes"></a>
+
+### 1.3.8. Errores frecuentes
+
+Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o invalidación de referencias e iteradores.
+
+---
+
+<a id="1-3-9-mini-resumen"></a>
+
+### 1.3.9. Mini resumen
+
+- **Qué es:** Historia y estándares de C++.
+- **Idea central:** El lenguaje ha evolucionado durante décadas.
+- **Recordatorio:** C++98/03 como base histórica.
+- **Recordatorio:** C++11: move semantics, lambdas, smart pointers y mucho más.
+- **Recordatorio:** C++14/17: evolución incremental.
+- **Recordatorio:** C++20: concepts, ranges, coroutines y modules.
+
+<a id="1-3-10-conexiones-con-otros-apartados"></a>
+
+### 1.3.10. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [1.2. Qué es C++ y qué problemas resuelve](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-2-que-es-cpp-y-que-problemas-resuelve) | Es el concepto anterior y aporta el contexto inmediato para **Historia y estándares de C++**. |
+| [1.4. Preparar Ubuntu: GCC, G++ y herramientas básicas](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-preparar-ubuntu-gcc-g-y-herramientas-basicas) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [2.1. Objeto, valor, tipo y variable](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-1-objeto-valor-tipo-y-variable) | Conecta este concepto con **Objetos, tipos, variables, expresiones y entrada/salida**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="1-3-11-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 1.3.11. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="1-3-12-siguiente-lectura-recomendada"></a>
+
+### 1.3.12. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [1.4. Preparar Ubuntu: GCC, G++ y herramientas básicas](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-preparar-ubuntu-gcc-g-y-herramientas-basicas)
+
+---
+
+<a id="1-4-preparar-ubuntu-gcc-g-y-herramientas-basicas"></a>
+
+## 1.4. Preparar Ubuntu: GCC, G++ y herramientas básicas
+
+> **Nivel orientativo:** 🟢 Básico
+
+En Ubuntu utilizaremos principalmente G++. El compilador debe verse como una herramienta independiente del editor: cualquier editor puede producir el mismo archivo .cpp y la terminal permite construirlo de forma reproducible.
+
+### Mapa del subapartado
+
+```mermaid
+%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
+flowchart LR
+    N1_4["1.4. Preparar Ubuntu: GCC, G++ y herramientas básicas"]
+    N1_4 --> N1_4_1["1.4.1. Idea intuitiva y objetivo"]
+    N1_4_1 --> N1_4_2["1.4.2. Conceptos fundamentales"]
+    N1_4_2 --> N1_4_3["1.4.3. Cómo interpretar este concepto en C++"]
+    N1_4_3 --> N1_4_4["1.4.4. Ejemplo mínimo"]
+    N1_4_4 --> N1_4_5["1.4.5. Código ejemplo previsto"]
+    N1_4_5 --> N1_4_6["1.4.6. Imágenes y resultado visual previstos"]
+    N1_4_6 --> N1_4_7["1.4.7. Vídeo previsto"]
+    N1_4_7 --> N1_4_8["1.4.8. Buenas prácticas"]
+    N1_4_8 --> N1_4_9["1.4.9. Errores frecuentes"]
+    N1_4_9 --> N1_4_10["1.4.10. Mini resumen"]
+    N1_4_10 --> N1_4_11["1.4.11. Conexiones con otros apartados"]
+    N1_4_11 --> N1_4_12["1.4.12. Posibles relaciones con otras disciplinas"]
+    N1_4_12 --> N1_4_13["1.4.13. Siguiente lectura recomendada"]
+    click N1_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-preparar-ubuntu-gcc-g-y-herramientas-basicas"
+    click N1_4_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-1-idea-intuitiva-y-objetivo"
+    click N1_4_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-2-conceptos-fundamentales"
+    click N1_4_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-3-como-interpretar-este-concepto-en-cpp"
+    click N1_4_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-4-ejemplo-minimo"
+    click N1_4_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-5-codigo-ejemplo-previsto"
+    click N1_4_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-6-imagenes-y-resultado-visual-previstos"
+    click N1_4_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-7-video-previsto"
+    click N1_4_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-8-buenas-practicas"
+    click N1_4_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-9-errores-frecuentes"
+    click N1_4_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-10-mini-resumen"
+    click N1_4_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-11-conexiones-con-otros-apartados"
+    click N1_4_12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-12-posibles-relaciones-con-otras-disciplinas"
+    click N1_4_13 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-13-siguiente-lectura-recomendada"
+```
+
+<a id="1-4-1-idea-intuitiva-y-objetivo"></a>
+
+### 1.4.1. Idea intuitiva y objetivo
+
+En Ubuntu utilizaremos principalmente G++. El compilador debe verse como una herramienta independiente del editor: cualquier editor puede producir el mismo archivo .cpp y la terminal permite construirlo de forma reproducible.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="1-4-2-conceptos-fundamentales"></a>
+
+### 1.4.2. Conceptos fundamentales
+
+- **g++ frente a gcc.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **comprobar versión.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **opciones -std, -Wall, -Wextra y -Wpedantic.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **directorios de trabajo y permisos de ejecución.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="1-4-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 1.4.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="1-4-4-ejemplo-minimo"></a>
+
+### 1.4.4. Ejemplo mínimo
+
+```bash
+g++ --version
+
+g++ -std=c++20 -Wall -Wextra -Wpedantic main.cpp -o programa
+./programa
+```
+
+<a id="1-4-5-codigo-ejemplo-previsto"></a>
+
+### 1.4.5. Código ejemplo previsto
+
+**Ruta prevista:** `C++/01_programar_cpp_y_el_proceso_de_construccion/04_preparar_ubuntu_gcc_g_y_herramientas_basicas.cpp`
+
+El código completo deberá aislar **Preparar Ubuntu: GCC, G++ y herramientas básicas** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="1-4-6-imagenes-y-resultado-visual-previstos"></a>
+
+### 1.4.6. Imágenes y resultado visual previstos
+
+Captura de terminal con versión, compilación limpia y ejecución.
+
+**Ruta prevista:** `C++/assets/01_programar_cpp_y_el_proceso_de_construccion/04_preparar_ubuntu_gcc_g_y_herramientas_basicas.png`
+
+La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
+
+<a id="1-4-7-video-previsto"></a>
+
+### 1.4.7. Vídeo previsto
+
+Grabación propia: instalar/verificar G++, compilar y ejecutar desde una terminal limpia.
+
+**Ruta prevista:** `C++/assets/01_programar_cpp_y_el_proceso_de_construccion/04_preparar_ubuntu_gcc_g_y_herramientas_basicas.mp4`
+
+El vídeo será corto y demostrativo: deberá mostrar la ejecución o evolución temporal que una captura estática no puede representar adecuadamente.
+
+<a id="1-4-8-buenas-practicas"></a>
+
+### 1.4.8. Buenas prácticas
+
+Preferir la forma que haga explícitas intención, ownership, lifetime y restricciones; reutilizar la biblioteca estándar antes de duplicar una abstracción existente.
+
+<a id="1-4-9-errores-frecuentes"></a>
+
+### 1.4.9. Errores frecuentes
+
+Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o invalidación de referencias e iteradores.
+
+---
+
+<a id="1-4-10-mini-resumen"></a>
+
+### 1.4.10. Mini resumen
+
+- **Qué es:** Preparar Ubuntu: GCC, G++ y herramientas básicas.
+- **Idea central:** En Ubuntu utilizaremos principalmente G++.
+- **Recordatorio:** g++ frente a gcc.
+- **Recordatorio:** comprobar versión.
+- **Recordatorio:** opciones -std, -Wall, -Wextra y -Wpedantic.
+- **Recordatorio:** directorios de trabajo y permisos de ejecución.
+
+<a id="1-4-11-conexiones-con-otros-apartados"></a>
+
+### 1.4.11. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [1.3. Historia y estándares de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-3-historia-y-estandares-de-cpp) | Es el concepto anterior y aporta el contexto inmediato para **Preparar Ubuntu: GCC, G++ y herramientas básicas**. |
+| [1.5. Primer programa y función main](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-5-primer-programa-y-funcion-main) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [2.1. Objeto, valor, tipo y variable](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-1-objeto-valor-tipo-y-variable) | Conecta este concepto con **Objetos, tipos, variables, expresiones y entrada/salida**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="1-4-12-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 1.4.12. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="1-4-13-siguiente-lectura-recomendada"></a>
+
+### 1.4.13. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [1.5. Primer programa y función main](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-5-primer-programa-y-funcion-main)
+
+---
+
+<a id="1-5-primer-programa-y-funcion-main"></a>
+
+## 1.5. Primer programa y función main
+
+> **Nivel orientativo:** 🟢 Básico
+
+Todo programa alojado de C++ tiene un punto de entrada main. En un ejemplo mínimo aparecen ya varios conceptos: una directiva include, un nombre cualificado de la biblioteca estándar, una llamada implícita al runtime y un valor de retorno al sistema.
+
+<a id="1-5-1-idea-intuitiva-y-objetivo"></a>
+
+### 1.5.1. Idea intuitiva y objetivo
+
+Todo programa alojado de C++ tiene un punto de entrada main. En un ejemplo mínimo aparecen ya varios conceptos: una directiva include, un nombre cualificado de la biblioteca estándar, una llamada implícita al runtime y un valor de retorno al sistema.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="1-5-2-conceptos-fundamentales"></a>
+
+### 1.5.2. Conceptos fundamentales
+
+- **#include <iostream>.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **int main().** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **std::cout.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **códigos de salida.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **caracteres de nueva línea.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="1-5-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 1.5.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="1-5-4-ejemplo-minimo"></a>
+
+### 1.5.4. Ejemplo mínimo
+
+```cpp
+#include <iostream>
+
+int main() {
     std::cout << "Hola mundo\n";
     return 0;
 }
 ```
 
-Podemos distinguir cuatro elementos importantes.
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
 
-### `#include <iostream>`
+<a id="1-5-5-resultado-esperado"></a>
 
-Incluye las declaraciones necesarias para utilizar las herramientas estándar de entrada y salida.
-
-### `int main()`
-
-`main()` es el punto de entrada del programa.
-
-La ejecución comienza aquí.
-
-### `std::cout`
-
-Representa el flujo estándar de salida.
-
-```cpp
-std::cout << "Hola mundo\n";
-```
-
-envía texto hacia la terminal.
-
-### `return 0`
-
-Indica que el programa ha finalizado correctamente.
-
----
-
-### Código previsto
+### 1.5.5. Resultado esperado
 
 ```text
-cpp/
-└── 01_introduccion/
-    └── 01_hola_mundo.cpp
+Hola mundo
 ```
+
+<a id="1-5-6-codigo-ejemplo-previsto"></a>
+
+### 1.5.6. Código ejemplo previsto
+
+**Ruta prevista:** `C++/01_programar_cpp_y_el_proceso_de_construccion/05_primer_programa_y_funcion_main.cpp`
+
+El código completo deberá aislar **Primer programa y función main** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="1-5-7-buenas-practicas"></a>
+
+### 1.5.7. Buenas prácticas
+
+Preferir '\n' cuando no se necesita forzar un flush.
+
+<a id="1-5-8-errores-frecuentes"></a>
+
+### 1.5.8. Errores frecuentes
+
+Copiar `using namespace std;` en todos los ejemplos sin comprender sus efectos.
 
 ---
 
-<a id="1-3-estructura-programa"></a>
+<a id="1-5-9-mini-resumen"></a>
 
-## 1.3. Estructura básica de un programa
+### 1.5.9. Mini resumen
 
-Un programa real puede contener:
+- **Qué es:** Primer programa y función main.
+- **Idea central:** Todo programa alojado de C++ tiene un punto de entrada main.
+- **Recordatorio:** #include <iostream>.
+- **Recordatorio:** int main().
+- **Recordatorio:** std::cout.
+- **Recordatorio:** códigos de salida.
 
-```text
-Programa C++
-│
-├── Directivas del preprocesador
-├── Includes
-├── Namespaces
-├── Constantes
-├── Tipos
-├── Clases
-├── Funciones
-└── main()
-```
+<a id="1-5-10-conexiones-con-otros-apartados"></a>
 
-Ejemplo:
+### 1.5.10. Conexiones con otros apartados
 
-```cpp
-#include <iostream>
+| Apartado | Relación |
+|---|---|
+| [1.4. Preparar Ubuntu: GCC, G++ y herramientas básicas](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-4-preparar-ubuntu-gcc-g-y-herramientas-basicas) | Es el concepto anterior y aporta el contexto inmediato para **Primer programa y función main**. |
+| [1.6. De .cpp a ejecutable: preprocesado, compilación y enlazado](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-de-cpp-a-ejecutable-preprocesado-compilacion-y-enlazado) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [2.1. Objeto, valor, tipo y variable](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-1-objeto-valor-tipo-y-variable) | Conecta este concepto con **Objetos, tipos, variables, expresiones y entrada/salida**, donde la misma base se utiliza desde otra perspectiva. |
 
-double calcular_area(double ancho, double alto)
-{
-    return ancho * alto;
-}
+<a id="1-5-11-posibles-relaciones-con-otras-disciplinas"></a>
 
-int main()
-{
-    double area = calcular_area(3.0, 4.0);
+### 1.5.11. Posibles relaciones con otras disciplinas
 
-    std::cout << "Área: " << area << '\n';
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
 
-    return 0;
-}
-```
+<a id="1-5-12-siguiente-lectura-recomendada"></a>
 
-Aquí `main()` no realiza directamente todo el trabajo.
+### 1.5.12. Siguiente lectura recomendada
 
-Delega el cálculo en:
-
-```cpp
-calcular_area()
-```
-
-Este principio será fundamental a medida que los programas aumenten de tamaño.
+**Siguiente lectura recomendada:** [1.6. De .cpp a ejecutable: preprocesado, compilación y enlazado](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-de-cpp-a-ejecutable-preprocesado-compilacion-y-enlazado)
 
 ---
 
-<a id="1-4-compilacion"></a>
+<a id="1-6-de-cpp-a-ejecutable-preprocesado-compilacion-y-enlazado"></a>
 
-## 1.4. Compilación, enlazado y ejecución
+## 1.6. De .cpp a ejecutable: preprocesado, compilación y enlazado
 
-Una diferencia importante respecto a lenguajes interpretados es que normalmente no ejecutamos directamente el archivo `.cpp`.
+> **Nivel orientativo:** 🟢 Básico
 
-Un flujo simplificado es:
+Un archivo fuente no se ejecuta directamente. De forma simplificada pasa por preprocesado, traducción a código objeto y enlazado. Entender esta cadena permite diagnosticar por qué un error de compilación es distinto de un error de linker.
+
+### Mapa del subapartado
 
 ```mermaid
+%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    A["Código fuente<br/>programa.cpp"]
-    B["Preprocesador"]
-    C["Compilador"]
-    D["Código objeto"]
-    E["Linker"]
-    F["Ejecutable"]
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
+    N1_6["1.6. De .cpp a ejecutable: preprocesado, compilación y enlazado"]
+    N1_6 --> N1_6_1["1.6.1. Idea intuitiva y objetivo"]
+    N1_6_1 --> N1_6_2["1.6.2. Conceptos fundamentales"]
+    N1_6_2 --> N1_6_3["1.6.3. Cómo interpretar este concepto en C++"]
+    N1_6_3 --> N1_6_4["1.6.4. Ejemplo mínimo"]
+    N1_6_4 --> N1_6_5["1.6.5. Código ejemplo previsto"]
+    N1_6_5 --> N1_6_6["1.6.6. Imágenes y resultado visual previstos"]
+    N1_6_6 --> N1_6_7["1.6.7. Vídeo previsto"]
+    N1_6_7 --> N1_6_8["1.6.8. Buenas prácticas"]
+    N1_6_8 --> N1_6_9["1.6.9. Errores frecuentes"]
+    N1_6_9 --> N1_6_10["1.6.10. Mini resumen"]
+    N1_6_10 --> N1_6_11["1.6.11. Conexiones con otros apartados"]
+    N1_6_11 --> N1_6_12["1.6.12. Posibles relaciones con otras disciplinas"]
+    N1_6_12 --> N1_6_13["1.6.13. Siguiente lectura recomendada"]
+    click N1_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-de-cpp-a-ejecutable-preprocesado-compilacion-y-enlazado"
+    click N1_6_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-1-idea-intuitiva-y-objetivo"
+    click N1_6_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-2-conceptos-fundamentales"
+    click N1_6_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-3-como-interpretar-este-concepto-en-cpp"
+    click N1_6_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-4-ejemplo-minimo"
+    click N1_6_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-5-codigo-ejemplo-previsto"
+    click N1_6_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-6-imagenes-y-resultado-visual-previstos"
+    click N1_6_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-7-video-previsto"
+    click N1_6_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-8-buenas-practicas"
+    click N1_6_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-9-errores-frecuentes"
+    click N1_6_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-10-mini-resumen"
+    click N1_6_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-11-conexiones-con-otros-apartados"
+    click N1_6_12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-12-posibles-relaciones-con-otras-disciplinas"
+    click N1_6_13 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-13-siguiente-lectura-recomendada"
 ```
 
-Con GCC:
+<a id="1-6-1-idea-intuitiva-y-objetivo"></a>
+
+### 1.6.1. Idea intuitiva y objetivo
+
+Un archivo fuente no se ejecuta directamente. De forma simplificada pasa por preprocesado, traducción a código objeto y enlazado. Entender esta cadena permite diagnosticar por qué un error de compilación es distinto de un error de linker.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="1-6-2-conceptos-fundamentales"></a>
+
+### 1.6.2. Conceptos fundamentales
+
+- **translation unit.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **archivo objeto .o.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **símbolos.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **linker.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **bibliotecas.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="1-6-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 1.6.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="1-6-4-ejemplo-minimo"></a>
+
+### 1.6.4. Ejemplo mínimo
 
 ```bash
-g++ programa.cpp -o programa
-```
-
-y posteriormente:
-
-```bash
+g++ -std=c++20 -c main.cpp -o main.o
+g++ main.o -o programa
 ./programa
 ```
 
-Una opción recomendable durante el aprendizaje es activar advertencias:
+<a id="1-6-5-codigo-ejemplo-previsto"></a>
 
-```bash
-g++ -std=c++20 -Wall -Wextra -Wpedantic programa.cpp -o programa
-```
+### 1.6.5. Código ejemplo previsto
 
-Las advertencias del compilador permiten detectar muchos errores antes incluso de ejecutar el programa.
+**Ruta prevista:** `C++/01_programar_cpp_y_el_proceso_de_construccion/06_de_cpp_a_ejecutable_preprocesado_compilacion_y_enlazado.cpp`
+
+El código completo deberá aislar **De .cpp a ejecutable: preprocesado, compilación y enlazado** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="1-6-6-imagenes-y-resultado-visual-previstos"></a>
+
+### 1.6.6. Imágenes y resultado visual previstos
+
+Mermaid detallado .cpp → preprocesador → compilador → .o → linker → ejecutable.
+
+**Ruta prevista:** `C++/assets/01_programar_cpp_y_el_proceso_de_construccion/06_de_cpp_a_ejecutable_preprocesado_compilacion_y_enlazado.png`
+
+La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
+
+<a id="1-6-7-video-previsto"></a>
+
+### 1.6.7. Vídeo previsto
+
+Vídeo de terminal generando primero main.o y después el ejecutable.
+
+**Ruta prevista:** `C++/assets/01_programar_cpp_y_el_proceso_de_construccion/06_de_cpp_a_ejecutable_preprocesado_compilacion_y_enlazado.mp4`
+
+El vídeo será corto y demostrativo: deberá mostrar la ejecución o evolución temporal que una captura estática no puede representar adecuadamente.
+
+<a id="1-6-8-buenas-practicas"></a>
+
+### 1.6.8. Buenas prácticas
+
+Preferir la forma que haga explícitas intención, ownership, lifetime y restricciones; reutilizar la biblioteca estándar antes de duplicar una abstracción existente.
+
+<a id="1-6-9-errores-frecuentes"></a>
+
+### 1.6.9. Errores frecuentes
+
+Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o invalidación de referencias e iteradores.
 
 ---
 
-<a id="1-5-includes"></a>
+<a id="1-6-10-mini-resumen"></a>
 
-## 1.5. Archivos de cabecera e `#include`
+### 1.6.10. Mini resumen
 
-C++ dispone de una biblioteca estándar extensa.
+- **Qué es:** De .cpp a ejecutable: preprocesado, compilación y enlazado.
+- **Idea central:** Un archivo fuente no se ejecuta directamente.
+- **Recordatorio:** translation unit.
+- **Recordatorio:** archivo objeto .o.
+- **Recordatorio:** símbolos.
+- **Recordatorio:** linker.
 
-Por ejemplo:
+<a id="1-6-11-conexiones-con-otros-apartados"></a>
 
-```cpp
-#include <iostream>
-#include <vector>
-#include <string>
-#include <memory>
-#include <algorithm>
-```
+### 1.6.11. Conexiones con otros apartados
 
-Cada cabecera proporciona determinadas herramientas.
-
-| Cabecera | Algunos elementos |
+| Apartado | Relación |
 |---|---|
-| `<iostream>` | `std::cout`, `std::cin` |
-| `<vector>` | `std::vector` |
-| `<string>` | `std::string` |
-| `<array>` | `std::array` |
-| `<memory>` | smart pointers |
-| `<algorithm>` | algoritmos |
-| `<thread>` | threads |
-| `<mutex>` | exclusión mutua |
+| [1.5. Primer programa y función main](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-5-primer-programa-y-funcion-main) | Es el concepto anterior y aporta el contexto inmediato para **De .cpp a ejecutable: preprocesado, compilación y enlazado**. |
+| [1.7. Comentarios, formato y legibilidad](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-7-comentarios-formato-y-legibilidad) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [2.1. Objeto, valor, tipo y variable](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-1-objeto-valor-tipo-y-variable) | Conecta este concepto con **Objetos, tipos, variables, expresiones y entrada/salida**, donde la misma base se utiliza desde otra perspectiva. |
 
-No es recomendable añadir cabeceras sin necesidad.
+<a id="1-6-12-posibles-relaciones-con-otras-disciplinas"></a>
 
----
+### 1.6.12. Posibles relaciones con otras disciplinas
 
-<a id="1-6-namespaces"></a>
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
 
-## 1.6. Espacios de nombres
+<a id="1-6-13-siguiente-lectura-recomendada"></a>
 
-La biblioteca estándar utiliza el namespace:
+### 1.6.13. Siguiente lectura recomendada
 
-```cpp
-std
-```
-
-Por eso escribimos:
-
-```cpp
-std::cout
-std::vector
-std::string
-```
-
-Un namespace evita colisiones entre nombres.
-
-Podemos crear uno propio:
-
-```cpp
-namespace robot
-{
-    double velocidad_maxima = 2.0;
-}
-```
-
-y acceder mediante:
-
-```cpp
-robot::velocidad_maxima
-```
-
-En ejemplos muy pequeños podemos encontrar:
-
-```cpp
-using namespace std;
-```
-
-pero en proyectos grandes resulta generalmente preferible indicar explícitamente:
-
-```cpp
-std::
-```
-
-porque hace más claro de dónde procede cada símbolo y reduce posibles conflictos.
+**Siguiente lectura recomendada:** [1.7. Comentarios, formato y legibilidad](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-7-comentarios-formato-y-legibilidad)
 
 ---
 
-# 2. Fundamentos del lenguaje
+<a id="1-7-comentarios-formato-y-legibilidad"></a>
+
+## 1.7. Comentarios, formato y legibilidad
+
+> **Nivel orientativo:** 🟢 Básico
+
+La legibilidad no es un adorno: el código se lee muchas más veces de las que se escribe. Los comentarios deben explicar intención, restricciones o decisiones; no repetir literalmente lo que una instrucción ya expresa.
+
+<a id="1-7-1-idea-intuitiva-y-objetivo"></a>
+
+### 1.7.1. Idea intuitiva y objetivo
+
+La legibilidad no es un adorno: el código se lee muchas más veces de las que se escribe. Los comentarios deben explicar intención, restricciones o decisiones; no repetir literalmente lo que una instrucción ya expresa.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="1-7-2-conceptos-fundamentales"></a>
+
+### 1.7.2. Conceptos fundamentales
+
+- **// y /* ... */.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **indentación consistente.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **nombres expresivos.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **comentarios sobre el porqué.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **evitar código comentado permanentemente.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="1-7-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 1.7.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="1-7-4-ejemplo-minimo"></a>
+
+### 1.7.4. Ejemplo mínimo
+
+```cpp
+// Límite físico del actuador; no superar este valor.
+constexpr double velocidad_maxima = 2.0;
+```
+
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
+
+<a id="1-7-5-codigo-ejemplo-previsto"></a>
+
+### 1.7.5. Código ejemplo previsto
+
+**Ruta prevista:** `C++/01_programar_cpp_y_el_proceso_de_construccion/07_comentarios_formato_y_legibilidad.cpp`
+
+El código completo deberá aislar **Comentarios, formato y legibilidad** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="1-7-6-buenas-practicas"></a>
+
+### 1.7.6. Buenas prácticas
+
+Nombrar variables y funciones de forma que el comentario pueda centrarse en la intención.
+
+<a id="1-7-7-errores-frecuentes"></a>
+
+### 1.7.7. Errores frecuentes
+
+Comentarios desactualizados, abreviaturas crípticas y bloques gigantes sin funciones.
+
+<a id="1-7-8-mini-resumen"></a>
+
+### 1.7.8. Mini resumen
+
+- **Qué es:** Comentarios, formato y legibilidad.
+- **Idea central:** La legibilidad no es un adorno: el código se lee muchas más veces de las que se escribe.
+- **Recordatorio:** // y /* ... */.
+- **Recordatorio:** indentación consistente.
+- **Recordatorio:** nombres expresivos.
+- **Recordatorio:** comentarios sobre el porqué.
+
+<a id="1-7-9-conexiones-con-otros-apartados"></a>
+
+### 1.7.9. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [1.6. De .cpp a ejecutable: preprocesado, compilación y enlazado](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#1-6-de-cpp-a-ejecutable-preprocesado-compilacion-y-enlazado) | Es el concepto anterior y aporta el contexto inmediato para **Comentarios, formato y legibilidad**. |
+| [2.1. Objeto, valor, tipo y variable](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-1-objeto-valor-tipo-y-variable) | Conecta este concepto con **Objetos, tipos, variables, expresiones y entrada/salida**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="1-7-10-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 1.7.10. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="1-7-11-siguiente-lectura-recomendada"></a>
+
+### 1.7.11. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [2. Objetos, tipos, variables, expresiones y entrada/salida](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-objetos-tipos-variables-expresiones-y-entrada-salida)
+
+---
+
+## 🧠 Qué deberías saber después del apartado 1
+
+- [ ] Puedo explicar **1.1. Qué significa programar** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **1.2. Qué es C++ y qué problemas resuelve** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **1.3. Historia y estándares de C++** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **1.4. Preparar Ubuntu: GCC, G++ y herramientas básicas** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **1.5. Primer programa y función main** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **1.6. De .cpp a ejecutable: preprocesado, compilación y enlazado** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **1.7. Comentarios, formato y legibilidad** y reconocer un ejemplo correcto de uso.
+
+[⬆️ Volver al mapa del apartado](#1-programar-cpp-y-el-proceso-de-construccion)
+
+---
+
+<a id="2-objetos-tipos-variables-expresiones-y-entrada-salida"></a>
+
+# 2. Objetos, tipos, variables, expresiones y entrada/salida
 
 ## Bibliografía y enlaces de interés
 
-- C++ Core Guidelines.
-- Bjarne Stroustrup — *Programming: Principles and Practice Using C++*.
-- Documentación de la biblioteca estándar de C++.
-
----
-
-<a id="2-1-variables"></a>
-
-## 2.1. Variables y tipos de datos
-
-Una variable almacena un valor.
-
-```cpp
-int edad = 25;
-double velocidad = 1.5;
-bool obstaculo = false;
-char letra = 'A';
-```
-
-Algunos tipos fundamentales son:
-
-| Tipo | Ejemplo | Uso habitual |
-|---|---|---|
-| `bool` | `true` | valores lógicos |
-| `char` | `'A'` | caracteres |
-| `int` | `42` | enteros |
-| `float` | `1.5f` | reales |
-| `double` | `1.5` | reales con mayor precisión habitual |
-| `std::string` | `"Robot"` | texto |
-
-Ejemplo robótico:
-
-```cpp
-double posicion_x = 1.2;
-double posicion_y = -0.5;
-double velocidad = 0.8;
-bool emergencia = false;
-```
-
----
-
-<a id="2-2-const-auto"></a>
-
-## 2.2. `const`, `constexpr` y `auto`
-
-### `const`
-
-Indica que un valor no debería modificarse después de inicializarlo.
-
-```cpp
-const double radio_rueda = 0.05;
-```
-
-Intentar posteriormente:
-
-```cpp
-radio_rueda = 0.10;
-```
-
-produciría un error.
-
-### `constexpr`
-
-Permite expresar valores que pueden conocerse en tiempo de compilación.
-
-```cpp
-constexpr double PI = 3.141592653589793;
-```
-
-### `auto`
-
-Permite que el compilador deduzca el tipo.
-
-```cpp
-auto velocidad = 1.5;
-auto numero_motores = 4;
-```
-
-No significa que C++ haya dejado de tener tipos.
-
-El tipo sigue existiendo; simplemente es deducido por el compilador.
-
----
-
-<a id="2-3-operadores"></a>
-
-## 2.3. Operadores
-
-### Aritméticos
-
-```cpp
-+  -  *  /  %
-```
-
-### Comparación
-
-```cpp
-==  !=  <  >  <=  >=
-```
-
-### Lógicos
-
-```cpp
-&&  ||  !
-```
-
-Ejemplo:
-
-```cpp
-if (distancia < 0.5 && velocidad > 0.0)
-{
-    std::cout << "Obstáculo cercano\n";
-}
-```
-
----
-
-<a id="2-4-entrada-salida"></a>
-
-## 2.4. Entrada y salida
-
-Salida:
-
-```cpp
-std::cout << "Velocidad: " << velocidad << '\n';
-```
-
-Entrada:
-
-```cpp
-double velocidad;
-
-std::cout << "Introduce velocidad: ";
-std::cin >> velocidad;
-```
-
-Ejemplo completo:
-
-```cpp
-#include <iostream>
-
-int main()
-{
-    double distancia;
-
-    std::cout << "Distancia al obstáculo: ";
-    std::cin >> distancia;
-
-    if (distancia < 0.5)
-    {
-        std::cout << "Detener robot\n";
-    }
-
-    return 0;
-}
-```
-
----
-
-<a id="2-5-conversiones"></a>
-
-## 2.5. Conversiones de tipos
-
-Algunas conversiones son implícitas:
-
-```cpp
-int numero = 10;
-double valor = numero;
-```
-
-Otras deberían escribirse explícitamente.
-
-```cpp
-double distancia = 3.75;
-
-int distancia_entera =
-    static_cast<int>(distancia);
-```
-
-C++ proporciona distintas conversiones explícitas.
-
-Una de las más utilizadas y fáciles de reconocer es:
-
-```cpp
-static_cast<T>()
-```
-
-Evitar conversiones innecesarias ayuda a reducir errores.
-
----
-
-<a id="2-6-enum"></a>
-
-## 2.6. Enumeraciones
-
-Una enumeración permite representar un conjunto limitado de estados.
-
-```cpp
-enum class EstadoRobot
-{
-    Detenido,
-    Moviendose,
-    Error
-};
-```
-
-Podemos usarla:
-
-```cpp
-EstadoRobot estado = EstadoRobot::Detenido;
-```
-
-Esto resulta mucho más descriptivo que utilizar números arbitrarios como:
-
-```cpp
-int estado = 0;
-```
-
----
-
-<a id="2-7-struct"></a>
-
-## 2.7. `struct`
-
-Una estructura agrupa datos relacionados.
-
-```cpp
-struct Pose2D
-{
-    double x;
-    double y;
-    double theta;
-};
-```
-
-Podemos crear:
-
-```cpp
-Pose2D pose{1.0, 2.0, 0.5};
-
-std::cout << pose.x << '\n';
-```
-
-Este ejemplo ya resulta muy cercano a problemas reales de robótica.
-
-Una pose 2D puede representarse mediante:
-
-\[
-\mathbf{x}
-=
-\begin{bmatrix}
-x \\
-y \\
-\theta
-\end{bmatrix}
-\]
-
-y en C++ podemos agrupar esos tres valores mediante una estructura.
-
----
-
-# 3. Control de flujo y funciones
-
-## Bibliografía y enlaces de interés
-
-- C++ Core Guidelines.
-- Documentación del lenguaje C++.
-- Bjarne Stroustrup — *A Tour of C++*.
-
----
-
-<a id="3-1-condicionales"></a>
-
-## 3.1. Condicionales
-
-### `if`
-
-```cpp
-if (distancia < 0.3)
-{
-    detener();
-}
-else
-{
-    avanzar();
-}
-```
-
-También podemos utilizar:
-
-```cpp
-if (...)
-{
-}
-else if (...)
-{
-}
-else
-{
-}
-```
-
-### `switch`
-
-Es útil cuando una variable puede encontrarse en varios estados discretos.
-
-```cpp
-switch (modo)
-{
-    case 0:
-        std::cout << "Manual\n";
-        break;
-
-    case 1:
-        std::cout << "Automático\n";
-        break;
-
-    default:
-        std::cout << "Modo desconocido\n";
-        break;
-}
-```
-
----
-
-<a id="3-2-bucles"></a>
-
-## 3.2. Bucles
-
-### `for`
-
-```cpp
-for (int i = 0; i < 10; ++i)
-{
-    std::cout << i << '\n';
-}
-```
-
-### `while`
-
-```cpp
-while (robot_activo)
-{
-    actualizar_sensores();
-}
-```
-
-### Range-based `for`
-
-```cpp
-std::vector<double> medidas{1.2, 1.5, 0.8};
-
-for (double medida : medidas)
-{
-    std::cout << medida << '\n';
-}
-```
-
----
-
-<a id="3-3-funciones"></a>
-
-## 3.3. Funciones
-
-Las funciones permiten dividir un problema en operaciones más pequeñas.
-
-```cpp
-double calcular_velocidad(
-    double distancia,
-    double tiempo)
-{
-    return distancia / tiempo;
-}
-```
-
-Uso:
-
-```cpp
-double v = calcular_velocidad(10.0, 2.0);
-```
-
-Una función tiene:
-
-```text
-Tipo de retorno
-      ↓
-double calcular_velocidad(double distancia, double tiempo)
-        ↑                    ↑
-      Nombre              Parámetros
-```
-
-Una función que no devuelve ningún valor utiliza:
-
-```cpp
-void
-```
-
-Ejemplo:
-
-```cpp
-void detener_robot()
-{
-    std::cout << "Robot detenido\n";
-}
-```
-
----
-
-<a id="3-4-parametros"></a>
-
-## 3.4. Paso por valor y referencia
-
-### Por valor
-
-```cpp
-void incrementar(int numero)
-{
-    numero++;
-}
-```
-
-La función recibe una copia.
-
-### Por referencia
-
-```cpp
-void incrementar(int& numero)
-{
-    numero++;
-}
-```
-
-Ahora se modifica el objeto original.
-
-### Referencia constante
-
-Para objetos grandes que solo queremos leer es habitual utilizar:
-
-```cpp
-void mostrar_pose(const Pose2D& pose)
-{
-    std::cout << pose.x << '\n';
-}
-```
-
-Esto expresa dos ideas:
-
-```text
-&       → no necesitamos copiar el objeto
-const   → la función no debe modificarlo
-```
-
----
-
-<a id="3-5-sobrecarga"></a>
-
-## 3.5. Sobrecarga de funciones
-
-C++ permite utilizar el mismo nombre para funciones con parámetros diferentes.
-
-```cpp
-int suma(int a, int b)
-{
-    return a + b;
-}
-
-double suma(double a, double b)
-{
-    return a + b;
-}
-```
-
-El compilador seleccionará la función adecuada según los argumentos.
-
----
-
-<a id="3-6-ambito"></a>
-
-## 3.6. Ámbito y tiempo de vida
-
-Una variable definida dentro de un bloque solo está disponible dentro de ese ámbito.
-
-```cpp
-if (true)
-{
-    int valor = 10;
-}
-
-// valor ya no es accesible aquí
-```
-
-Este concepto será fundamental para comprender posteriormente:
-
-- destrucción automática de objetos;
-- RAII;
-- gestión de recursos;
-- referencias;
-- punteros.
-
----
-
-# 4. Memoria, referencias y punteros
-
-## Bibliografía y enlaces de interés
-
-- C++ Core Guidelines — Resource Management.
-- Scott Meyers — *Effective Modern C++*.
-- Bjarne Stroustrup — *A Tour of C++*.
-
----
-
-<a id="4-1-memoria"></a>
-
-## 4.1. Direcciones de memoria
-
-Cuando creamos:
-
-```cpp
-int numero = 42;
-```
-
-el valor debe almacenarse en algún lugar de memoria.
-
-Podemos obtener su dirección:
-
-```cpp
-std::cout << &numero << '\n';
-```
-
-Conceptualmente:
-
-```text
-Memoria
-
-Dirección        Contenido
-0x1000           42
-                 ↑
-               numero
-```
-
-Comprender esta separación entre:
-
-```text
-valor
-```
-
-y:
-
-```text
-dirección donde está el valor
-```
-
-es esencial para entender los punteros.
-
----
-
-<a id="4-2-referencias"></a>
-
-## 4.2. Referencias
-
-Una referencia actúa como otro nombre para un objeto existente.
-
-```cpp
-int velocidad = 10;
-
-int& referencia = velocidad;
-
-referencia = 20;
-```
-
-Ahora:
-
-```cpp
-velocidad == 20
-```
-
-Podemos imaginar:
-
-```text
-velocidad ─┐
-           ├──> mismo objeto
-referencia ┘
-```
-
----
-
-<a id="4-3-punteros"></a>
-
-## 4.3. Punteros
-
-Un puntero almacena una dirección de memoria.
-
-```cpp
-int numero = 42;
-
-int* ptr = &numero;
-```
-
-Representación conceptual:
-
-```text
-ptr
- │
- │ contiene dirección
- ▼
-numero
-42
-```
-
-Para acceder al valor apuntado:
-
-```cpp
-std::cout << *ptr << '\n';
-```
-
-El operador:
-
-```cpp
-*
-```
-
-permite desreferenciar el puntero.
-
-Un puntero también puede no apuntar a ningún objeto:
-
-```cpp
-int* ptr = nullptr;
-```
-
-Antes de desreferenciar un puntero debemos asegurarnos de que apunta a un objeto válido.
-
----
-
-<a id="4-4-stack-heap"></a>
-
-## 4.4. Stack y heap
-
-De forma simplificada, durante el aprendizaje podemos distinguir dos zonas conceptuales.
-
-### Stack
-
-Los objetos locales suelen tener duración automática.
-
-```cpp
-void funcion()
-{
-    int numero = 10;
-}
-```
-
-Al finalizar la función, `numero` deja de existir.
-
-### Heap
-
-Permite reservar memoria dinámicamente.
-
-Tradicionalmente:
-
-```cpp
-int* numero = new int(10);
-```
-
-y posteriormente:
-
-```cpp
-delete numero;
-```
-
-Sin embargo, en C++ moderno normalmente intentaremos evitar gestionar manualmente `new` y `delete` siempre que exista una alternativa adecuada.
-
----
-
-<a id="4-5-memoria-dinamica"></a>
-
-## 4.5. Memoria dinámica
-
-El manejo manual de memoria introduce varios riesgos.
-
-### Memory leak
-
-Reservamos memoria:
-
-```cpp
-int* ptr = new int(5);
-```
-
-pero olvidamos:
-
-```cpp
-delete ptr;
-```
-
-### Dangling pointer
-
-El puntero continúa almacenando una dirección cuyo objeto ya no existe.
-
-### Double delete
-
-Intentamos liberar dos veces el mismo recurso.
-
-Estos problemas explican por qué uno de los conceptos más importantes de C++ moderno es:
-
-> asociar la vida de un recurso a la vida de un objeto.
-
-Esto nos lleva a RAII.
-
----
-
-<a id="4-6-raii"></a>
-
-## 4.6. RAII
-
-RAII significa:
-
-```text
-Resource Acquisition Is Initialization
-```
-
-La idea esencial es que un recurso pertenece a un objeto.
-
-Cuando el objeto se construye, adquiere el recurso.
-
-Cuando el objeto se destruye, libera el recurso.
+- [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Objetos, tipos, variables, expresiones y entrada/salida**.
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
+- [WG21 — Comité de estandarización de C++](https://www.open-std.org/jtc1/sc22/wg21/) — Portal del comité de estandarización; útil para entender la evolución del lenguaje y localizar documentos normativos y propuestas.
+- [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
+- [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
+- [cppreference — Fundamental types](https://en.cppreference.com/w/cpp/language/types) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Objetos, tipos, variables, expresiones y entrada/salida**.
+- [cppreference — Initialization](https://en.cppreference.com/w/cpp/language/initialization) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Objetos, tipos, variables, expresiones y entrada/salida**.
+- [cppreference — Expressions](https://en.cppreference.com/w/cpp/language/expressions) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Objetos, tipos, variables, expresiones y entrada/salida**.
+
+C++ razona constantemente en términos de tipos y objetos. Este bloque establece la base para comprender qué se almacena, cómo se inicializa, qué operaciones son válidas y cuándo una conversión puede perder información.
+
+Este bloque agrupa los conceptos **2.1–2.10**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
+
+## Mapa del apartado
 
 ```mermaid
+%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    A["Constructor"]
-    B["Objeto vivo"]
-    C["Uso del recurso"]
-    D["Destructor"]
-    E["Recurso liberado"]
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-```
-
-Esta filosofía no se aplica únicamente a memoria.
-
-También puede utilizarse para:
-
-- archivos;
-- sockets;
-- mutex;
-- conexiones;
-- dispositivos;
-- recursos gráficos.
-
-RAII es una de las ideas centrales para comprender correctamente C++.
-
----
-
-<a id="4-7-smart-pointers"></a>
-
-## 4.7. Smart pointers
-
-C++ dispone de objetos que representan propiedad sobre memoria dinámica.
-
-### `std::unique_ptr`
-
-Representa propiedad exclusiva.
-
-```cpp
-#include <memory>
-
-auto robot = std::make_unique<Robot>();
-```
-
-Existe un único propietario principal del objeto.
-
-### `std::shared_ptr`
-
-Permite compartir la propiedad.
-
-```cpp
-auto sensor = std::make_shared<Sensor>();
-```
-
-El recurso se mantiene mientras existan propietarios.
-
-### `std::weak_ptr`
-
-Permite observar un objeto gestionado mediante `shared_ptr` sin convertirse en propietario.
-
-Regla conceptual:
-
-```text
-¿Puede existir un único propietario?
-        │
-       Sí
-        ▼
-unique_ptr
-
-¿Necesitamos realmente propiedad compartida?
-        │
-       Sí
-        ▼
-shared_ptr
-```
-
-No deberíamos utilizar `shared_ptr` simplemente porque parezca más cómodo.
-
-La propiedad de los objetos debería ser explícita.
-
----
-
-# 5. Contenedores y Standard Library
-
-## Bibliografía y enlaces de interés
-
-- Documentación de la C++ Standard Library.
-- C++ Core Guidelines.
-- Bjarne Stroustrup — *A Tour of C++*.
-
----
-
-<a id="5-1-arrays"></a>
-
-## 5.1. Arrays
-
-Un array clásico contiene un número fijo de elementos del mismo tipo.
-
-```cpp
-double sensores[3] = {1.0, 1.5, 2.0};
-```
-
-Accedemos mediante índices:
-
-```cpp
-sensores[0]
-sensores[1]
-sensores[2]
-```
-
-Los índices comienzan en:
-
-```text
-0
-```
-
----
-
-<a id="5-2-std-array"></a>
-
-## 5.2. `std::array`
-
-Para arrays de tamaño fijo podemos utilizar:
-
-```cpp
-#include <array>
-
-std::array<double, 3> sensores{
-    1.0,
-    1.5,
-    2.0
-};
-```
-
-Tiene tamaño fijo, pero se integra mejor con otras herramientas de la biblioteca estándar.
-
----
-
-<a id="5-3-vector"></a>
-
-## 5.3. `std::vector`
-
-`std::vector` es uno de los contenedores más importantes de C++.
-
-```cpp
-#include <vector>
-
-std::vector<double> distancias{
-    1.2,
-    0.8,
-    2.4
-};
-```
-
-Podemos añadir elementos:
-
-```cpp
-distancias.push_back(1.5);
-```
-
-Consultar el tamaño:
-
-```cpp
-distancias.size();
-```
-
-Recorrerlo:
-
-```cpp
-for (double distancia : distancias)
-{
-    std::cout << distancia << '\n';
-}
-```
-
-En robótica puede utilizarse para representar:
-
-- mediciones;
-- puntos;
-- trayectorias;
-- detecciones;
-- landmarks;
-- comandos.
-
----
-
-<a id="5-4-string"></a>
-
-## 5.4. `std::string`
-
-Para manejar texto normalmente utilizaremos:
-
-```cpp
-std::string
-```
-
-Ejemplo:
-
-```cpp
-std::string nombre = "robot_01";
-```
-
-Concatenación:
-
-```cpp
-std::string mensaje =
-    "Robot: " + nombre;
-```
-
----
-
-<a id="5-5-mapas"></a>
-
-## 5.5. Mapas y conjuntos
-
-### `std::map`
-
-Relaciona una clave con un valor.
-
-```cpp
-std::map<std::string, double> sensores;
-
-sensores["frontal"] = 0.8;
-sensores["izquierdo"] = 1.4;
-```
-
-Conceptualmente:
-
-| Clave | Valor |
-|---|---:|
-| frontal | 0.8 |
-| izquierdo | 1.4 |
-
-### `std::unordered_map`
-
-Ofrece otra implementación basada habitualmente en hashing.
-
-### `std::set`
-
-Representa un conjunto de elementos únicos.
-
-```cpp
-std::set<int> ids;
-```
-
----
-
-<a id="5-6-colas"></a>
-
-## 5.6. Pilas, colas y `deque`
-
-C++ proporciona estructuras útiles para distintos algoritmos.
-
-### Pila
-
-```cpp
-std::stack<int>
-```
-
-Principio:
-
-```text
-LIFO
-Last In, First Out
-```
-
-### Cola
-
-```cpp
-std::queue<int>
-```
-
-Principio:
-
-```text
-FIFO
-First In, First Out
-```
-
-Estas estructuras aparecerán también en algoritmos como:
-
-- DFS;
-- BFS;
-- planificación;
-- procesamiento de tareas.
-
----
-
-<a id="5-7-iteradores"></a>
-
-## 5.7. Iteradores
-
-Los iteradores permiten recorrer contenedores de una forma común.
-
-```cpp
-for (
-    auto it = valores.begin();
-    it != valores.end();
-    ++it)
-{
-    std::cout << *it << '\n';
-}
-```
-
-Aunque muchas veces utilizaremos un range-based `for`, comprender los iteradores es importante porque gran parte de la biblioteca estándar está diseñada alrededor de ellos.
-
----
-
-<a id="5-8-algoritmos"></a>
-
-## 5.8. Algoritmos de la STL
-
-En vez de programar manualmente operaciones comunes, podemos utilizar algoritmos existentes.
-
-Ejemplo:
-
-```cpp
-#include <algorithm>
-
-std::sort(
-    valores.begin(),
-    valores.end()
-);
-```
-
-Buscar:
-
-```cpp
-auto it = std::find(
-    valores.begin(),
-    valores.end(),
-    objetivo
-);
-```
-
-Aplicar una operación:
-
-```cpp
-std::for_each(
-    valores.begin(),
-    valores.end(),
-    [](double x)
-    {
-        std::cout << x << '\n';
-    }
-);
-```
-
-Una regla útil es:
-
-> Antes de escribir manualmente un algoritmo genérico, comprobar si la biblioteca estándar ya proporciona una solución adecuada.
-
----
-
-# 6. Programación orientada a objetos
-
-## Bibliografía y enlaces de interés
-
-- Bjarne Stroustrup — *A Tour of C++*.
-- C++ Core Guidelines.
-- Scott Meyers — *Effective C++*.
-
----
-
-<a id="6-1-clases"></a>
-
-## 6.1. Clases y objetos
-
-Una clase permite agrupar:
-
-```text
-Estado + Comportamiento
-```
-
-Ejemplo:
-
-```cpp
-class Robot
-{
-public:
-    void avanzar(double velocidad)
-    {
-        velocidad_ = velocidad;
-    }
-
-    double velocidad() const
-    {
-        return velocidad_;
-    }
-
-private:
-    double velocidad_ = 0.0;
-};
-```
-
-Podemos crear un objeto:
-
-```cpp
-Robot robot;
-
-robot.avanzar(1.5);
-```
-
----
-
-<a id="6-2-encapsulacion"></a>
-
-## 6.2. Encapsulación
-
-Una clase puede controlar qué elementos son accesibles desde fuera.
-
-```cpp
-public:
-```
-
-Elementos accesibles desde el exterior.
-
-```cpp
-private:
-```
-
-Detalles internos de implementación.
-
-Ejemplo:
-
-```cpp
-class Motor
-{
-public:
-    void establecer_velocidad(double velocidad)
-    {
-        if (velocidad > velocidad_maxima_)
-        {
-            velocidad = velocidad_maxima_;
-        }
-
-        velocidad_ = velocidad;
-    }
-
-private:
-    double velocidad_ = 0.0;
-    double velocidad_maxima_ = 10.0;
-};
-```
-
-El usuario de la clase no modifica directamente:
-
-```cpp
-velocidad_
-```
-
-sino que utiliza una operación controlada.
-
----
-
-<a id="6-3-constructores"></a>
-
-## 6.3. Constructores y destructores
-
-Un constructor inicializa un objeto.
-
-```cpp
-class Robot
-{
-public:
-    Robot(std::string nombre)
-        : nombre_(std::move(nombre))
-    {
-    }
-
-private:
-    std::string nombre_;
-};
-```
-
-Uso:
-
-```cpp
-Robot robot("TurtleBot");
-```
-
-El destructor se ejecuta cuando termina la vida del objeto.
-
-```cpp
-~Robot()
-{
-}
-```
-
-Esta relación entre vida del objeto y liberación de recursos conecta directamente con RAII.
-
----
-
-<a id="6-4-herencia"></a>
-
-## 6.4. Herencia
-
-La herencia permite expresar una relación del tipo:
-
-```text
-A es un B
-```
-
-Ejemplo:
-
-```cpp
-class Sensor
-{
-public:
-    void activar()
-    {
-    }
-};
-
-class Lidar : public Sensor
-{
-};
-```
-
-Podemos interpretar:
-
-```text
-Lidar ES un Sensor
-```
-
----
-
-<a id="6-5-polimorfismo"></a>
-
-## 6.5. Polimorfismo
-
-Podemos definir comportamiento virtual.
-
-```cpp
-class Sensor
-{
-public:
-    virtual double leer() const = 0;
-
-    virtual ~Sensor() = default;
-};
-```
-
-Después:
-
-```cpp
-class Lidar : public Sensor
-{
-public:
-    double leer() const override
-    {
-        return 2.4;
-    }
-};
-```
-
-y:
-
-```cpp
-class Ultrasonido : public Sensor
-{
-public:
-    double leer() const override
-    {
-        return 0.8;
-    }
-};
-```
-
-Ambas clases pueden tratarse conceptualmente como:
-
-```text
-Sensor
-```
-
-aunque implementen el comportamiento de forma distinta.
-
----
-
-<a id="6-6-abstractas"></a>
-
-## 6.6. Clases abstractas
-
-Una función virtual pura se escribe:
-
-```cpp
-virtual double leer() const = 0;
-```
-
-Una clase que contiene funciones virtuales puras puede utilizarse como interfaz.
-
-Ejemplo conceptual:
-
-```text
-Sensor
-├── Lidar
-├── Cámara
-├── Ultrasonido
-└── Sensor infrarrojo
-```
-
-El resto del programa puede depender de la abstracción:
-
-```text
-Sensor
-```
-
-en lugar de depender directamente de todos los sensores concretos.
-
----
-
-<a id="6-7-composicion"></a>
-
-## 6.7. Composición frente a herencia
-
-No todas las relaciones deberían implementarse mediante herencia.
-
-Un robot:
-
-```text
-TIENE motores
-TIENE sensores
-TIENE batería
-TIENE controlador
-```
-
-Por tanto, una representación natural podría ser:
-
-```cpp
-class Robot
-{
-private:
-    Motor motor_izquierdo_;
-    Motor motor_derecho_;
-    Lidar lidar_;
-    Bateria bateria_;
-};
-```
-
-Esto es composición.
-
-Comparación conceptual:
-
-```text
-Herencia:
-Lidar ES un Sensor
-
-Composición:
-Robot TIENE un Lidar
-```
-
-Diseñar correctamente estas relaciones es una parte fundamental de la arquitectura del software.
-
----
-
-# 7. C++ moderno y programación genérica
-
-## Bibliografía y enlaces de interés
-
-- Scott Meyers — *Effective Modern C++*.
-- C++ Core Guidelines.
-- Bjarne Stroustrup — *A Tour of C++*.
-
----
-
-<a id="7-1-templates"></a>
-
-## 7.1. Templates
-
-Los templates permiten escribir código genérico.
-
-```cpp
-template<typename T>
-T suma(T a, T b)
-{
-    return a + b;
-}
-```
-
-Ahora puede utilizarse con distintos tipos:
-
-```cpp
-suma(2, 3);
-suma(2.5, 3.1);
-```
-
-La STL hace un uso intensivo de programación genérica.
-
-Por ejemplo:
-
-```cpp
-std::vector<int>
-std::vector<double>
-std::vector<Pose2D>
-```
-
-son instancias del mismo contenedor genérico con distintos tipos.
-
----
-
-<a id="7-2-lambdas"></a>
-
-## 7.2. Lambdas
-
-Una lambda permite crear una función directamente en el lugar donde la necesitamos.
-
-```cpp
-auto cuadrado = [](double x)
-{
-    return x * x;
-};
-```
-
-Uso:
-
-```cpp
-double resultado = cuadrado(3.0);
-```
-
-Las lambdas aparecen con frecuencia junto a:
-
-- algoritmos de STL;
-- callbacks;
-- procesamiento de eventos;
-- ROS 2;
-- programación concurrente.
-
-Ejemplo:
-
-```cpp
-std::sort(
-    puntos.begin(),
-    puntos.end(),
-    [](const Punto& a, const Punto& b)
-    {
-        return a.x < b.x;
-    }
-);
-```
-
----
-
-<a id="7-3-move"></a>
-
-## 7.3. Semántica de copia y movimiento
-
-Supongamos un objeto grande.
-
-Copiarlo puede implicar duplicar muchos recursos.
-
-C++ permite distinguir conceptualmente entre:
-
-```text
-Copiar
-```
-
-y:
-
-```text
-Transferir recursos
-```
-
-La transferencia se relaciona con la semántica de movimiento.
-
-```cpp
-std::vector<int> a{1, 2, 3};
-
-std::vector<int> b = std::move(a);
-```
-
-La idea no debería interpretarse simplemente como "hacer el programa más rápido".
-
-Está relacionada con la transferencia de recursos y con el estado válido de los objetos después de la operación.
-
-Este tema resulta especialmente importante al diseñar:
-
-- clases;
-- contenedores;
-- objetos propietarios de recursos.
-
----
-
-<a id="7-4-optional"></a>
-
-## 7.4. `std::optional` y `std::variant`
-
-### `std::optional`
-
-Representa un valor que puede existir o no.
-
-```cpp
-std::optional<double> buscar_distancia();
-```
-
-Puede expresar mucho mejor una ausencia de resultado que utilizar un número artificial como:
-
-```cpp
--9999
-```
-
-### `std::variant`
-
-Permite representar uno entre varios tipos posibles.
-
-```cpp
-std::variant<int, double, std::string>
-```
-
-Ambos permiten expresar situaciones del programa de forma más explícita mediante el sistema de tipos.
-
----
-
-<a id="7-5-deduccion"></a>
-
-## 7.5. Deducción de tipos
-
-`auto` resulta especialmente útil cuando el tipo completo sería innecesariamente largo.
-
-```cpp
-auto it = valores.begin();
-```
-
-También resulta natural con objetos creados mediante factories:
-
-```cpp
-auto robot = std::make_unique<Robot>();
-```
-
-Sin embargo:
-
-> utilizar `auto` no debería hacer que el código resulte más difícil de comprender.
-
-El objetivo es reducir ruido, no ocultar información importante.
-
----
-
-<a id="7-6-cpp-moderno"></a>
-
-## 7.6. Principios de C++ moderno
-
-Algunas ideas que aparecerán repetidamente son:
-
-- preferir objetos con vida automática;
-- evitar `new` y `delete` manuales cuando no sean necesarios;
-- utilizar RAII;
-- expresar propiedad explícitamente;
-- utilizar contenedores estándar;
-- utilizar algoritmos estándar;
-- usar `const` siempre que exprese correctamente la intención;
-- minimizar estados globales;
-- evitar punteros sin una semántica clara;
-- dejar que los tipos representen la intención del programa.
-
-Una evolución conceptual sería:
-
-```text
-C++ inicial
-    ↓
-"¿Cómo hago que funcione?"
-
-C++ intermedio
-    ↓
-"¿Cómo organizo el programa?"
-
-C++ moderno
-    ↓
-"¿Cómo expreso claramente propiedad,
-vida, tipos y responsabilidades?"
-```
-
----
-
-# 8. Errores, concurrencia y rendimiento
-
-## Bibliografía y enlaces de interés
-
-- C++ Core Guidelines.
-- Documentación de sanitizers de GCC/Clang.
-- Documentación estándar de concurrencia de C++.
-
----
-
-<a id="8-1-errores"></a>
-
-## 8.1. Errores de compilación, enlazado y ejecución
-
-Es útil distinguir varios tipos.
-
-### Error de compilación
-
-```cpp
-int numero = "hola";
-```
-
-El compilador detecta que los tipos no son compatibles.
-
-### Error de linker
-
-Puede ocurrir si declaramos una función:
-
-```cpp
-void mover_robot();
-```
-
-la utilizamos, pero nunca proporcionamos su definición.
-
-### Error de ejecución
-
-El programa compila correctamente, pero falla durante su ejecución.
-
-### Error lógico
-
-El programa funciona aparentemente con normalidad, pero produce un resultado incorrecto.
-
-Este último puede ser especialmente difícil de detectar.
-
----
-
-<a id="8-2-excepciones"></a>
-
-## 8.2. Excepciones
-
-Las excepciones permiten representar determinados errores.
-
-```cpp
-throw std::runtime_error(
-    "No se pudo abrir el sensor"
-);
-```
-
-Podemos capturar:
-
-```cpp
-try
-{
-    iniciar_sensor();
-}
-catch (const std::exception& e)
-{
-    std::cerr << e.what() << '\n';
-}
-```
-
-Las excepciones no sustituyen a todas las estrategias de gestión de errores.
-
-La estrategia adecuada depende del contexto del programa y de los requisitos del sistema.
-
----
-
-<a id="8-3-ub"></a>
-
-## 8.3. Comportamiento indefinido
-
-Uno de los conceptos más importantes de C++ es el comportamiento indefinido.
-
-Ejemplo:
-
-```cpp
-int* ptr = nullptr;
-
-std::cout << *ptr;
-```
-
-Estamos intentando acceder mediante un puntero que no apunta a un objeto válido.
-
-Otros problemas habituales incluyen:
-
-- accesos fuera de los límites de un array;
-- utilizar objetos después de destruirlos;
-- ciertas condiciones de carrera;
-- utilizar valores no inicializados en determinados contextos.
-
-Por ello es importante combinar:
-
-```text
-Diseño correcto
-+
-Warnings
-+
-Debugging
-+
-Sanitizers
-+
-Tests
-```
-
----
-
-<a id="8-4-threads"></a>
-
-## 8.4. Threads
-
-Un programa puede ejecutar diferentes tareas concurrentemente.
-
-```cpp
-#include <thread>
-
-void leer_sensor()
-{
-}
-
-int main()
-{
-    std::thread hilo(leer_sensor);
-
-    hilo.join();
-}
-```
-
-En robótica podríamos tener conceptualmente:
-
-```text
-Thread 1 → adquisición de sensor
-Thread 2 → procesamiento
-Thread 3 → comunicación
-Thread 4 → interfaz
-```
-
-Sin embargo, añadir threads también introduce nuevos problemas de sincronización.
-
----
-
-<a id="8-5-mutex"></a>
-
-## 8.5. Mutex y condiciones de carrera
-
-Supongamos que dos threads modifican el mismo dato simultáneamente.
-
-```text
-Thread A ─┐
-          ├──> variable compartida
-Thread B ─┘
-```
-
-Puede aparecer una condición de carrera.
-
-Un mutex permite proteger una región.
-
-```cpp
-std::mutex mutex;
-
-{
-    std::lock_guard<std::mutex> lock(mutex);
-
-    // recurso protegido
-}
-```
-
-Aquí vuelve a aparecer RAII.
-
-`lock_guard` bloquea el mutex al construirse y lo libera automáticamente cuando termina su vida.
-
----
-
-<a id="8-6-atomic"></a>
-
-## 8.6. Variables atómicas
-
-Para determinadas operaciones simples puede utilizarse:
-
-```cpp
-std::atomic<bool> activo{true};
-```
-
-Una variable atómica permite ciertas operaciones concurrentes sin utilizar un mutex convencional.
-
-Esto no significa que:
-
-```text
-atomic = solución universal a concurrencia
-```
-
-La concurrencia requiere comprender cuidadosamente:
-
-- quién comparte los datos;
-- quién los modifica;
-- qué operaciones deben sincronizarse;
-- qué garantías temporales necesitamos.
-
----
-
-<a id="8-7-rendimiento"></a>
-
-## 8.7. Rendimiento y optimización
-
-C++ permite escribir software de alto rendimiento, pero optimizar demasiado pronto puede complicar innecesariamente el código.
-
-Un proceso más razonable es:
-
-```mermaid
-flowchart LR
-    A["Código correcto"]
-    B["Medir"]
-    C["Encontrar cuello de botella"]
-    D["Optimizar"]
-    E["Volver a medir"]
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-```
-
-Aspectos que pueden influir:
-
-- algoritmos;
-- estructuras de datos;
-- número de asignaciones;
-- copias;
-- acceso a memoria;
-- caché;
-- paralelismo;
-- optimizaciones del compilador.
-
-En muchos casos seleccionar un algoritmo adecuado produce una mejora mucho mayor que una microoptimización del código.
-
----
-
-# 9. Organización de proyectos C++
-
-## Bibliografía y enlaces de interés
-
-- Documentación oficial de CMake.
-- C++ Core Guidelines.
-- Documentación de GCC / Clang.
-- Documentación de GDB / LLDB.
-
----
-
-<a id="9-1-hpp-cpp"></a>
-
-## 9.1. Separación `.hpp` / `.cpp`
-
-Un proyecto puede separar declaraciones e implementaciones.
-
-### `robot.hpp`
-
-```cpp
-#pragma once
-
-class Robot
-{
-public:
-    void avanzar(double velocidad);
-
-private:
-    double velocidad_ = 0.0;
-};
-```
-
-### `robot.cpp`
-
-```cpp
-#include "robot.hpp"
-
-void Robot::avanzar(double velocidad)
-{
-    velocidad_ = velocidad;
-}
-```
-
-### `main.cpp`
-
-```cpp
-#include "robot.hpp"
-
-int main()
-{
-    Robot robot;
-
-    robot.avanzar(1.0);
-
-    return 0;
-}
-```
-
----
-
-<a id="9-2-varios-archivos"></a>
-
-## 9.2. Proyectos con varios archivos
-
-Una estructura básica podría ser:
-
-```text
-robot_project/
-│
-├── CMakeLists.txt
-│
-├── include/
-│   └── robot/
-│       ├── robot.hpp
-│       └── sensor.hpp
-│
-├── src/
-│   ├── main.cpp
-│   ├── robot.cpp
-│   └── sensor.cpp
-│
-└── tests/
-    └── test_robot.cpp
-```
-
-A medida que el proyecto aumenta de tamaño, la organización deja de ser una cuestión estética.
-
-Ayuda a separar responsabilidades.
-
----
-
-<a id="9-3-cmake"></a>
-
-## 9.3. CMake
-
-Compilar manualmente:
-
-```bash
-g++ main.cpp robot.cpp sensor.cpp -o robot
-```
-
-puede ser suficiente para un proyecto pequeño.
-
-Pero un proyecto real puede tener:
-
-- decenas de archivos;
-- bibliotecas externas;
-- distintos ejecutables;
-- tests;
-- opciones de compilación;
-- configuraciones Debug y Release.
-
-CMake permite describir el proyecto.
-
-Ejemplo mínimo:
-
-```cmake
-cmake_minimum_required(VERSION 3.20)
-
-project(robot_project LANGUAGES CXX)
-
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-add_executable(robot
-    src/main.cpp
-    src/robot.cpp
-)
-```
-
-Configuración:
-
-```bash
-cmake -S . -B build
-```
-
-Compilación:
-
-```bash
-cmake --build build
-```
-
-Una idea importante es no confundir:
-
-```text
-CMake
-```
-
-con:
-
-```text
-Compilador
-```
-
-CMake organiza y genera el sistema de construcción.
-
-El compilador sigue siendo, por ejemplo:
-
-- GCC;
-- Clang;
-- MSVC.
-
----
-
-<a id="9-4-bibliotecas"></a>
-
-## 9.4. Bibliotecas
-
-Un proyecto puede utilizar código agrupado en bibliotecas.
-
-Conceptualmente:
-
-```text
-Aplicación
-├── biblioteca_control
-├── biblioteca_sensores
-├── biblioteca_planificacion
-└── dependencias externas
-```
-
-CMake permite crear objetivos independientes.
-
-```cmake
-add_library(robot_control
-    src/controller.cpp
-)
-
-add_executable(robot
-    src/main.cpp
-)
-
-target_link_libraries(robot
-    PRIVATE robot_control
-)
-```
-
-Esta forma de organizar proyectos resulta especialmente útil cuando posteriormente trabajemos con ROS 2.
-
----
-
-<a id="9-5-debugging"></a>
-
-## 9.5. Debugging
-
-Depurar no consiste únicamente en añadir:
-
-```cpp
-std::cout
-```
-
-por todas partes.
-
-Un debugger permite:
-
-- detener el programa;
-- colocar breakpoints;
-- inspeccionar variables;
-- ejecutar línea por línea;
-- examinar la pila de llamadas.
-
-Herramientas habituales:
-
-```text
-GCC   → GDB
-Clang → LLDB
-```
-
-También pueden utilizarse desde IDEs como:
-
-- Visual Studio;
-- VS Code;
-- CLion.
-
----
-
-<a id="9-6-testing"></a>
-
-## 9.6. Testing
-
-Supongamos:
-
-```cpp
-double suma(double a, double b)
-{
-    return a + b;
-}
-```
-
-Podemos comprobar automáticamente:
-
-```text
-suma(2, 3) == 5
-suma(-1, 1) == 0
-suma(0, 0) == 0
-```
-
-Un proyecto real debería poder ejecutar automáticamente un conjunto de pruebas.
-
-En robótica esto resulta especialmente importante porque podemos separar:
-
-```text
-algoritmo
-```
-
-de:
-
-```text
-hardware real
-```
-
-y verificar componentes matemáticos o lógicos antes de probarlos físicamente en el robot.
-
----
-
-# 10. C++ aplicado a robótica
-
-## Bibliografía y enlaces de interés
-
-- Documentación oficial de ROS 2.
-- Documentación de `rclcpp`.
-- Documentación de Eigen.
-- Documentación oficial de OpenCV.
-- C++ Core Guidelines.
-
----
-
-<a id="10-1-robotica"></a>
-
-## 10.1. Por qué se utiliza C++ en robótica
-
-Un sistema robótico suele combinar muchas necesidades.
-
-```text
-Sensores
-   ↓
-Procesamiento
-   ↓
-Estimación
-   ↓
-Planificación
-   ↓
-Control
-   ↓
-Actuadores
-```
-
-En ese proceso pueden existir:
-
-- cámaras;
-- LiDAR;
-- encoders;
-- IMUs;
-- mapas;
-- matrices;
-- optimizadores;
-- comunicaciones;
-- bucles de control.
-
-C++ resulta especialmente útil cuando necesitamos controlar con precisión:
-
-- recursos;
-- memoria;
-- tiempo de ejecución;
-- estructuras de datos;
-- interfaces con bibliotecas nativas.
-
----
-
-<a id="10-2-ros2"></a>
-
-## 10.2. C++ y ROS 2
-
-ROS 2 proporciona una biblioteca cliente para C++:
-
-```text
-rclcpp
+    CPP(["C++"])
+    CPP --> MAIN["2. Objetos, tipos, variables, expresiones y entrada/salida"]
+    MAIN --> T1["2.1. Objeto, valor, tipo y variable"]
+    MAIN --> T2["2.2. Tipos fundamentales"]
+    MAIN --> T3["2.3. Declaración, definición e inicialización"]
+    MAIN --> T4["2.4. Literales y sufijos"]
+    MAIN --> T5["2.5. const, constexpr, consteval y constinit"]
+    MAIN --> T6["2.6. auto, decltype y deducción de tipos"]
+    MAIN --> T7["2.7. Operadores, precedencia y cortocircuito"]
+    MAIN --> T8["2.8. Conversiones y casts"]
+    MAIN --> T9["2.9. Entrada, salida y std::string"]
+    MAIN --> T10["2.10. Enumeraciones, enum class y alias de tipo"]
+    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
+    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
+    class CPP root;
+    class MAIN main;
+    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-objetos-tipos-variables-expresiones-y-entrada-salida" "Ir al apartado 2"
+    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-1-objeto-valor-tipo-y-variable" "Ir a 2.1"
+    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-tipos-fundamentales" "Ir a 2.2"
+    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-3-declaracion-definicion-e-inicializacion" "Ir a 2.3"
+    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-4-literales-y-sufijos" "Ir a 2.4"
+    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-const-constexpr-consteval-y-constinit" "Ir a 2.5"
+    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-6-auto-decltype-y-deduccion-de-tipos" "Ir a 2.6"
+    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-7-operadores-precedencia-y-cortocircuito" "Ir a 2.7"
+    click T8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-8-conversiones-y-casts" "Ir a 2.8"
+    click T9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-entrada-salida-y-std-string" "Ir a 2.9"
+    click T10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-enumeraciones-enum-class-y-alias-de-tipo" "Ir a 2.10"
 ```
 
-Un nodo C++ simplificado puede tener una estructura similar a:
+<a id="2-1-objeto-valor-tipo-y-variable"></a>
 
-```cpp
-#include <memory>
-
-#include "rclcpp/rclcpp.hpp"
-
-class RobotNode : public rclcpp::Node
-{
-public:
-    RobotNode()
-        : Node("robot_node")
-    {
-        RCLCPP_INFO(
-            get_logger(),
-            "Nodo iniciado"
-        );
-    }
-};
-
-int main(int argc, char** argv)
-{
-    rclcpp::init(argc, argv);
-
-    rclcpp::spin(
-        std::make_shared<RobotNode>()
-    );
-
-    rclcpp::shutdown();
-
-    return 0;
-}
-```
-
-Obsérvese que aquí aparecen muchos conceptos estudiados anteriormente:
-
-```text
-#include
-     ↓
-Clases
-     ↓
-Herencia
-     ↓
-Constructor
-     ↓
-std::make_shared
-     ↓
-Smart pointers
-     ↓
-Callbacks
-```
-
-Por ello es recomendable entender C++ antes de intentar memorizar código de ROS 2.
-
----
-
-<a id="10-3-eigen"></a>
-
-## 10.3. C++ y Eigen
-
-En robótica necesitamos realizar constantemente operaciones con:
-
-- vectores;
-- matrices;
-- transformaciones;
-- sistemas lineales.
-
-Una biblioteca muy utilizada para álgebra lineal en C++ es Eigen.
-
-Ejemplo:
-
-```cpp
-#include <Eigen/Dense>
-
-Eigen::Vector3d posicion;
-
-posicion << 1.0, 2.0, 3.0;
-```
-
-Matriz:
-
-```cpp
-Eigen::Matrix3d R =
-    Eigen::Matrix3d::Identity();
-```
-
-Esto conecta directamente con hojas matemáticas como:
-
-- vectores;
-- matrices;
-- matrices de rotación;
-- matrices de transformación;
-- cuaterniones;
-- mínimos cuadrados;
-- optimización.
-
----
-
-<a id="10-4-opencv"></a>
-
-## 10.4. C++ y OpenCV
-
-OpenCV proporciona una API C++ para visión artificial.
-
-Ejemplo conceptual:
-
-```cpp
-#include <opencv2/opencv.hpp>
-
-int main()
-{
-    cv::Mat imagen =
-        cv::imread("imagen.png");
-
-    cv::imshow("Imagen", imagen);
-
-    cv::waitKey(0);
-
-    return 0;
-}
-```
-
-Aquí aparecen de nuevo conceptos de esta hoja:
-
-- objetos;
-- namespaces;
-- funciones;
-- gestión automática de recursos;
-- bibliotecas externas.
-
-C++ puede utilizarse con OpenCV para:
-
-- cámaras;
-- detección de características;
-- calibración;
-- reconstrucción 3D;
-- seguimiento;
-- SLAM;
-- percepción robótica.
-
----
-
-<a id="10-5-diseno-robotico"></a>
-
-## 10.5. Diseño de software robótico
-
-Un error frecuente al comenzar es crear un único archivo enorme:
-
-```text
-main.cpp
-├── sensores
-├── motores
-├── navegación
-├── control
-├── comunicaciones
-├── planificación
-└── interfaz
-```
-
-Una arquitectura más escalable podría separar responsabilidades:
-
-```text
-Robot
-│
-├── SensorManager
-│   ├── Lidar
-│   ├── Camera
-│   └── IMU
-│
-├── Localization
-│
-├── Planner
-│
-├── Controller
-│
-└── HardwareInterface
-```
-
-Cada componente debería tener una responsabilidad clara.
-
-Esto facilita:
-
-- modificar el código;
-- probar componentes;
-- localizar errores;
-- reutilizar módulos;
-- sustituir sensores o algoritmos.
-
----
-
-<a id="10-6-ejemplo-robot"></a>
-
-## 10.6. Ejemplo conceptual de un robot
-
-Podemos reunir muchos conceptos de la hoja.
-
-```cpp
-#include <iostream>
-#include <string>
-#include <vector>
+## 2.1. Objeto, valor, tipo y variable
 
-struct Pose2D
-{
-    double x;
-    double y;
-    double theta;
-};
+> **Nivel orientativo:** 🟢 Básico
 
-class Robot
-{
-public:
-    explicit Robot(std::string nombre)
-        : nombre_(std::move(nombre))
-    {
-    }
+Una variable es un nombre asociado a un objeto; el objeto tiene un tipo y en cada instante posee un valor y un tiempo de vida. Separar estos conceptos evita confundir el nombre escrito en el código con los bytes reales que existen durante la ejecución.
 
-    void actualizar_pose(
-        const Pose2D& pose)
-    {
-        pose_ = pose;
-        historial_.push_back(pose);
-    }
+<a id="2-1-1-idea-intuitiva-y-objetivo"></a>
 
-    void mostrar_estado() const
-    {
-        std::cout
-            << "Robot: " << nombre_ << '\n'
-            << "x: " << pose_.x << '\n'
-            << "y: " << pose_.y << '\n'
-            << "theta: " << pose_.theta
-            << '\n';
-    }
+### 2.1.1. Idea intuitiva y objetivo
 
-    const std::vector<Pose2D>&
-    historial() const
-    {
-        return historial_;
-    }
+Una variable es un nombre asociado a un objeto; el objeto tiene un tipo y en cada instante posee un valor y un tiempo de vida. Separar estos conceptos evita confundir el nombre escrito en el código con los bytes reales que existen durante la ejecución.
 
-private:
-    std::string nombre_;
-
-    Pose2D pose_{};
-
-    std::vector<Pose2D> historial_;
-};
-
-int main()
-{
-    Robot robot("robot_01");
-
-    robot.actualizar_pose(
-        {1.0, 2.0, 0.3}
-    );
-
-    robot.actualizar_pose(
-        {1.5, 2.4, 0.4}
-    );
-
-    robot.mostrar_estado();
-
-    return 0;
-}
-```
-
-Este pequeño programa utiliza:
-
-- `struct`;
-- clases;
-- encapsulación;
-- constructor;
-- `std::string`;
-- `std::vector`;
-- referencias constantes;
-- `const`;
-- inicialización;
-- métodos.
-
-Todavía no utiliza ROS 2 ni hardware real.
-
-La idea es demostrar que los conceptos fundamentales de C++ son precisamente las piezas con las que después construiremos software robótico mucho más complejo.
-
----
-
-# 11. Ejercicios, códigos y conexiones
-
-## Bibliografía y enlaces de interés
-
-- Ejemplos del repositorio `Programacion`.
-- C++ Core Guidelines.
-- Documentación de CMake.
-- Documentación oficial de ROS 2.
-
----
-
-<a id="11-1-ejercicios"></a>
-
-## 11.1. Ejercicios progresivos
-
-### Nivel 1 — Fundamentos
-
-1. Crear un programa que muestre `"Hola robot"`.
-2. Leer dos números y mostrar su suma.
-3. Convertir una temperatura.
-4. Calcular velocidad a partir de distancia y tiempo.
-5. Determinar si un robot está demasiado cerca de un obstáculo.
-
-### Nivel 2 — Funciones
-
-1. Crear una función para calcular distancia euclídea.
-2. Crear una función para limitar una velocidad máxima.
-3. Crear una función que determine el signo de un error.
-4. Crear varias funciones sobrecargadas.
-
-### Nivel 3 — Contenedores
-
-1. Guardar diez medidas en un `std::vector`.
-2. Calcular media, mínimo y máximo.
-3. Ordenar las medidas.
-4. Eliminar valores no válidos.
-5. Representar sensores mediante un `std::map`.
-
-### Nivel 4 — Objetos
-
-Crear:
-
-```text
-Sensor
-Motor
-Robot
-Pose2D
-```
-
-y hacer que un objeto `Robot` contenga varios componentes.
-
-### Nivel 5 — C++ moderno
-
-Modificar los ejercicios anteriores utilizando:
-
-- RAII;
-- smart pointers cuando tengan sentido;
-- `const`;
-- algoritmos estándar;
-- lambdas;
-- `std::optional`.
-
-### Nivel 6 — Proyecto
-
-Construir una pequeña simulación de robot móvil.
-
----
-
-<a id="11-2-proyecto"></a>
-
-## 11.2. Proyecto final
-
-### Robot móvil 2D simplificado
-
-El proyecto final de esta hoja puede ser un pequeño simulador programado únicamente en C++.
-
-El robot tendrá un estado:
-
-\[
-\mathbf{x}
-=
-\begin{bmatrix}
-x \\
-y \\
-\theta
-\end{bmatrix}
-\]
-
-y recibirá comandos:
-
-\[
-\mathbf{u}
-=
-\begin{bmatrix}
-v \\
-\omega
-\end{bmatrix}
-\]
-
-donde:
-
-- \(v\) es la velocidad lineal;
-- \(\omega\) es la velocidad angular.
-
-Una integración sencilla permite actualizar:
-
-\[
-x_{k+1}
-=
-x_k
-+
-v\cos(\theta_k)\Delta t
-\]
-
-\[
-y_{k+1}
-=
-y_k
-+
-v\sin(\theta_k)\Delta t
-\]
-
-\[
-\theta_{k+1}
-=
-\theta_k
-+
-\omega\Delta t
-\]
-
-La arquitectura podría ser:
-
-```text
-Robot2D
-│
-├── Pose2D
-├── Command
-├── Controller
-├── Simulator
-└── Trajectory
-```
-
-El proyecto permitirá utilizar conjuntamente:
-
-- clases;
-- funciones;
-- vectores;
-- estructuras;
-- referencias;
-- STL;
-- CMake;
-- tests;
-- organización en varios archivos.
-
-Posteriormente este mismo concepto podrá conectarse con:
-
-```text
-C++ puro
-   ↓
-Simulación
-   ↓
-ROS 2
-   ↓
-Gazebo
-   ↓
-Robot real
-```
-
----
-
-<a id="11-3-codigos"></a>
-
-## 11.3. Tabla de códigos
-
-Los archivos todavía están pendientes de crearse en el repositorio.
-
-Estructura propuesta:
-
-```text
-cpp/
-│
-├── 01_introduccion/
-│   ├── 01_hola_mundo.cpp
-│   └── 02_compilacion.cpp
-│
-├── 02_fundamentos/
-│   ├── 01_variables.cpp
-│   ├── 02_operadores.cpp
-│   ├── 03_entrada_salida.cpp
-│   └── 04_struct_enum.cpp
-│
-├── 03_control_y_funciones/
-│   ├── 01_condicionales.cpp
-│   ├── 02_bucles.cpp
-│   └── 03_funciones.cpp
-│
-├── 04_memoria/
-│   ├── 01_referencias.cpp
-│   ├── 02_punteros.cpp
-│   ├── 03_raii.cpp
-│   └── 04_smart_pointers.cpp
-│
-├── 05_stl/
-│   ├── 01_vector.cpp
-│   ├── 02_map.cpp
-│   └── 03_algoritmos.cpp
-│
-├── 06_poo/
-│   ├── 01_clases.cpp
-│   ├── 02_herencia.cpp
-│   └── 03_polimorfismo.cpp
-│
-├── 07_cpp_moderno/
-│   ├── 01_templates.cpp
-│   ├── 02_lambdas.cpp
-│   └── 03_move_semantics.cpp
-│
-├── 08_concurrencia/
-│   ├── 01_threads.cpp
-│   └── 02_mutex.cpp
-│
-├── 09_proyectos/
-│   └── proyecto_cmake/
-│
-├── 10_robotica/
-│   ├── 01_pose2d.cpp
-│   └── 02_robot.cpp
-│
-├── 11_proyecto_final/
-│   └── robot_2d/
-│
-└── assets/
-    ├── images/
-    └── videos/
-```
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
 
-Cuando se creen los archivos, este apartado deberá sustituirse por una tabla con enlaces directos.
+<a id="2-1-2-conceptos-fundamentales"></a>
 
----
+### 2.1.2. Conceptos fundamentales
 
-<a id="11-4-errores"></a>
+- **identidad del objeto.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **tipo estático.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **valor almacenado.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **nombre y ámbito.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **tiempo de vida.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
 
-## 11.4. Errores frecuentes
+<a id="2-1-3-como-interpretar-este-concepto-en-cpp"></a>
 
-| Error | Problema |
-|---|---|
-| No inicializar variables | El programa puede trabajar con estados inesperados |
-| Confundir `=` y `==` | Asignación frente a comparación |
-| Acceder fuera de un contenedor | Puede provocar errores graves |
-| Desreferenciar `nullptr` | Acceso inválido |
-| Abusar de `new` / `delete` | Gestión manual innecesaria de memoria |
-| Usar `shared_ptr` para todo | Propiedad poco clara |
-| Copiar objetos innecesariamente | Puede aumentar coste y ocultar intención |
-| Omitir `const` | Hace menos explícitas las garantías |
-| Ignorar warnings | Se pierden indicios de errores |
-| Crear funciones gigantes | Dificulta pruebas y mantenimiento |
-| Crear clases que hacen de todo | Responsabilidades mal separadas |
-| Optimizar sin medir | Complejidad sin evidencia de beneficio |
-| Introducir threads innecesariamente | Aumenta mucho la complejidad |
-| Utilizar variables globales sin necesidad | Crea dependencias difíciles de controlar |
+### 2.1.3. Cómo interpretar este concepto en C++
 
----
+Para analizar código de este tema conviene responder, en este orden:
 
-<a id="11-5-resumen"></a>
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
 
-## 11.5. Resumen rápido
+<a id="2-1-4-ejemplo-minimo"></a>
 
-### Variables
+### 2.1.4. Ejemplo mínimo
 
 ```cpp
-int numero = 10;
-double velocidad = 1.5;
+int numero_motores = 4;
+double velocidad = 1.25;
 bool activo = true;
 ```
 
-### Constante
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
 
-```cpp
-const double radio = 0.05;
-```
+<a id="2-1-5-codigo-ejemplo-previsto"></a>
 
-### Condicional
+### 2.1.5. Código ejemplo previsto
 
-```cpp
-if (condicion)
-{
-}
-```
+**Ruta prevista:** `C++/02_objetos_tipos_variables_expresiones_y_entrada_salida/01_objeto_valor_tipo_y_variable.cpp`
 
-### Bucle
+El código completo deberá aislar **Objeto, valor, tipo y variable** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
-```cpp
-for (int i = 0; i < 10; ++i)
-{
-}
-```
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
 
-### Función
+<a id="2-1-6-buenas-practicas"></a>
 
-```cpp
-double suma(double a, double b)
-{
-    return a + b;
-}
-```
+### 2.1.6. Buenas prácticas
 
-### Referencia
+Preferir la forma que haga explícitas intención, ownership, lifetime y restricciones; reutilizar la biblioteca estándar antes de duplicar una abstracción existente.
 
-```cpp
-int& ref = numero;
-```
+<a id="2-1-7-errores-frecuentes"></a>
 
-### Puntero
+### 2.1.7. Errores frecuentes
 
-```cpp
-int* ptr = &numero;
-```
-
-### Vector
-
-```cpp
-std::vector<double> valores;
-```
-
-### Clase
-
-```cpp
-class Robot
-{
-};
-```
-
-### `unique_ptr`
-
-```cpp
-auto robot =
-    std::make_unique<Robot>();
-```
-
-### Lambda
-
-```cpp
-auto f = [](double x)
-{
-    return x * x;
-};
-```
-
-### Thread
-
-```cpp
-std::thread hilo(funcion);
-hilo.join();
-```
+Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o invalidación de referencias e iteradores.
 
 ---
 
-### Ideas esenciales
+<a id="2-1-8-mini-resumen"></a>
 
-Si solo hubiera que recordar unas pocas ideas de toda la hoja serían estas:
+### 2.1.8. Mini resumen
 
-1. **C++ es un lenguaje con un sistema de tipos fuerte y un modelo explícito de vida de objetos.**
-2. **Comprender referencias, punteros y tiempo de vida es fundamental.**
-3. **RAII es una de las ideas centrales del lenguaje.**
-4. **La Standard Library debe ser nuestra primera opción para contenedores y algoritmos comunes.**
-5. **La propiedad de los recursos debe estar clara.**
-6. **Las clases sirven para representar responsabilidades, no simplemente para agrupar código.**
-7. **C++ moderno intenta expresar intención y reducir la gestión manual de recursos.**
-8. **El rendimiento debe medirse antes de optimizar.**
-9. **CMake permite estructurar proyectos reales con múltiples archivos y dependencias.**
-10. **Los conceptos básicos de C++ aparecen directamente en ROS 2 y otras herramientas de robótica.**
+- **Qué es:** Objeto, valor, tipo y variable.
+- **Idea central:** Una variable es un nombre asociado a un objeto; el objeto tiene un tipo y en cada instante posee un valor y un tiempo de vida.
+- **Recordatorio:** identidad del objeto.
+- **Recordatorio:** tipo estático.
+- **Recordatorio:** valor almacenado.
+- **Recordatorio:** nombre y ámbito.
+
+<a id="2-1-9-conexiones-con-otros-apartados"></a>
+
+### 2.1.9. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [2.2. Tipos fundamentales](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-tipos-fundamentales) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [4.1. Declarar, definir y llamar funciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-1-declarar-definir-y-llamar-funciones) | Conecta este concepto con **Funciones, interfaces y descomposición del programa**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="2-1-10-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 2.1.10. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| [OpenCV](https://github.com/IvanCS-Chenfu/OpenCV) | OpenCV consume tipos, contenedores, gestión de memoria, CMake y APIs C++. |
+| [Métodos Matemáticos](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos) | C++ sirve como lenguaje de implementación para métodos numéricos, estructuras y cálculo científico. |
+| [Matrices de Transformación](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n) | Las transformaciones y matrices pueden implementarse con tipos numéricos y Eigen. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="2-1-11-siguiente-lectura-recomendada"></a>
+
+### 2.1.11. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [2.2. Tipos fundamentales](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-tipos-fundamentales)
 
 ---
 
-<a id="11-6-conexiones"></a>
+<a id="2-2-tipos-fundamentales"></a>
 
-## 11.6. Conexiones con otras hojas
+## 2.2. Tipos fundamentales
 
-C++ actuará como una hoja transversal dentro de la wiki.
+> **Nivel orientativo:** 🟢 Básico
+
+Los tipos fundamentales cubren booleanos, caracteres, enteros y coma flotante. No debe asumirse un tamaño exacto salvo que el estándar o un tipo de anchura fija lo garantice; para límites se utiliza std::numeric_limits.
+
+### Mapa del subapartado
 
 ```mermaid
+%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    CPP([C++])
-
-    ROS["ROS 2"]
-    CV["OpenCV"]
-    GZ["Gazebo"]
-    SLAM["SLAM"]
-    MM["Métodos Matemáticos"]
-    ROB["Robot Manipulador"]
-    EMB["Sistemas Embebidos"]
-
-    CPP --> ROS
-    CPP --> CV
-    CPP --> GZ
-    CPP --> SLAM
-    CPP --> MM
-    CPP --> ROB
-    CPP --> EMB
+    N2_2["2.2. Tipos fundamentales"]
+    N2_2 --> N2_2_1["2.2.1. Idea intuitiva y objetivo"]
+    N2_2_1 --> N2_2_2["2.2.2. Conceptos fundamentales"]
+    N2_2_2 --> N2_2_3["2.2.3. Cómo interpretar este concepto en C++"]
+    N2_2_3 --> N2_2_4["2.2.4. Ejemplo mínimo"]
+    N2_2_4 --> N2_2_5["2.2.5. Código ejemplo previsto"]
+    N2_2_5 --> N2_2_6["2.2.6. Imágenes y resultado visual previstos"]
+    N2_2_6 --> N2_2_7["2.2.7. Buenas prácticas"]
+    N2_2_7 --> N2_2_8["2.2.8. Errores frecuentes"]
+    N2_2_8 --> N2_2_9["2.2.9. Mini resumen"]
+    N2_2_9 --> N2_2_10["2.2.10. Conexiones con otros apartados"]
+    N2_2_10 --> N2_2_11["2.2.11. Posibles relaciones con otras disciplinas"]
+    N2_2_11 --> N2_2_12["2.2.12. Siguiente lectura recomendada"]
+    click N2_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-tipos-fundamentales"
+    click N2_2_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-1-idea-intuitiva-y-objetivo"
+    click N2_2_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-2-conceptos-fundamentales"
+    click N2_2_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-3-como-interpretar-este-concepto-en-cpp"
+    click N2_2_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-4-ejemplo-minimo"
+    click N2_2_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-5-codigo-ejemplo-previsto"
+    click N2_2_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-6-imagenes-y-resultado-visual-previstos"
+    click N2_2_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-7-buenas-practicas"
+    click N2_2_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-8-errores-frecuentes"
+    click N2_2_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-9-mini-resumen"
+    click N2_2_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-10-conexiones-con-otros-apartados"
+    click N2_2_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-11-posibles-relaciones-con-otras-disciplinas"
+    click N2_2_12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-12-siguiente-lectura-recomendada"
 ```
 
-### Métodos Matemáticos
+<a id="2-2-1-idea-intuitiva-y-objetivo"></a>
 
-C++ permitirá implementar:
+### 2.2.1. Idea intuitiva y objetivo
 
-- matrices;
-- vectores;
-- transformaciones;
-- grafos;
-- optimización;
-- métodos numéricos.
+Los tipos fundamentales cubren booleanos, caracteres, enteros y coma flotante. No debe asumirse un tamaño exacto salvo que el estándar o un tipo de anchura fija lo garantice; para límites se utiliza std::numeric_limits.
 
-### ROS 2
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
 
-Se necesitarán directamente:
+<a id="2-2-2-conceptos-fundamentales"></a>
 
-- clases;
-- herencia;
-- smart pointers;
-- callbacks;
-- lambdas;
-- templates;
-- CMake.
+### 2.2.2. Conceptos fundamentales
 
-### OpenCV
+- **bool.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **char y variantes.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **signed/unsigned.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **short/int/long/long long.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **float/double/long double.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **std::size_t.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
 
-C++ permitirá trabajar con:
+<a id="2-2-3-como-interpretar-este-concepto-en-cpp"></a>
 
-- imágenes;
-- matrices;
-- cámaras;
-- características;
-- algoritmos de visión.
+### 2.2.3. Cómo interpretar este concepto en C++
 
-### SLAM
+Para analizar código de este tema conviene responder, en este orden:
 
-Aparecerán:
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
 
-- Eigen;
-- contenedores;
-- clases;
-- optimización;
-- grafos;
-- concurrencia;
-- gestión eficiente de memoria.
+<a id="2-2-4-ejemplo-minimo"></a>
 
-### Gazebo
-
-C++ puede utilizarse para desarrollar:
-
-- plugins;
-- controladores;
-- sensores;
-- lógica de simulación.
-
----
-
-## 🔄 Ruta de aprendizaje recomendada
-
-```text
-1. Sintaxis y compilación
-        ↓
-2. Variables y tipos
-        ↓
-3. Condicionales y bucles
-        ↓
-4. Funciones
-        ↓
-5. Referencias y punteros
-        ↓
-6. STL
-        ↓
-7. Clases y objetos
-        ↓
-8. RAII y C++ moderno
-        ↓
-9. CMake
-        ↓
-10. Concurrencia
-        ↓
-11. C++ aplicado a robótica
-        ↓
-12. ROS 2 / OpenCV / SLAM
-```
-
----
-
-## ✅ Objetivo final de la hoja
-
-Después de estudiar y practicar esta hoja, el objetivo no es únicamente saber escribir sintaxis C++.
-
-El lector debería poder mirar código como:
+### 2.2.4. Ejemplo mínimo
 
 ```cpp
-auto node =
-    std::make_shared<RobotNode>();
+#include <limits>
+#include <iostream>
 
-std::vector<Pose2D> trajectory;
-
-controller.update(
-    current_pose,
-    target_pose
-);
+int main() {
+    std::cout << std::numeric_limits<int>::max() << "\n";
+}
 ```
 
-y entender qué representa cada elemento:
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
 
-- qué objeto existe;
-- quién es responsable de él;
-- cuánto tiempo vive;
-- qué datos contiene;
-- si se está copiando o referenciando;
-- cómo se organiza el proyecto;
-- cómo podría probarse;
-- cómo se relaciona con el resto del sistema robótico.
+<a id="2-2-5-codigo-ejemplo-previsto"></a>
 
-Ese conocimiento será la base para utilizar C++ posteriormente en:
+### 2.2.5. Código ejemplo previsto
 
-```text
-ROS 2
-OpenCV
-Gazebo
-SLAM
-Control
-Planificación
-Sistemas embebidos
-Robótica
-```
+**Ruta prevista:** `C++/02_objetos_tipos_variables_expresiones_y_entrada_salida/02_tipos_fundamentales.cpp`
+
+El código completo deberá aislar **Tipos fundamentales** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="2-2-6-imagenes-y-resultado-visual-previstos"></a>
+
+### 2.2.6. Imágenes y resultado visual previstos
+
+Tabla propia con categorías, propósito y ejemplos, evitando prometer tamaños dependientes de plataforma.
+
+**Ruta prevista:** `C++/assets/02_objetos_tipos_variables_expresiones_y_entrada_salida/02_tipos_fundamentales.png`
+
+La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
+
+<a id="2-2-7-buenas-practicas"></a>
+
+### 2.2.7. Buenas prácticas
+
+Preferir la forma que haga explícitas intención, ownership, lifetime y restricciones; reutilizar la biblioteca estándar antes de duplicar una abstracción existente.
+
+<a id="2-2-8-errores-frecuentes"></a>
+
+### 2.2.8. Errores frecuentes
+
+Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o invalidación de referencias e iteradores.
 
 ---
 
-[⬆️ Volver al índice](#indice)  
-[⬆️ Volver al inicio](#inicio)
+<a id="2-2-9-mini-resumen"></a>
+
+### 2.2.9. Mini resumen
+
+- **Qué es:** Tipos fundamentales.
+- **Idea central:** Los tipos fundamentales cubren booleanos, caracteres, enteros y coma flotante.
+- **Recordatorio:** bool.
+- **Recordatorio:** char y variantes.
+- **Recordatorio:** signed/unsigned.
+- **Recordatorio:** short/int/long/long long.
+
+<a id="2-2-10-conexiones-con-otros-apartados"></a>
+
+### 2.2.10. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [2.1. Objeto, valor, tipo y variable](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-1-objeto-valor-tipo-y-variable) | Es el concepto anterior y aporta el contexto inmediato para **Tipos fundamentales**. |
+| [2.3. Declaración, definición e inicialización](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-3-declaracion-definicion-e-inicializacion) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [4.1. Declarar, definir y llamar funciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-1-declarar-definir-y-llamar-funciones) | Conecta este concepto con **Funciones, interfaces y descomposición del programa**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="2-2-11-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 2.2.11. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| [OpenCV](https://github.com/IvanCS-Chenfu/OpenCV) | OpenCV consume tipos, contenedores, gestión de memoria, CMake y APIs C++. |
+| [Métodos Matemáticos](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos) | C++ sirve como lenguaje de implementación para métodos numéricos, estructuras y cálculo científico. |
+| [Matrices de Transformación](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n) | Las transformaciones y matrices pueden implementarse con tipos numéricos y Eigen. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="2-2-12-siguiente-lectura-recomendada"></a>
+
+### 2.2.12. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [2.3. Declaración, definición e inicialización](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-3-declaracion-definicion-e-inicializacion)
+
+---
+
+<a id="2-3-declaracion-definicion-e-inicializacion"></a>
+
+## 2.3. Declaración, definición e inicialización
+
+> **Nivel orientativo:** 🟢 Básico
+
+Inicializar un objeto en el momento de crearlo reduce estados inválidos. C++ ofrece varias formas de inicialización; la inicialización con llaves es especialmente útil para detectar conversiones estrechantes.
+
+<a id="2-3-1-idea-intuitiva-y-objetivo"></a>
+
+### 2.3.1. Idea intuitiva y objetivo
+
+Inicializar un objeto en el momento de crearlo reduce estados inválidos. C++ ofrece varias formas de inicialización; la inicialización con llaves es especialmente útil para detectar conversiones estrechantes.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="2-3-2-conceptos-fundamentales"></a>
+
+### 2.3.2. Conceptos fundamentales
+
+- **default-initialization.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **value-initialization.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **direct initialization.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **list initialization.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **narrowing.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="2-3-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 2.3.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="2-3-4-ejemplo-minimo"></a>
+
+### 2.3.4. Ejemplo mínimo
+
+```cpp
+int a = 10;
+int b{20};
+double c{3.5};
+// int d{3.5}; // error: narrowing
+```
+
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
+
+<a id="2-3-5-codigo-ejemplo-previsto"></a>
+
+### 2.3.5. Código ejemplo previsto
+
+**Ruta prevista:** `C++/02_objetos_tipos_variables_expresiones_y_entrada_salida/03_declaracion_definicion_e_inicializacion.cpp`
+
+El código completo deberá aislar **Declaración, definición e inicialización** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="2-3-6-buenas-practicas"></a>
+
+### 2.3.6. Buenas prácticas
+
+Inicializar siempre que sea posible y preferir estados válidos desde la construcción.
+
+<a id="2-3-7-errores-frecuentes"></a>
+
+### 2.3.7. Errores frecuentes
+
+Declarar una variable y asignarla mucho después sin necesidad.
+
+---
+
+<a id="2-3-8-mini-resumen"></a>
+
+### 2.3.8. Mini resumen
+
+- **Qué es:** Declaración, definición e inicialización.
+- **Idea central:** Inicializar un objeto en el momento de crearlo reduce estados inválidos.
+- **Recordatorio:** default-initialization.
+- **Recordatorio:** value-initialization.
+- **Recordatorio:** direct initialization.
+- **Recordatorio:** list initialization.
+
+<a id="2-3-9-conexiones-con-otros-apartados"></a>
+
+### 2.3.9. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [2.2. Tipos fundamentales](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-2-tipos-fundamentales) | Es el concepto anterior y aporta el contexto inmediato para **Declaración, definición e inicialización**. |
+| [2.4. Literales y sufijos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-4-literales-y-sufijos) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [4.1. Declarar, definir y llamar funciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-1-declarar-definir-y-llamar-funciones) | Conecta este concepto con **Funciones, interfaces y descomposición del programa**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="2-3-10-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 2.3.10. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| [OpenCV](https://github.com/IvanCS-Chenfu/OpenCV) | OpenCV consume tipos, contenedores, gestión de memoria, CMake y APIs C++. |
+| [Métodos Matemáticos](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos) | C++ sirve como lenguaje de implementación para métodos numéricos, estructuras y cálculo científico. |
+| [Matrices de Transformación](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n) | Las transformaciones y matrices pueden implementarse con tipos numéricos y Eigen. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="2-3-11-siguiente-lectura-recomendada"></a>
+
+### 2.3.11. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [2.4. Literales y sufijos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-4-literales-y-sufijos)
+
+---
+
+<a id="2-4-literales-y-sufijos"></a>
+
+## 2.4. Literales y sufijos
+
+> **Nivel orientativo:** 🟢 Básico
+
+Los literales escriben valores directamente en el código. Su forma determina un tipo inicial: 42 suele ser int, 3.14 suele ser double y los sufijos permiten expresar intenciones diferentes.
+
+<a id="2-4-1-idea-intuitiva-y-objetivo"></a>
+
+### 2.4.1. Idea intuitiva y objetivo
+
+Los literales escriben valores directamente en el código. Su forma determina un tipo inicial: 42 suele ser int, 3.14 suele ser double y los sufijos permiten expresar intenciones diferentes.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="2-4-2-conceptos-fundamentales"></a>
+
+### 2.4.2. Conceptos fundamentales
+
+- **literales enteros.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **binario/hexadecimal.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **separadores de dígitos.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **float f.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **caracteres y cadenas.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **nullptr.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="2-4-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 2.4.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="2-4-4-ejemplo-minimo"></a>
+
+### 2.4.4. Ejemplo mínimo
+
+```cpp
+auto mascara = 0b1010'0101;
+auto radio = 0.05f;
+auto nombre = "robot";
+auto sin_objeto = nullptr;
+```
+
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
+
+<a id="2-4-5-codigo-ejemplo-previsto"></a>
+
+### 2.4.5. Código ejemplo previsto
+
+**Ruta prevista:** `C++/02_objetos_tipos_variables_expresiones_y_entrada_salida/04_literales_y_sufijos.cpp`
+
+El código completo deberá aislar **Literales y sufijos** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="2-4-6-buenas-practicas"></a>
+
+### 2.4.6. Buenas prácticas
+
+Preferir la forma que haga explícitas intención, ownership, lifetime y restricciones; reutilizar la biblioteca estándar antes de duplicar una abstracción existente.
+
+<a id="2-4-7-errores-frecuentes"></a>
+
+### 2.4.7. Errores frecuentes
+
+Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o invalidación de referencias e iteradores.
+
+---
+
+<a id="2-4-8-mini-resumen"></a>
+
+### 2.4.8. Mini resumen
+
+- **Qué es:** Literales y sufijos.
+- **Idea central:** Los literales escriben valores directamente en el código.
+- **Recordatorio:** literales enteros.
+- **Recordatorio:** binario/hexadecimal.
+- **Recordatorio:** separadores de dígitos.
+- **Recordatorio:** float f.
+
+<a id="2-4-9-conexiones-con-otros-apartados"></a>
+
+### 2.4.9. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [2.3. Declaración, definición e inicialización](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-3-declaracion-definicion-e-inicializacion) | Es el concepto anterior y aporta el contexto inmediato para **Literales y sufijos**. |
+| [2.5. const, constexpr, consteval y constinit](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-const-constexpr-consteval-y-constinit) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [4.1. Declarar, definir y llamar funciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-1-declarar-definir-y-llamar-funciones) | Conecta este concepto con **Funciones, interfaces y descomposición del programa**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="2-4-10-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 2.4.10. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| [OpenCV](https://github.com/IvanCS-Chenfu/OpenCV) | OpenCV consume tipos, contenedores, gestión de memoria, CMake y APIs C++. |
+| [Métodos Matemáticos](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos) | C++ sirve como lenguaje de implementación para métodos numéricos, estructuras y cálculo científico. |
+| [Matrices de Transformación](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n) | Las transformaciones y matrices pueden implementarse con tipos numéricos y Eigen. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="2-4-11-siguiente-lectura-recomendada"></a>
+
+### 2.4.11. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [2.5. const, constexpr, consteval y constinit](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-const-constexpr-consteval-y-constinit)
+
+---
+
+<a id="2-5-const-constexpr-consteval-y-constinit"></a>
+
+## 2.5. const, constexpr, consteval y constinit
+
+> **Nivel orientativo:** 🟢 Básico
+
+Estas palabras no significan lo mismo. const impide modificar mediante ese acceso; constexpr permite uso en expresiones constantes cuando se cumplen las reglas; consteval obliga a evaluación en compilación; constinit exige inicialización estática constante sin volver constante al objeto.
+
+### Mapa del subapartado
+
+```mermaid
+%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
+flowchart LR
+    N2_5["2.5. const, constexpr, consteval y constinit"]
+    N2_5 --> N2_5_1["2.5.1. Idea intuitiva y objetivo"]
+    N2_5_1 --> N2_5_2["2.5.2. Conceptos fundamentales"]
+    N2_5_2 --> N2_5_3["2.5.3. Cómo interpretar este concepto en C++"]
+    N2_5_3 --> N2_5_4["2.5.4. Ejemplo mínimo"]
+    N2_5_4 --> N2_5_5["2.5.5. Código ejemplo previsto"]
+    N2_5_5 --> N2_5_6["2.5.6. Imágenes y resultado visual previstos"]
+    N2_5_6 --> N2_5_7["2.5.7. Buenas prácticas"]
+    N2_5_7 --> N2_5_8["2.5.8. Errores frecuentes"]
+    N2_5_8 --> N2_5_9["2.5.9. Mini resumen"]
+    N2_5_9 --> N2_5_10["2.5.10. Conexiones con otros apartados"]
+    N2_5_10 --> N2_5_11["2.5.11. Posibles relaciones con otras disciplinas"]
+    N2_5_11 --> N2_5_12["2.5.12. Siguiente lectura recomendada"]
+    click N2_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-const-constexpr-consteval-y-constinit"
+    click N2_5_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-1-idea-intuitiva-y-objetivo"
+    click N2_5_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-2-conceptos-fundamentales"
+    click N2_5_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-3-como-interpretar-este-concepto-en-cpp"
+    click N2_5_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-4-ejemplo-minimo"
+    click N2_5_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-5-codigo-ejemplo-previsto"
+    click N2_5_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-6-imagenes-y-resultado-visual-previstos"
+    click N2_5_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-7-buenas-practicas"
+    click N2_5_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-8-errores-frecuentes"
+    click N2_5_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-9-mini-resumen"
+    click N2_5_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-10-conexiones-con-otros-apartados"
+    click N2_5_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-11-posibles-relaciones-con-otras-disciplinas"
+    click N2_5_12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-12-siguiente-lectura-recomendada"
+```
+
+<a id="2-5-1-idea-intuitiva-y-objetivo"></a>
+
+### 2.5.1. Idea intuitiva y objetivo
+
+Estas palabras no significan lo mismo. const impide modificar mediante ese acceso; constexpr permite uso en expresiones constantes cuando se cumplen las reglas; consteval obliga a evaluación en compilación; constinit exige inicialización estática constante sin volver constante al objeto.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="2-5-2-conceptos-fundamentales"></a>
+
+### 2.5.2. Conceptos fundamentales
+
+- **const-correctness.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **constexpr variables y funciones.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **consteval C++20.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **constinit C++20.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **diferencia entre inmutabilidad y evaluación en compilación.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="2-5-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 2.5.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="2-5-4-ejemplo-minimo"></a>
+
+### 2.5.4. Ejemplo mínimo
+
+```cpp
+constexpr double cuadrado(double x) { return x * x; }
+consteval int id_fijo() { return 42; }
+
+constexpr auto area = cuadrado(3.0);
+```
+
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
+
+<a id="2-5-5-codigo-ejemplo-previsto"></a>
+
+### 2.5.5. Código ejemplo previsto
+
+**Ruta prevista:** `C++/02_objetos_tipos_variables_expresiones_y_entrada_salida/05_const_constexpr_consteval_y_constinit.cpp`
+
+El código completo deberá aislar **const, constexpr, consteval y constinit** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="2-5-6-imagenes-y-resultado-visual-previstos"></a>
+
+### 2.5.6. Imágenes y resultado visual previstos
+
+Diagrama que separe «no modificable» de «conocido en compilación».
+
+**Ruta prevista:** `C++/assets/02_objetos_tipos_variables_expresiones_y_entrada_salida/05_const_constexpr_consteval_y_constinit.png`
+
+La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
+
+<a id="2-5-7-buenas-practicas"></a>
+
+### 2.5.7. Buenas prácticas
+
+Preferir la forma que haga explícitas intención, ownership, lifetime y restricciones; reutilizar la biblioteca estándar antes de duplicar una abstracción existente.
+
+<a id="2-5-8-errores-frecuentes"></a>
+
+### 2.5.8. Errores frecuentes
+
+Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o invalidación de referencias e iteradores.
+
+---
+
+<a id="2-5-9-mini-resumen"></a>
+
+### 2.5.9. Mini resumen
+
+- **Qué es:** const, constexpr, consteval y constinit.
+- **Idea central:** Estas palabras no significan lo mismo.
+- **Recordatorio:** const-correctness.
+- **Recordatorio:** constexpr variables y funciones.
+- **Recordatorio:** consteval C++20.
+- **Recordatorio:** constinit C++20.
+
+<a id="2-5-10-conexiones-con-otros-apartados"></a>
+
+### 2.5.10. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [2.4. Literales y sufijos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-4-literales-y-sufijos) | Es el concepto anterior y aporta el contexto inmediato para **const, constexpr, consteval y constinit**. |
+| [2.6. auto, decltype y deducción de tipos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-6-auto-decltype-y-deduccion-de-tipos) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [4.1. Declarar, definir y llamar funciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-1-declarar-definir-y-llamar-funciones) | Conecta este concepto con **Funciones, interfaces y descomposición del programa**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="2-5-11-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 2.5.11. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| [OpenCV](https://github.com/IvanCS-Chenfu/OpenCV) | OpenCV consume tipos, contenedores, gestión de memoria, CMake y APIs C++. |
+| [Métodos Matemáticos](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos) | C++ sirve como lenguaje de implementación para métodos numéricos, estructuras y cálculo científico. |
+| [Matrices de Transformación](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n) | Las transformaciones y matrices pueden implementarse con tipos numéricos y Eigen. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="2-5-12-siguiente-lectura-recomendada"></a>
+
+### 2.5.12. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [2.6. auto, decltype y deducción de tipos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-6-auto-decltype-y-deduccion-de-tipos)
+
+---
+
+<a id="2-6-auto-decltype-y-deduccion-de-tipos"></a>
+
+## 2.6. auto, decltype y deducción de tipos
+
+> **Nivel orientativo:** 🟢 Básico
+
+La deducción evita repetir tipos largos, pero el tipo no desaparece. auto deduce a partir del inicializador; decltype permite preguntar por el tipo de una expresión siguiendo reglas específicas.
+
+<a id="2-6-1-idea-intuitiva-y-objetivo"></a>
+
+### 2.6.1. Idea intuitiva y objetivo
+
+La deducción evita repetir tipos largos, pero el tipo no desaparece. auto deduce a partir del inicializador; decltype permite preguntar por el tipo de una expresión siguiendo reglas específicas.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="2-6-2-conceptos-fundamentales"></a>
+
+### 2.6.2. Conceptos fundamentales
+
+- **auto.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **auto& y const auto&.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **decltype.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **decltype(auto).** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **cuándo la deducción mejora o empeora legibilidad.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="2-6-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 2.6.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="2-6-4-ejemplo-minimo"></a>
+
+### 2.6.4. Ejemplo mínimo
+
+```cpp
+std::vector<int> datos{1, 2, 3};
+auto it = datos.begin();
+const auto& primero = datos.front();
+```
+
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
+
+<a id="2-6-5-codigo-ejemplo-previsto"></a>
+
+### 2.6.5. Código ejemplo previsto
+
+**Ruta prevista:** `C++/02_objetos_tipos_variables_expresiones_y_entrada_salida/06_auto_decltype_y_deduccion_de_tipos.cpp`
+
+El código completo deberá aislar **auto, decltype y deducción de tipos** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="2-6-6-buenas-practicas"></a>
+
+### 2.6.6. Buenas prácticas
+
+Preferir la forma que haga explícitas intención, ownership, lifetime y restricciones; reutilizar la biblioteca estándar antes de duplicar una abstracción existente.
+
+<a id="2-6-7-errores-frecuentes"></a>
+
+### 2.6.7. Errores frecuentes
+
+Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o invalidación de referencias e iteradores.
+
+---
+
+<a id="2-6-8-mini-resumen"></a>
+
+### 2.6.8. Mini resumen
+
+- **Qué es:** auto, decltype y deducción de tipos.
+- **Idea central:** La deducción evita repetir tipos largos, pero el tipo no desaparece.
+- **Recordatorio:** auto.
+- **Recordatorio:** auto& y const auto&.
+- **Recordatorio:** decltype.
+- **Recordatorio:** decltype(auto).
+
+<a id="2-6-9-conexiones-con-otros-apartados"></a>
+
+### 2.6.9. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [2.5. const, constexpr, consteval y constinit](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-5-const-constexpr-consteval-y-constinit) | Es el concepto anterior y aporta el contexto inmediato para **auto, decltype y deducción de tipos**. |
+| [2.7. Operadores, precedencia y cortocircuito](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-7-operadores-precedencia-y-cortocircuito) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [4.1. Declarar, definir y llamar funciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-1-declarar-definir-y-llamar-funciones) | Conecta este concepto con **Funciones, interfaces y descomposición del programa**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="2-6-10-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 2.6.10. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| [OpenCV](https://github.com/IvanCS-Chenfu/OpenCV) | OpenCV consume tipos, contenedores, gestión de memoria, CMake y APIs C++. |
+| [Métodos Matemáticos](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos) | C++ sirve como lenguaje de implementación para métodos numéricos, estructuras y cálculo científico. |
+| [Matrices de Transformación](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n) | Las transformaciones y matrices pueden implementarse con tipos numéricos y Eigen. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="2-6-11-siguiente-lectura-recomendada"></a>
+
+### 2.6.11. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [2.7. Operadores, precedencia y cortocircuito](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-7-operadores-precedencia-y-cortocircuito)
+
+---
+
+<a id="2-7-operadores-precedencia-y-cortocircuito"></a>
+
+## 2.7. Operadores, precedencia y cortocircuito
+
+> **Nivel orientativo:** 🟢 Básico
+
+Las expresiones combinan operadores y operandos. La precedencia decide agrupación sintáctica, pero no debe utilizarse como sustituto de claridad. && y || cortocircuitan, lo que permite proteger accesos posteriores.
+
+<a id="2-7-1-idea-intuitiva-y-objetivo"></a>
+
+### 2.7.1. Idea intuitiva y objetivo
+
+Las expresiones combinan operadores y operandos. La precedencia decide agrupación sintáctica, pero no debe utilizarse como sustituto de claridad. && y || cortocircuitan, lo que permite proteger accesos posteriores.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="2-7-2-conceptos-fundamentales"></a>
+
+### 2.7.2. Conceptos fundamentales
+
+- **aritméticos.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **comparación.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **lógicos.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **asignación compuesta.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **incremento.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **precedencia.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **short-circuit.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="2-7-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 2.7.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="2-7-4-ejemplo-minimo"></a>
+
+### 2.7.4. Ejemplo mínimo
+
+```cpp
+if (sensor != nullptr && sensor->valido()) {
+    // La segunda parte solo se evalúa si sensor no es nulo.
+}
+```
+
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
+
+<a id="2-7-5-codigo-ejemplo-previsto"></a>
+
+### 2.7.5. Código ejemplo previsto
+
+**Ruta prevista:** `C++/02_objetos_tipos_variables_expresiones_y_entrada_salida/07_operadores_precedencia_y_cortocircuito.cpp`
+
+El código completo deberá aislar **Operadores, precedencia y cortocircuito** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="2-7-6-buenas-practicas"></a>
+
+### 2.7.6. Buenas prácticas
+
+Usar paréntesis cuando mejoren lectura aunque la precedencia ya sea correcta.
+
+<a id="2-7-7-errores-frecuentes"></a>
+
+### 2.7.7. Errores frecuentes
+
+Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o invalidación de referencias e iteradores.
+
+---
+
+<a id="2-7-8-mini-resumen"></a>
+
+### 2.7.8. Mini resumen
+
+- **Qué es:** Operadores, precedencia y cortocircuito.
+- **Idea central:** Las expresiones combinan operadores y operandos.
+- **Recordatorio:** aritméticos.
+- **Recordatorio:** comparación.
+- **Recordatorio:** lógicos.
+- **Recordatorio:** asignación compuesta.
+
+<a id="2-7-9-conexiones-con-otros-apartados"></a>
+
+### 2.7.9. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [2.6. auto, decltype y deducción de tipos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-6-auto-decltype-y-deduccion-de-tipos) | Es el concepto anterior y aporta el contexto inmediato para **Operadores, precedencia y cortocircuito**. |
+| [2.8. Conversiones y casts](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-8-conversiones-y-casts) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [4.1. Declarar, definir y llamar funciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-1-declarar-definir-y-llamar-funciones) | Conecta este concepto con **Funciones, interfaces y descomposición del programa**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="2-7-10-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 2.7.10. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| [OpenCV](https://github.com/IvanCS-Chenfu/OpenCV) | OpenCV consume tipos, contenedores, gestión de memoria, CMake y APIs C++. |
+| [Métodos Matemáticos](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos) | C++ sirve como lenguaje de implementación para métodos numéricos, estructuras y cálculo científico. |
+| [Matrices de Transformación](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n) | Las transformaciones y matrices pueden implementarse con tipos numéricos y Eigen. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="2-7-11-siguiente-lectura-recomendada"></a>
+
+### 2.7.11. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [2.8. Conversiones y casts](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-8-conversiones-y-casts)
+
+---
+
+<a id="2-8-conversiones-y-casts"></a>
+
+## 2.8. Conversiones y casts
+
+> **Nivel orientativo:** 🟢 Básico
+
+C++ realiza algunas conversiones implícitas, pero las conversiones explícitas deben expresar intención. static_cast cubre muchas conversiones verificables; dynamic_cast se asocia al polimorfismo; const_cast y reinterpret_cast son herramientas de uso mucho más delicado.
+
+<a id="2-8-1-idea-intuitiva-y-objetivo"></a>
+
+### 2.8.1. Idea intuitiva y objetivo
+
+C++ realiza algunas conversiones implícitas, pero las conversiones explícitas deben expresar intención. static_cast cubre muchas conversiones verificables; dynamic_cast se asocia al polimorfismo; const_cast y reinterpret_cast son herramientas de uso mucho más delicado.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="2-8-2-conceptos-fundamentales"></a>
+
+### 2.8.2. Conceptos fundamentales
+
+- **promociones.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **narrowing.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **static_cast.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **dynamic_cast.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **const_cast.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **reinterpret_cast.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="2-8-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 2.8.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="2-8-4-ejemplo-minimo"></a>
+
+### 2.8.4. Ejemplo mínimo
+
+```cpp
+double distancia = 3.75;
+int metros = static_cast<int>(distancia);
+```
+
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
+
+<a id="2-8-5-codigo-ejemplo-previsto"></a>
+
+### 2.8.5. Código ejemplo previsto
+
+**Ruta prevista:** `C++/02_objetos_tipos_variables_expresiones_y_entrada_salida/08_conversiones_y_casts.cpp`
+
+El código completo deberá aislar **Conversiones y casts** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="2-8-6-buenas-practicas"></a>
+
+### 2.8.6. Buenas prácticas
+
+Preferir la forma que haga explícitas intención, ownership, lifetime y restricciones; reutilizar la biblioteca estándar antes de duplicar una abstracción existente.
+
+<a id="2-8-7-errores-frecuentes"></a>
+
+### 2.8.7. Errores frecuentes
+
+Usar casts estilo C porque ocultan qué clase de conversión se está solicitando.
+
+---
+
+<a id="2-8-8-mini-resumen"></a>
+
+### 2.8.8. Mini resumen
+
+- **Qué es:** Conversiones y casts.
+- **Idea central:** C++ realiza algunas conversiones implícitas, pero las conversiones explícitas deben expresar intención.
+- **Recordatorio:** promociones.
+- **Recordatorio:** narrowing.
+- **Recordatorio:** static_cast.
+- **Recordatorio:** dynamic_cast.
+
+<a id="2-8-9-conexiones-con-otros-apartados"></a>
+
+### 2.8.9. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [2.7. Operadores, precedencia y cortocircuito](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-7-operadores-precedencia-y-cortocircuito) | Es el concepto anterior y aporta el contexto inmediato para **Conversiones y casts**. |
+| [2.9. Entrada, salida y std::string](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-entrada-salida-y-std-string) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [4.1. Declarar, definir y llamar funciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-1-declarar-definir-y-llamar-funciones) | Conecta este concepto con **Funciones, interfaces y descomposición del programa**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="2-8-10-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 2.8.10. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| [OpenCV](https://github.com/IvanCS-Chenfu/OpenCV) | OpenCV consume tipos, contenedores, gestión de memoria, CMake y APIs C++. |
+| [Métodos Matemáticos](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos) | C++ sirve como lenguaje de implementación para métodos numéricos, estructuras y cálculo científico. |
+| [Matrices de Transformación](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n) | Las transformaciones y matrices pueden implementarse con tipos numéricos y Eigen. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="2-8-11-siguiente-lectura-recomendada"></a>
+
+### 2.8.11. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [2.9. Entrada, salida y std::string](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-entrada-salida-y-std-string)
+
+---
+
+<a id="2-9-entrada-salida-y-std-string"></a>
+
+## 2.9. Entrada, salida y std::string
+
+> **Nivel orientativo:** 🟢 Básico
+
+La entrada/salida formateada básica se realiza con streams. La entrada externa siempre puede fallar y debe validarse. Para texto de propósito general, std::string gestiona almacenamiento y tamaño automáticamente.
+
+### Mapa del subapartado
+
+```mermaid
+%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
+flowchart LR
+    N2_9["2.9. Entrada, salida y std::string"]
+    N2_9 --> N2_9_1["2.9.1. Idea intuitiva y objetivo"]
+    N2_9_1 --> N2_9_2["2.9.2. Conceptos fundamentales"]
+    N2_9_2 --> N2_9_3["2.9.3. Cómo interpretar este concepto en C++"]
+    N2_9_3 --> N2_9_4["2.9.4. Ejemplo mínimo"]
+    N2_9_4 --> N2_9_5["2.9.5. Resultado esperado"]
+    N2_9_5 --> N2_9_6["2.9.6. Código ejemplo previsto"]
+    N2_9_6 --> N2_9_7["2.9.7. Vídeo previsto"]
+    N2_9_7 --> N2_9_8["2.9.8. Buenas prácticas"]
+    N2_9_8 --> N2_9_9["2.9.9. Errores frecuentes"]
+    N2_9_9 --> N2_9_10["2.9.10. Mini resumen"]
+    N2_9_10 --> N2_9_11["2.9.11. Conexiones con otros apartados"]
+    N2_9_11 --> N2_9_12["2.9.12. Posibles relaciones con otras disciplinas"]
+    N2_9_12 --> N2_9_13["2.9.13. Siguiente lectura recomendada"]
+    click N2_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-entrada-salida-y-std-string"
+    click N2_9_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-1-idea-intuitiva-y-objetivo"
+    click N2_9_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-2-conceptos-fundamentales"
+    click N2_9_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-3-como-interpretar-este-concepto-en-cpp"
+    click N2_9_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-4-ejemplo-minimo"
+    click N2_9_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-5-resultado-esperado"
+    click N2_9_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-6-codigo-ejemplo-previsto"
+    click N2_9_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-7-video-previsto"
+    click N2_9_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-8-buenas-practicas"
+    click N2_9_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-9-errores-frecuentes"
+    click N2_9_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-10-mini-resumen"
+    click N2_9_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-11-conexiones-con-otros-apartados"
+    click N2_9_12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-12-posibles-relaciones-con-otras-disciplinas"
+    click N2_9_13 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-13-siguiente-lectura-recomendada"
+```
+
+<a id="2-9-1-idea-intuitiva-y-objetivo"></a>
+
+### 2.9.1. Idea intuitiva y objetivo
+
+La entrada/salida formateada básica se realiza con streams. La entrada externa siempre puede fallar y debe validarse. Para texto de propósito general, std::string gestiona almacenamiento y tamaño automáticamente.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="2-9-2-conceptos-fundamentales"></a>
+
+### 2.9.2. Conceptos fundamentales
+
+- **std::cout/std::cerr.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **std::cin.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **estado de stream.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **std::string.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **std::getline.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **mezcla de >> y getline.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="2-9-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 2.9.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="2-9-4-ejemplo-minimo"></a>
+
+### 2.9.4. Ejemplo mínimo
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string nombre;
+    std::cout << "Nombre: ";
+    std::getline(std::cin, nombre);
+    std::cout << "Hola, " << nombre << "\n";
+}
+```
+
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
+
+<a id="2-9-5-resultado-esperado"></a>
+
+### 2.9.5. Resultado esperado
+
+```text
+Nombre: Ada
+Hola, Ada
+```
+
+<a id="2-9-6-codigo-ejemplo-previsto"></a>
+
+### 2.9.6. Código ejemplo previsto
+
+**Ruta prevista:** `C++/02_objetos_tipos_variables_expresiones_y_entrada_salida/09_entrada_salida_y_std_string.cpp`
+
+El código completo deberá aislar **Entrada, salida y std::string** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="2-9-7-video-previsto"></a>
+
+### 2.9.7. Vídeo previsto
+
+Vídeo propio de terminal introduciendo datos válidos e inválidos para observar el estado del stream.
+
+**Ruta prevista:** `C++/assets/02_objetos_tipos_variables_expresiones_y_entrada_salida/09_entrada_salida_y_std_string.mp4`
+
+El vídeo será corto y demostrativo: deberá mostrar la ejecución o evolución temporal que una captura estática no puede representar adecuadamente.
+
+<a id="2-9-8-buenas-practicas"></a>
+
+### 2.9.8. Buenas prácticas
+
+Preferir la forma que haga explícitas intención, ownership, lifetime y restricciones; reutilizar la biblioteca estándar antes de duplicar una abstracción existente.
+
+<a id="2-9-9-errores-frecuentes"></a>
+
+### 2.9.9. Errores frecuentes
+
+Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o invalidación de referencias e iteradores.
+
+---
+
+<a id="2-9-10-mini-resumen"></a>
+
+### 2.9.10. Mini resumen
+
+- **Qué es:** Entrada, salida y std::string.
+- **Idea central:** La entrada/salida formateada básica se realiza con streams.
+- **Recordatorio:** std::cout/std::cerr.
+- **Recordatorio:** std::cin.
+- **Recordatorio:** estado de stream.
+- **Recordatorio:** std::string.
+
+<a id="2-9-11-conexiones-con-otros-apartados"></a>
+
+### 2.9.11. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [2.8. Conversiones y casts](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-8-conversiones-y-casts) | Es el concepto anterior y aporta el contexto inmediato para **Entrada, salida y std::string**. |
+| [2.10. Enumeraciones, enum class y alias de tipo](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-enumeraciones-enum-class-y-alias-de-tipo) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [4.1. Declarar, definir y llamar funciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-1-declarar-definir-y-llamar-funciones) | Conecta este concepto con **Funciones, interfaces y descomposición del programa**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="2-9-12-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 2.9.12. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| [OpenCV](https://github.com/IvanCS-Chenfu/OpenCV) | OpenCV consume tipos, contenedores, gestión de memoria, CMake y APIs C++. |
+| [Métodos Matemáticos](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos) | C++ sirve como lenguaje de implementación para métodos numéricos, estructuras y cálculo científico. |
+| [Matrices de Transformación](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n) | Las transformaciones y matrices pueden implementarse con tipos numéricos y Eigen. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="2-9-13-siguiente-lectura-recomendada"></a>
+
+### 2.9.13. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [2.10. Enumeraciones, enum class y alias de tipo](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-enumeraciones-enum-class-y-alias-de-tipo)
+
+---
+
+<a id="2-10-enumeraciones-enum-class-y-alias-de-tipo"></a>
+
+## 2.10. Enumeraciones, enum class y alias de tipo
+
+> **Nivel orientativo:** 🟢 Básico
+
+Las enumeraciones representan conjuntos cerrados de valores con nombre. enum class evita conversiones implícitas no deseadas y mantiene los enumeradores dentro de su ámbito. Los alias con using permiten dar nombres de dominio a tipos complejos sin crear un tipo nuevo.
+
+### Mapa del subapartado
+
+```mermaid
+%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
+flowchart LR
+    N2_10["2.10. Enumeraciones, enum class y alias de tipo"]
+    N2_10 --> N2_10_1["2.10.1. Idea intuitiva y objetivo"]
+    N2_10_1 --> N2_10_2["2.10.2. Conceptos fundamentales"]
+    N2_10_2 --> N2_10_3["2.10.3. Cómo interpretar este concepto en C++"]
+    N2_10_3 --> N2_10_4["2.10.4. Ejemplo mínimo"]
+    N2_10_4 --> N2_10_5["2.10.5. Código ejemplo previsto"]
+    N2_10_5 --> N2_10_6["2.10.6. Buenas prácticas"]
+    N2_10_6 --> N2_10_7["2.10.7. Errores frecuentes"]
+    N2_10_7 --> N2_10_8["2.10.8. Mini resumen"]
+    N2_10_8 --> N2_10_9["2.10.9. Conexiones con otros apartados"]
+    N2_10_9 --> N2_10_10["2.10.10. Posibles relaciones con otras disciplinas"]
+    N2_10_10 --> N2_10_11["2.10.11. Siguiente lectura recomendada"]
+    click N2_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-enumeraciones-enum-class-y-alias-de-tipo"
+    click N2_10_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-1-idea-intuitiva-y-objetivo"
+    click N2_10_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-2-conceptos-fundamentales"
+    click N2_10_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-3-como-interpretar-este-concepto-en-cpp"
+    click N2_10_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-4-ejemplo-minimo"
+    click N2_10_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-5-codigo-ejemplo-previsto"
+    click N2_10_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-6-buenas-practicas"
+    click N2_10_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-7-errores-frecuentes"
+    click N2_10_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-8-mini-resumen"
+    click N2_10_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-9-conexiones-con-otros-apartados"
+    click N2_10_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-10-posibles-relaciones-con-otras-disciplinas"
+    click N2_10_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-10-11-siguiente-lectura-recomendada"
+```
+
+<a id="2-10-1-idea-intuitiva-y-objetivo"></a>
+
+### 2.10.1. Idea intuitiva y objetivo
+
+Las enumeraciones representan conjuntos cerrados de valores con nombre. enum class evita conversiones implícitas no deseadas y mantiene los enumeradores dentro de su ámbito. Los alias con using permiten dar nombres de dominio a tipos complejos sin crear un tipo nuevo.
+
+La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
+
+<a id="2-10-2-conceptos-fundamentales"></a>
+
+### 2.10.2. Conceptos fundamentales
+
+- **enum frente a enum class.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **underlying type.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **scoped enumerators.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **using Alias = Tipo.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+- **alias no crea un tipo distinto.** Debe poder identificarse en código y relacionarse con el contrato del tipo, expresión u operación correspondiente.
+
+<a id="2-10-3-como-interpretar-este-concepto-en-cpp"></a>
+
+### 2.10.3. Cómo interpretar este concepto en C++
+
+Para analizar código de este tema conviene responder, en este orden:
+
+1. ¿Qué tipos y objetos participan?
+2. ¿Quién posee o modifica cada dato?
+3. ¿Qué operaciones permite el lenguaje y cuáles dependen de la biblioteca?
+4. ¿Qué restricciones de ámbito, lifetime, conversión o invalidación aparecen?
+5. ¿Qué parte es garantía del estándar y qué parte depende del compilador o plataforma?
+
+<a id="2-10-4-ejemplo-minimo"></a>
+
+### 2.10.4. Ejemplo mínimo
+
+```cpp
+enum class Modo { manual, automatico, emergencia };
+using Metros = double;
+Modo modo = Modo::manual;
+```
+
+El fragmento es deliberadamente corto: el programa completo se almacenará en el repositorio para que la explicación no quede enterrada en código extenso.
+
+<a id="2-10-5-codigo-ejemplo-previsto"></a>
+
+### 2.10.5. Código ejemplo previsto
+
+**Ruta prevista:** `C++/02_objetos_tipos_variables_expresiones_y_entrada_salida/10_enumeraciones_enum_class_y_alias_de_tipo.cpp`
+
+El código completo deberá aislar **Enumeraciones, enum class y alias de tipo** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+
+Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
+
+<a id="2-10-6-buenas-practicas"></a>
+
+### 2.10.6. Buenas prácticas
+
+Preferir enum class para estados discretos salvo una razón concreta para usar una enumeración no scoped.
+
+<a id="2-10-7-errores-frecuentes"></a>
+
+### 2.10.7. Errores frecuentes
+
+Representar estados con enteros mágicos como 0, 1 y 2 cuando existe un conjunto cerrado de opciones.
+
+<a id="2-10-8-mini-resumen"></a>
+
+### 2.10.8. Mini resumen
+
+- **Qué es:** Enumeraciones, enum class y alias de tipo.
+- **Idea central:** Las enumeraciones representan conjuntos cerrados de valores con nombre.
+- **Recordatorio:** enum frente a enum class.
+- **Recordatorio:** underlying type.
+- **Recordatorio:** scoped enumerators.
+- **Recordatorio:** using Alias = Tipo.
+
+<a id="2-10-9-conexiones-con-otros-apartados"></a>
+
+### 2.10.9. Conexiones con otros apartados
+
+| Apartado | Relación |
+|---|---|
+| [2.9. Entrada, salida y std::string](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#2-9-entrada-salida-y-std-string) | Es el concepto anterior y aporta el contexto inmediato para **Enumeraciones, enum class y alias de tipo**. |
+| [4.1. Declarar, definir y llamar funciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-1-declarar-definir-y-llamar-funciones) | Conecta este concepto con **Funciones, interfaces y descomposición del programa**, donde la misma base se utiliza desde otra perspectiva. |
+
+<a id="2-10-10-posibles-relaciones-con-otras-disciplinas"></a>
+
+### 2.10.10. Posibles relaciones con otras disciplinas
+
+| Disciplina / Wiki | Relación futura |
+|---|---|
+| [ROS2](https://github.com/IvanCS-Chenfu/ROS2) | ROS 2 utiliza C++ para nodos, callbacks, ownership, CMake y APIs basadas en objetos. |
+| [OpenCV](https://github.com/IvanCS-Chenfu/OpenCV) | OpenCV consume tipos, contenedores, gestión de memoria, CMake y APIs C++. |
+| [Métodos Matemáticos](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos) | C++ sirve como lenguaje de implementación para métodos numéricos, estructuras y cálculo científico. |
+| [Matrices de Transformación](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n) | Las transformaciones y matrices pueden implementarse con tipos numéricos y Eigen. |
+| Concurrencia | Los elementos de concurrencia de C++ se desarrollarán en su repositorio específico, enlazando aquí para tipos, lifetime, RAII y herramientas. |
+
+<a id="2-10-11-siguiente-lectura-recomendada"></a>
+
+### 2.10.11. Siguiente lectura recomendada
+
+**Siguiente lectura recomendada:** [3. Control de flujo, ámbito y decisiones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-control-de-flujo-ambito-y-decisiones)
+
+---
+
+## 🧠 Qué deberías saber después del apartado 2
+
+- [ ] Puedo explicar **2.1. Objeto, valor, tipo y variable** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **2.2. Tipos fundamentales** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **2.3. Declaración, definición e inicialización** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **2.4. Literales y sufijos** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **2.5. const, constexpr, consteval y constinit** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **2.6. auto, decltype y deducción de tipos** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **2.7. Operadores, precedencia y cortocircuito** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **2.8. Conversiones y casts** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **2.9. Entrada, salida y std::string** y reconocer un ejemplo correcto de uso.
+- [ ] Puedo explicar **2.10. Enumeraciones, enum class y alias de tipo** y reconocer un ejemplo correcto de uso.
+
+[⬆️ Volver al mapa del apartado](#2-objetos-tipos-variables-expresiones-y-entrada-salida)
+---
+
+<a id="continuacion"></a>
+
+## ➡️ Continuación de la hoja
+
+### [C++ (2) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2))
+
+La siguiente página continúa con:
+
+- **3. Control de flujo, ámbito y decisiones**
+- **3.1. if, else y condiciones**
+
+> **Siguiente lectura recomendada:**  
+> [3.1. if, else y condiciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-1-if-else-y-condiciones)
+
+---
+
+[⬆️ Volver al índice de esta página](#indice)  
+[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
