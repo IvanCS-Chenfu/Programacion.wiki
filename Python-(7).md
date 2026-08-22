@@ -2,20 +2,21 @@
 
 # Python (7)
 
-> Continuación de la hoja **Python**. Esta página contiene los apartados **12 a 12** del temario general.
+> Continuación de la hoja **Python**. Esta página reúne los apartados **12** del temario general.
 
 ## ⬅️ Páginas anteriores
 
 - [Volver a Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
-- [Volver a Python-(2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
-- [Volver a Python-(3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
-- [Volver a Python-(4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
-- [Volver a Python-(5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
-- [Volver a Python-(6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
+- [Volver a Python (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
+- [Volver a Python (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
+- [Volver a Python (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
+- [Volver a Python (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
+- [Volver a Python (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
-- [Ir a Python-(8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
+- [Ir a Python (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
+- [Ir a Python (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
 
 ---
 
@@ -23,7 +24,7 @@
 
 ## 📑 Índice de esta página
 
-12. **NumPy: cálculo numérico y arrays multidimensionales**
+12. [NumPy: cálculo numérico y arrays multidimensionales](#12-numpy-calculo-numerico-y-arrays-multidimensionales)
    - [12.1. ndarray frente a listas de Python](#12-1-ndarray-frente-a-listas-de-python)
    - [12.2. Creación de arrays, shape, ndim, size y dtype](#12-2-creacion-de-arrays-shape-ndim-size-y-dtype)
    - [12.3. Indexación, slicing y máscaras booleanas](#12-3-indexacion-slicing-y-mascaras-booleanas)
@@ -44,7 +45,7 @@
 
 NumPy se incluye como bloque propio porque es una extensión esencial para Python científico y técnico. El objetivo es dominar `ndarray`, forma, dtype, indexación, vistas/copias, operaciones vectorizadas, broadcasting, reducciones, álgebra lineal y generación aleatoria. No se sustituye la enseñanza de Python puro: primero hay que entender listas y objetos para apreciar qué cambia con un array NumPy.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [NumPy User Guide](https://numpy.org/doc/stable/user/)
 - [NumPy quickstart](https://numpy.org/doc/stable/user/quickstart.html)
@@ -55,54 +56,34 @@ NumPy se incluye como bloque propio porque es una extensión esencial para Pytho
 
 > Estas fuentes sirven como referencia técnica del apartado. La explicación de la wiki se organiza pedagógicamente y no pretende copiar la estructura de la documentación oficial.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 12
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    P([Python])
-    S["12. NumPy: cálculo numérico y arrays<br/>multidimensionales"]
-    P --> S
-    S --> A1["12.1. ndarray frente a listas de<br/>Python"]
-    S --> A2["12.2. Creación de arrays, shape, ndim,<br/>size y dtype"]
-    S --> A3["12.3. Indexación, slicing y máscaras<br/>booleanas"]
-    S --> A4["12.4. Vistas, copias y memoria<br/>compartida"]
-    S --> A5["12.5. Operaciones vectorizadas y<br/>ufuncs"]
-    S --> A6["12.6. Broadcasting"]
-    S --> A7["12.7. reshape, transpose, newaxis y<br/>concatenación"]
-    S --> A8["12.8. Reducciones, ejes y estadísticas"]
-    S --> A9["12.9. Álgebra lineal: @, dot, solve y<br/>normas"]
-    S --> A10["12.10. Generación aleatoria moderna<br/>con Generator"]
-    S --> A11["12.11. Entrada/salida de arrays y<br/>formatos"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class P root;
-    class S section;
-    class A1 item;
-    class A2 item;
-    class A3 item;
-    class A4 item;
-    class A5 item;
-    class A6 item;
-    class A7 item;
-    class A8 item;
-    class A9 item;
-    class A10 item;
-    class A11 item;
-    click P "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#inicio" "Ir a Python"
-    click S "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-numpy-calculo-numerico-y-arrays-multidimensionales" "Ir al apartado 12"
-    click A1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-1-ndarray-frente-a-listas-de-python" "Ir a 12.1"
-    click A2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-2-creacion-de-arrays-shape-ndim-size-y-dtype" "Ir a 12.2"
-    click A3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-3-indexacion-slicing-y-mascaras-booleanas" "Ir a 12.3"
-    click A4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-4-vistas-copias-y-memoria-compartida" "Ir a 12.4"
-    click A5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-5-operaciones-vectorizadas-y-ufuncs" "Ir a 12.5"
-    click A6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-6-broadcasting" "Ir a 12.6"
-    click A7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-7-reshape-transpose-newaxis-y-concatenacion" "Ir a 12.7"
-    click A8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-8-reducciones-ejes-y-estadisticas" "Ir a 12.8"
-    click A9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-9-algebra-lineal-dot-solve-y-normas" "Ir a 12.9"
-    click A10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-10-generacion-aleatoria-moderna-con-generator" "Ir a 12.10"
-    click A11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-11-entrada-salida-de-arrays-y-formatos" "Ir a 12.11"
+    SEC["12. NumPy: cálculo numérico y arrays multidimensionales"]
+    SEC --> A12_1["12.1. ndarray frente a listas de Python"]
+    click A12_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-1-ndarray-frente-a-listas-de-python" "Ir a 12.1"
+    SEC --> A12_2["12.2. Creación de arrays, shape, ndim, size y dtype"]
+    click A12_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-2-creacion-de-arrays-shape-ndim-size-y-dtype" "Ir a 12.2"
+    SEC --> A12_3["12.3. Indexación, slicing y máscaras booleanas"]
+    click A12_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-3-indexacion-slicing-y-mascaras-booleanas" "Ir a 12.3"
+    SEC --> A12_4["12.4. Vistas, copias y memoria compartida"]
+    click A12_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-4-vistas-copias-y-memoria-compartida" "Ir a 12.4"
+    SEC --> A12_5["12.5. Operaciones vectorizadas y ufuncs"]
+    click A12_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-5-operaciones-vectorizadas-y-ufuncs" "Ir a 12.5"
+    SEC --> A12_6["12.6. Broadcasting"]
+    click A12_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-6-broadcasting" "Ir a 12.6"
+    SEC --> A12_7["12.7. reshape, transpose, newaxis y concatenación"]
+    click A12_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-7-reshape-transpose-newaxis-y-concatenacion" "Ir a 12.7"
+    SEC --> A12_8["12.8. Reducciones, ejes y estadísticas"]
+    click A12_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-8-reducciones-ejes-y-estadisticas" "Ir a 12.8"
+    SEC --> A12_9["12.9. Álgebra lineal: @, dot, solve y normas"]
+    click A12_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-9-algebra-lineal-dot-solve-y-normas" "Ir a 12.9"
+    SEC --> A12_10["12.10. Generación aleatoria moderna con Generator"]
+    click A12_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-10-generacion-aleatoria-moderna-con-generator" "Ir a 12.10"
+    SEC --> A12_11["12.11. Entrada/salida de arrays y formatos"]
+    click A12_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-11-entrada-salida-de-arrays-y-formatos" "Ir a 12.11"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-numpy-calculo-numerico-y-arrays-multidimensionales" "Ir al apartado 12"
 ```
 
 ---
@@ -115,7 +96,7 @@ flowchart LR
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -219,7 +200,7 @@ Un ndarray es un contenedor multidimensional homogéneo optimizado para cálculo
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -319,7 +300,7 @@ La forma describe dimensiones; dtype describe cómo se representan los elementos
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -412,7 +393,7 @@ NumPy extiende la indexación de Python a múltiples ejes, arrays de índices y 
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -507,7 +488,7 @@ En NumPy un slice básico suele ser una vista: modificarlo puede modificar el ar
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -605,7 +586,7 @@ Las ufuncs aplican operaciones elemento a elemento sobre arrays y soportan broad
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -703,7 +684,7 @@ Broadcasting alinea dimensiones compatibles para operar arrays de formas distint
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -799,7 +780,7 @@ Cambiar la vista geométrica de datos es parte central del trabajo con arrays mu
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -891,7 +872,7 @@ Operaciones como sum, mean, min y std pueden reducir todo el array o ejes concre
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -989,7 +970,7 @@ NumPy distingue operaciones elemento a elemento del producto matricial represent
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1087,7 +1068,7 @@ NumPy recomienda trabajar con objetos Generator para simulaciones reproducibles 
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1172,15 +1153,17 @@ NumPy puede guardar arrays preservando dtype/shape o intercambiar datos tabulare
 
 <a id="continuacion"></a>
 
-## ➡️ Continuación de la hoja
-
-### [Python-(8) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
-
-La siguiente página continúa con **13. Matplotlib: visualización y representación de resultados**.
-
-> **Siguiente lectura recomendada:** [13.1. Figure, Axes y API orientada a objetos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-1-figure-axes-y-api-orientada-a-objetos)
-
 ---
 
+## ➡️ Continuación de la hoja
+
+### [Python (8) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
+
+- **13. Matplotlib: visualización y representación de resultados**
+
+### [Python (9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
+
+- **14–15. Modelo de ejecución avanzado, memoria y rendimiento → Resumen, códigos y conexiones**
+
 [⬆️ Volver al índice de esta página](#indice-python-7)  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
+[🏠 Volver al índice principal de Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#indice)

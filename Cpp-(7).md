@@ -2,24 +2,30 @@
 
 # C++ (7)
 
-> Continuación de la hoja **C++**. Esta página contiene los apartados **13 a 13**.
+> Continuación de la hoja **C++**. Esta página reúne los apartados **13** del temario general.
 
 ## ⬅️ Páginas anteriores
 
-- [Volver a la página 1 de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++ (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2))
+- [Volver a C++ (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3))
+- [Volver a C++ (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4))
+- [Volver a C++ (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5))
 - [Volver a C++ (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
 - [Ir a C++ (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
+- [Ir a C++ (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
+- [Ir a C++ (10)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
 
 ---
 
-<a id="indice-pagina-7"></a>
+<a id="indice-cpp-7"></a>
 
 ## 📑 Índice de esta página
 
-13. **[Modelo avanzado del lenguaje y C++20](#13-modelo-avanzado-del-lenguaje-y-cpp20)**
+13. [Modelo avanzado del lenguaje y C++20](#13-modelo-avanzado-del-lenguaje-y-cpp20)
    - [13.1. lvalue, xvalue, prvalue y glvalue](#13-1-lvalue-xvalue-prvalue-y-glvalue)
    - [13.2. Rvalue references y reference collapsing](#13-2-rvalue-references-y-reference-collapsing)
    - [13.3. std::move, std::forward y perfect forwarding](#13-3-std-move-std-forward-y-perfect-forwarding)
@@ -43,7 +49,8 @@
 
 # 13. Modelo avanzado del lenguaje y C++20
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Modelo avanzado del lenguaje y C++20**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -51,59 +58,56 @@
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
 - [cppreference — Value categories](https://en.cppreference.com/w/cpp/language/value_category) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Modelo avanzado del lenguaje y C++20**.
+
+Este bloque reúne conceptos que separan el uso competente de C++ de una comprensión profunda de sus reglas: categorías de valor, temporales, forwarding, representación de objetos, evaluación constante y coroutines.
+Este bloque agrupa los conceptos **13.1–13.16**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
+
+## 🧠 Mapa del apartado 13
+
+```mermaid
+flowchart LR
+    SEC["13. Modelo avanzado del lenguaje y C++20"]
+    SEC --> A13_1["13.1. lvalue, xvalue, prvalue y glvalue"]
+    click A13_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-1-lvalue-xvalue-prvalue-y-glvalue" "Ir a 13.1"
+    SEC --> A13_2["13.2. Rvalue references y reference collapsing"]
+    click A13_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-2-rvalue-references-y-reference-collapsing" "Ir a 13.2"
+    SEC --> A13_3["13.3. std::move, std::forward y perfect forwarding"]
+    click A13_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-3-std-move-std-forward-y-perfect-forwarding" "Ir a 13.3"
+    SEC --> A13_4["13.4. Temporales, lifetime extension y dangling"]
+    click A13_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-4-temporales-lifetime-extension-y-dangling" "Ir a 13.4"
+    SEC --> A13_5["13.5. Copy elision y RVO"]
+    click A13_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-5-copy-elision-y-rvo" "Ir a 13.5"
+    SEC --> A13_6["13.6. Object representation, padding y alineamiento"]
+    click A13_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-6-object-representation-padding-y-alineamiento" "Ir a 13.6"
+    SEC --> A13_7["13.7. Aliasing, reinterpret_cast y acceso a bytes"]
+    click A13_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-7-aliasing-reinterpret-cast-y-acceso-a-bytes" "Ir a 13.7"
+    SEC --> A13_8["13.8. Placement new y gestión manual de lifetime"]
+    click A13_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-8-placement-new-y-gestion-manual-de-lifetime" "Ir a 13.8"
+    SEC --> A13_9["13.9. constexpr avanzada y programación en compilación"]
+    click A13_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-9-constexpr-avanzada-y-programacion-en-compilacion" "Ir a 13.9"
+    SEC --> A13_10["13.10. Coroutines C++20"]
+    click A13_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-10-coroutines-cpp20" "Ir a 13.10"
+    SEC --> A13_11["13.11. Attributes y metainformación del compilador"]
+    click A13_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-11-attributes-y-metainformacion-del-compilador" "Ir a 13.11"
+    SEC --> A13_12["13.12. Spaceship operator <=> y comparaciones"]
+    click A13_12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-12-spaceship-operator-y-comparaciones" "Ir a 13.12"
+    SEC --> A13_13["13.13. User-defined literals"]
+    click A13_13 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-13-user-defined-literals" "Ir a 13.13"
+    SEC --> A13_14["13.14. Unions, bit-fields, endianness y representación"]
+    click A13_14 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-14-unions-bit-fields-endianness-y-representacion" "Ir a 13.14"
+    SEC --> A13_15["13.15. Allocators, std::pmr y estrategias de memoria"]
+    click A13_15 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-15-allocators-std-pmr-y-estrategias-de-memoria" "Ir a 13.15"
+    SEC --> A13_16["13.16. volatile y acceso a hardware: qué garantiza y qué no"]
+    click A13_16 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-16-volatile-y-acceso-a-hardware-que-garantiza-y-que-no" "Ir a 13.16"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-modelo-avanzado-del-lenguaje-y-cpp20" "Ir al apartado 13"
+```
+
+### 📎 Recursos complementarios
+
 - [cppreference — Constant expressions](https://en.cppreference.com/w/cpp/language/constant_expression) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Modelo avanzado del lenguaje y C++20**.
 - [cppreference — Coroutines](https://en.cppreference.com/w/cpp/language/coroutines) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Modelo avanzado del lenguaje y C++20**.
 - [cppreference — Object](https://en.cppreference.com/w/cpp/language/object) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Modelo avanzado del lenguaje y C++20**.
 
-Este bloque reúne conceptos que separan el uso competente de C++ de una comprensión profunda de sus reglas: categorías de valor, temporales, forwarding, representación de objetos, evaluación constante y coroutines.
-
-Este bloque agrupa los conceptos **13.1–13.16**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
-
-## Mapa del apartado
-
-```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
-flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["13. Modelo avanzado del lenguaje y C++20"]
-    MAIN --> T1["13.1. lvalue, xvalue, prvalue y glvalue"]
-    MAIN --> T2["13.2. Rvalue references y reference collapsing"]
-    MAIN --> T3["13.3. std::move, std::forward y perfect forwarding"]
-    MAIN --> T4["13.4. Temporales, lifetime extension y dangling"]
-    MAIN --> T5["13.5. Copy elision y RVO"]
-    MAIN --> T6["13.6. Object representation, padding y alineamiento"]
-    MAIN --> T7["13.7. Aliasing, reinterpret_cast y acceso a bytes"]
-    MAIN --> T8["13.8. Placement new y gestión manual de lifetime"]
-    MAIN --> T9["13.9. constexpr avanzada y programación en compilación"]
-    MAIN --> T10["13.10. Coroutines C++20"]
-    MAIN --> T11["13.11. Attributes y metainformación del compilador"]
-    MAIN --> T12["13.12. Spaceship operator &lt;=&gt; y comparaciones"]
-    MAIN --> T13["13.13. User-defined literals"]
-    MAIN --> T14["13.14. Unions, bit-fields, endianness y representación"]
-    MAIN --> T15["13.15. Allocators, std::pmr y estrategias de memoria"]
-    MAIN --> T16["13.16. volatile y acceso a hardware: qué garantiza y qué no"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-modelo-avanzado-del-lenguaje-y-cpp20" "Ir al apartado 13"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-1-lvalue-xvalue-prvalue-y-glvalue" "Ir a 13.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-2-rvalue-references-y-reference-collapsing" "Ir a 13.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-3-std-move-std-forward-y-perfect-forwarding" "Ir a 13.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-4-temporales-lifetime-extension-y-dangling" "Ir a 13.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-5-copy-elision-y-rvo" "Ir a 13.5"
-    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-6-object-representation-padding-y-alineamiento" "Ir a 13.6"
-    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-7-aliasing-reinterpret-cast-y-acceso-a-bytes" "Ir a 13.7"
-    click T8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-8-placement-new-y-gestion-manual-de-lifetime" "Ir a 13.8"
-    click T9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-9-constexpr-avanzada-y-programacion-en-compilacion" "Ir a 13.9"
-    click T10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-10-coroutines-cpp20" "Ir a 13.10"
-    click T11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-11-attributes-y-metainformacion-del-compilador" "Ir a 13.11"
-    click T12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-12-spaceship-operator-y-comparaciones" "Ir a 13.12"
-    click T13 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-13-user-defined-literals" "Ir a 13.13"
-    click T14 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-14-unions-bit-fields-endianness-y-representacion" "Ir a 13.14"
-    click T15 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-15-allocators-std-pmr-y-estrategias-de-memoria" "Ir a 13.15"
-    click T16 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-16-volatile-y-acceso-a-hardware-que-garantiza-y-que-no" "Ir a 13.16"
-```
 
 <a id="13-1-lvalue-xvalue-prvalue-y-glvalue"></a>
 
@@ -113,7 +117,7 @@ flowchart LR
 
 Las categorías de valor describen propiedades de expresiones, no 'tipos de variable'. Son esenciales para sobrecarga, referencias, move semantics y lifetime de temporales.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -178,8 +182,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 13.1.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/01_lvalue_xvalue_prvalue_y_glvalue.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **lvalue, xvalue, prvalue y glvalue** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -190,8 +193,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Árbol de categorías de valor y ejemplos de expresiones.
 
-**Ruta prevista:** `C++/assets/13_modelo_avanzado_del_lenguaje_y_cpp20/01_lvalue_xvalue_prvalue_y_glvalue.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="13-1-6-buenas-practicas"></a>
@@ -256,7 +258,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 T&& puede ser una rvalue reference normal o una forwarding reference según exista deducción. Las reglas de collapsing determinan el tipo final cuando se combinan referencias.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -331,8 +333,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 13.2.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/02_rvalue_references_y_reference_collapsing.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Rvalue references y reference collapsing** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -400,7 +401,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 std::move convierte una expresión en xvalue; no mueve datos por sí mismo. std::forward conserva la categoría original dentro de una plantilla genérica.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -473,8 +474,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 13.3.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/03_std_move_std_forward_y_perfect_forwarding.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **std::move, std::forward y perfect forwarding** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -541,7 +541,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Los temporales tienen reglas de materialización y destrucción. Una referencia const puede extender algunos lifetimes, pero devolver referencias a locales o guardar vistas a temporales sigue siendo peligroso.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -603,8 +603,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 13.4.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/04_temporales_lifetime_extension_y_dangling.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Temporales, lifetime extension y dangling** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -672,7 +671,7 @@ Devolver `const std::string&` a una variable local.
 
 C++ permite y en ciertos casos exige construir directamente el resultado en su destino. Por eso devolver objetos por valor es normalmente una interfaz eficiente y clara.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -748,8 +747,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 13.5.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/05_copy_elision_y_rvo.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Copy elision y RVO** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -817,7 +815,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Un objeto ocupa una secuencia de bytes con un requisito de alineamiento; entre miembros puede existir padding. El layout depende de reglas del tipo y de la implementación.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -894,8 +892,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 13.6.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/06_object_representation_padding_y_alineamiento.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Object representation, padding y alineamiento** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -906,8 +903,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Diagrama de bytes mostrando padding posible, marcado como dependiente de plataforma.
 
-**Ruta prevista:** `C++/assets/13_modelo_avanzado_del_lenguaje_y_cpp20/06_object_representation_padding_y_alineamiento.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="13-6-7-buenas-practicas"></a>
@@ -1006,8 +1002,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 13.7.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/07_aliasing_reinterpret_cast_y_acceso_a_bytes.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Aliasing, reinterpret_cast y acceso a bytes** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1075,7 +1070,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Placement new construye un objeto en almacenamiento ya existente. Es una técnica de infraestructura para allocators, arenas o contenedores; exige gestionar lifetime y destrucción con precisión.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1137,8 +1132,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 13.8.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/08_placement_new_y_gestion_manual_de_lifetime.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Placement new y gestión manual de lifetime** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1251,8 +1245,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 13.9.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/09_constexpr_avanzada_y_programacion_en_compilacion.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **constexpr avanzada y programación en compilación** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1320,7 +1313,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Una coroutine puede suspender y reanudar ejecución. El lenguaje proporciona la mecánica —co_await, co_yield, co_return y promise types— pero no una abstracción de alto nivel única; normalmente se consume mediante una biblioteca.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1385,8 +1378,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 13.10.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/10_coroutines_cpp20.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Coroutines C++20** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1397,8 +1389,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Estado: llamada → suspend → resume → final suspend → destrucción.
 
-**Ruta prevista:** `C++/assets/13_modelo_avanzado_del_lenguaje_y_cpp20/10_coroutines_cpp20.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="13-10-6-buenas-practicas"></a>
@@ -1505,8 +1496,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 13.11.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/11_attributes_y_metainformacion_del_compilador.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Attributes y metainformación del compilador** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1619,8 +1609,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 13.12.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/12_spaceship_operator_y_comparaciones.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Spaceship operator <=> y comparaciones** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1731,8 +1720,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 13.13.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/13_user_defined_literals.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **User-defined literals** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1848,8 +1836,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 13.14.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/14_unions_bit_fields_endianness_y_representacion.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Unions, bit-fields, endianness y representación** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1917,7 +1904,7 @@ Copiar una struct directamente a una red/archivo suponiendo layout, padding y en
 
 La biblioteca estándar permite separar una estructura de datos de la estrategia de asignación. std::pmr ofrece recursos de memoria polimórficos útiles para arenas y cargas con requisitos de asignación particulares.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1996,8 +1983,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 13.15.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/15_allocators_std_pmr_y_estrategias_de_memoria.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Allocators, std::pmr y estrategias de memoria** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2108,8 +2094,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 13.16.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/13_modelo_avanzado_del_lenguaje_y_cpp20/16_volatile_y_acceso_a_hardware_que_garantiza_y_que_no.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **volatile y acceso a hardware: qué garantiza y qué no** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2166,44 +2151,45 @@ Usar volatile como mecanismo de concurrencia entre threads.
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 13
+## 📝 Mini resumen del apartado 13
 
-- [ ] Puedo explicar **13.1. lvalue, xvalue, prvalue y glvalue** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.2. Rvalue references y reference collapsing** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.3. std::move, std::forward y perfect forwarding** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.4. Temporales, lifetime extension y dangling** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.5. Copy elision y RVO** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.6. Object representation, padding y alineamiento** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.7. Aliasing, reinterpret_cast y acceso a bytes** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.8. Placement new y gestión manual de lifetime** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.9. constexpr avanzada y programación en compilación** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.10. Coroutines C++20** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.11. Attributes y metainformación del compilador** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.12. Spaceship operator <=> y comparaciones** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.13. User-defined literals** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.14. Unions, bit-fields, endianness y representación** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.15. Allocators, std::pmr y estrategias de memoria** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **13.16. volatile y acceso a hardware: qué garantiza y qué no** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.1. lvalue, xvalue, prvalue y glvalue** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.2. Rvalue references y reference collapsing** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.3. std::move, std::forward y perfect forwarding** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.4. Temporales, lifetime extension y dangling** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.5. Copy elision y RVO** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.6. Object representation, padding y alineamiento** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.7. Aliasing, reinterpret_cast y acceso a bytes** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.8. Placement new y gestión manual de lifetime** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.9. constexpr avanzada y programación en compilación** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.10. Coroutines C++20** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.11. Attributes y metainformación del compilador** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.12. Spaceship operator <=> y comparaciones** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.13. User-defined literals** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.14. Unions, bit-fields, endianness y representación** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.15. Allocators, std::pmr y estrategias de memoria** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **13.16. volatile y acceso a hardware: qué garantiza y qué no** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#13-modelo-avanzado-del-lenguaje-y-cpp20)
 ---
 
 <a id="continuacion"></a>
 
+---
+
 ## ➡️ Continuación de la hoja
 
 ### [C++ (8) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
 
-La siguiente página continúa con:
+- **14–15. Compiladores, CMake y estructura de proyectos → Debugging, sanitizers, análisis estático y testing**
 
-- **14. Compiladores, CMake y estructura de proyectos**
-- **14.1. Opciones de compilación útiles**
+### [C++ (9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
 
-> **Siguiente lectura recomendada:**  
-> [14.1. Opciones de compilación útiles](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-1-opciones-de-compilacion-utiles)
+- **16–17. Eigen y consumo de bibliotecas externas → Rendimiento, coste y diseño eficiente**
 
----
+### [C++ (10) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
 
-[⬆️ Volver al índice de esta página](#indice-pagina-7)  
-[⬅️ Volver a la página anterior](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6))  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- **18. Síntesis, práctica integradora y conexiones**
+
+[⬆️ Volver al índice de esta página](#indice-cpp-7)  
+[🏠 Volver al índice principal de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#indice)

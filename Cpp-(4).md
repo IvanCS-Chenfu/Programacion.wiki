@@ -2,24 +2,30 @@
 
 # C++ (4)
 
-> Continuación de la hoja **C++**. Esta página contiene los apartados **8 a 8**.
+> Continuación de la hoja **C++**. Esta página reúne los apartados **8** del temario general.
 
 ## ⬅️ Páginas anteriores
 
-- [Volver a la página 1 de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++ (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2))
 - [Volver a C++ (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
 - [Ir a C++ (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5))
+- [Ir a C++ (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6))
+- [Ir a C++ (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))
+- [Ir a C++ (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
+- [Ir a C++ (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
+- [Ir a C++ (10)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
 
 ---
 
-<a id="indice-pagina-4"></a>
+<a id="indice-cpp-4"></a>
 
 ## 📑 Índice de esta página
 
-8. **[Biblioteca estándar: contenedores, utilidades y vocabulario](#8-biblioteca-estandar-contenedores-utilidades-y-vocabulario)**
+8. [Biblioteca estándar: contenedores, utilidades y vocabulario](#8-biblioteca-estandar-contenedores-utilidades-y-vocabulario)
    - [8.1. std::string y std::string_view](#8-1-std-string-y-std-string-view)
    - [8.2. std::array y std::vector](#8-2-std-array-y-std-vector)
    - [8.3. deque, list y forward_list](#8-3-deque-list-y-forward-list)
@@ -38,7 +44,8 @@
 
 # 8. Biblioteca estándar: contenedores, utilidades y vocabulario
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Biblioteca estándar: contenedores, utilidades y vocabulario**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -46,48 +53,45 @@
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
 - [cppreference — Standard library](https://en.cppreference.com/w/cpp/standard_library) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Biblioteca estándar: contenedores, utilidades y vocabulario**.
+
+La biblioteca estándar es parte esencial de C++. Antes de crear una estructura propia conviene conocer los tipos de vocabulario y contenedores que ya expresan ownership, ausencia, alternativas, tiempo, rutas o secuencias.
+Este bloque agrupa los conceptos **8.1–8.11**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
+
+## 🧠 Mapa del apartado 8
+
+```mermaid
+flowchart LR
+    SEC["8. Biblioteca estándar: contenedores, utilidades y vocabulario"]
+    SEC --> A8_1["8.1. std::string y std::string_view"]
+    click A8_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-1-std-string-y-std-string-view" "Ir a 8.1"
+    SEC --> A8_2["8.2. std::array y std::vector"]
+    click A8_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-2-std-array-y-std-vector" "Ir a 8.2"
+    SEC --> A8_3["8.3. deque, list y forward_list"]
+    click A8_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-3-deque-list-y-forward-list" "Ir a 8.3"
+    SEC --> A8_4["8.4. map, unordered_map, set y unordered_set"]
+    click A8_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-4-map-unordered-map-set-y-unordered-set" "Ir a 8.4"
+    SEC --> A8_5["8.5. stack, queue y priority_queue"]
+    click A8_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-5-stack-queue-y-priority-queue" "Ir a 8.5"
+    SEC --> A8_6["8.6. pair, tuple y structured bindings"]
+    click A8_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-6-pair-tuple-y-structured-bindings" "Ir a 8.6"
+    SEC --> A8_7["8.7. optional, variant y any"]
+    click A8_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-7-optional-variant-y-any" "Ir a 8.7"
+    SEC --> A8_8["8.8. chrono, filesystem y random"]
+    click A8_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-8-chrono-filesystem-y-random" "Ir a 8.8"
+    SEC --> A8_9["8.9. numeric, limits, bitset y utilidades numéricas"]
+    click A8_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-9-numeric-limits-bitset-y-utilidades-numericas" "Ir a 8.9"
+    SEC --> A8_10["8.10. Vistas no propietarias y lifetime"]
+    click A8_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-10-vistas-no-propietarias-y-lifetime" "Ir a 8.10"
+    SEC --> A8_11["8.11. Ficheros, streams y formateo"]
+    click A8_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-11-ficheros-streams-y-formateo" "Ir a 8.11"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-biblioteca-estandar-contenedores-utilidades-y-vocabulario" "Ir al apartado 8"
+```
+
+### 📎 Recursos complementarios
+
 - [cppreference — Containers](https://en.cppreference.com/w/cpp/container) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Biblioteca estándar: contenedores, utilidades y vocabulario**.
 - [cppreference — Utilities](https://en.cppreference.com/w/cpp/utility) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Biblioteca estándar: contenedores, utilidades y vocabulario**.
 
-La biblioteca estándar es parte esencial de C++. Antes de crear una estructura propia conviene conocer los tipos de vocabulario y contenedores que ya expresan ownership, ausencia, alternativas, tiempo, rutas o secuencias.
-
-Este bloque agrupa los conceptos **8.1–8.11**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
-
-## Mapa del apartado
-
-```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
-flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["8. Biblioteca estándar: contenedores, utilidades y vocabulario"]
-    MAIN --> T1["8.1. std::string y std::string_view"]
-    MAIN --> T2["8.2. std::array y std::vector"]
-    MAIN --> T3["8.3. deque, list y forward_list"]
-    MAIN --> T4["8.4. map, unordered_map, set y unordered_set"]
-    MAIN --> T5["8.5. stack, queue y priority_queue"]
-    MAIN --> T6["8.6. pair, tuple y structured bindings"]
-    MAIN --> T7["8.7. optional, variant y any"]
-    MAIN --> T8["8.8. chrono, filesystem y random"]
-    MAIN --> T9["8.9. numeric, limits, bitset y utilidades numéricas"]
-    MAIN --> T10["8.10. Vistas no propietarias y lifetime"]
-    MAIN --> T11["8.11. Ficheros, streams y formateo"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-biblioteca-estandar-contenedores-utilidades-y-vocabulario" "Ir al apartado 8"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-1-std-string-y-std-string-view" "Ir a 8.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-2-std-array-y-std-vector" "Ir a 8.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-3-deque-list-y-forward-list" "Ir a 8.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-4-map-unordered-map-set-y-unordered-set" "Ir a 8.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-5-stack-queue-y-priority-queue" "Ir a 8.5"
-    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-6-pair-tuple-y-structured-bindings" "Ir a 8.6"
-    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-7-optional-variant-y-any" "Ir a 8.7"
-    click T8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-8-chrono-filesystem-y-random" "Ir a 8.8"
-    click T9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-9-numeric-limits-bitset-y-utilidades-numericas" "Ir a 8.9"
-    click T10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-10-vistas-no-propietarias-y-lifetime" "Ir a 8.10"
-    click T11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-11-ficheros-streams-y-formateo" "Ir a 8.11"
-```
 
 <a id="8-1-std-string-y-std-string-view"></a>
 
@@ -142,8 +146,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 8.1.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/08_biblioteca_estandar_contenedores_utilidades_y_vocabulario/01_std_string_y_std_string_view.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **std::string y std::string_view** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -210,7 +213,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 array fija el tamaño en el tipo; vector gestiona un buffer dinámico contiguo. vector es una de las estructuras por defecto más importantes por su localidad y API.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -289,8 +292,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 8.2.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/08_biblioteca_estandar_contenedores_utilidades_y_vocabulario/02_std_array_y_std_vector.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **std::array y std::vector** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -301,8 +303,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Animación capacity 1→2→4 mostrando realocación e invalidación.
 
-**Ruta prevista:** `C++/assets/08_biblioteca_estandar_contenedores_utilidades_y_vocabulario/02_std_array_y_std_vector.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="8-2-7-buenas-practicas"></a>
@@ -368,7 +369,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Estos contenedores tienen propiedades distintas de vector. No deben elegirse por intuición verbal sino por operaciones, invalidación, localidad y requisitos concretos.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -431,8 +432,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 8.3.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/08_biblioteca_estandar_contenedores_utilidades_y_vocabulario/03_deque_list_y_forward_list.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **deque, list y forward_list** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -500,7 +500,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Los contenedores asociativos ordenados usan una relación de orden; los unordered usan hashing. La elección afecta orden de iteración, complejidad esperada, memoria y requisitos del tipo clave.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -576,8 +576,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 8.4.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/08_biblioteca_estandar_contenedores_utilidades_y_vocabulario/04_map_unordered_map_set_y_unordered_set.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **map, unordered_map, set y unordered_set** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -678,8 +677,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 8.5.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/08_biblioteca_estandar_contenedores_utilidades_y_vocabulario/05_stack_queue_y_priority_queue.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **stack, queue y priority_queue** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -788,8 +786,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 8.6.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/08_biblioteca_estandar_contenedores_utilidades_y_vocabulario/06_pair_tuple_y_structured_bindings.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **pair, tuple y structured bindings** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -901,8 +898,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 8.7.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/08_biblioteca_estandar_contenedores_utilidades_y_vocabulario/07_optional_variant_y_any.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **optional, variant y any** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1014,8 +1010,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 8.8.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/08_biblioteca_estandar_contenedores_utilidades_y_vocabulario/08_chrono_filesystem_y_random.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **chrono, filesystem y random** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1126,8 +1121,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 8.9.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/08_biblioteca_estandar_contenedores_utilidades_y_vocabulario/09_numeric_limits_bitset_y_utilidades_numericas.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **numeric, limits, bitset y utilidades numéricas** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1195,7 +1189,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 span, string_view e iteradores permiten trabajar sin copiar, pero transfieren al programador la obligación de no superar la vida del objeto observado.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1259,8 +1253,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 8.10.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/08_biblioteca_estandar_contenedores_utilidades_y_vocabulario/10_vistas_no_propietarias_y_lifetime.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Vistas no propietarias y lifetime** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1271,8 +1264,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Diagrama propietario → vista → destrucción del propietario → vista inválida.
 
-**Ruta prevista:** `C++/assets/08_biblioteca_estandar_contenedores_utilidades_y_vocabulario/10_vistas_no_propietarias_y_lifetime.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="8-10-6-buenas-practicas"></a>
@@ -1338,7 +1330,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ifstream y ofstream aplican el mismo modelo de streams a archivos y se benefician de RAII: al destruir el stream se cierra el archivo. Los estados de error deben comprobarse y las rutas deben representarse con std::filesystem::path cuando corresponda.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1422,8 +1414,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 8.11.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/08_biblioteca_estandar_contenedores_utilidades_y_vocabulario/11_ficheros_streams_y_formateo.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Ficheros, streams y formateo** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1434,8 +1425,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Vídeo propio escribiendo un archivo, mostrando su contenido y provocando un error de ruta de forma controlada.
 
-**Ruta prevista:** `C++/assets/08_biblioteca_estandar_contenedores_utilidades_y_vocabulario/11_ficheros_streams_y_formateo.mp4`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El vídeo será corto y demostrativo: deberá mostrar la ejecución o evolución temporal que una captura estática no puede representar adecuadamente.
 
 <a id="8-11-7-buenas-practicas"></a>
@@ -1490,39 +1480,52 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 8
+## 📝 Mini resumen del apartado 8
 
-- [ ] Puedo explicar **8.1. std::string y std::string_view** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **8.2. std::array y std::vector** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **8.3. deque, list y forward_list** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **8.4. map, unordered_map, set y unordered_set** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **8.5. stack, queue y priority_queue** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **8.6. pair, tuple y structured bindings** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **8.7. optional, variant y any** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **8.8. chrono, filesystem y random** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **8.9. numeric, limits, bitset y utilidades numéricas** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **8.10. Vistas no propietarias y lifetime** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **8.11. Ficheros, streams y formateo** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **8.1. std::string y std::string_view** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **8.2. std::array y std::vector** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **8.3. deque, list y forward_list** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **8.4. map, unordered_map, set y unordered_set** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **8.5. stack, queue y priority_queue** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **8.6. pair, tuple y structured bindings** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **8.7. optional, variant y any** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **8.8. chrono, filesystem y random** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **8.9. numeric, limits, bitset y utilidades numéricas** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **8.10. Vistas no propietarias y lifetime** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **8.11. Ficheros, streams y formateo** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#8-biblioteca-estandar-contenedores-utilidades-y-vocabulario)
 ---
 
 <a id="continuacion"></a>
 
+---
+
 ## ➡️ Continuación de la hoja
 
 ### [C++ (5) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5))
 
-La siguiente página continúa con:
+- **9–10. Iteradores, algoritmos, lambdas y ranges → Templates, concepts y metaprogramación**
 
-- **9. Iteradores, algoritmos, lambdas y ranges**
-- **9.1. Modelo de iteradores**
+### [C++ (6) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6))
 
-> **Siguiente lectura recomendada:**  
-> [9.1. Modelo de iteradores](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-1-modelo-de-iteradores)
+- **11–12. Preprocesador, translation units, linkage y organización física → Errores, excepciones, contratos y comportamiento indefinido**
 
----
+### [C++ (7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))
 
-[⬆️ Volver al índice de esta página](#indice-pagina-4)  
-[⬅️ Volver a la página anterior](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3))  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- **13. Modelo avanzado del lenguaje y C++20**
+
+### [C++ (8) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
+
+- **14–15. Compiladores, CMake y estructura de proyectos → Debugging, sanitizers, análisis estático y testing**
+
+### [C++ (9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
+
+- **16–17. Eigen y consumo de bibliotecas externas → Rendimiento, coste y diseño eficiente**
+
+### [C++ (10) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
+
+- **18. Síntesis, práctica integradora y conexiones**
+
+[⬆️ Volver al índice de esta página](#indice-cpp-4)  
+[🏠 Volver al índice principal de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#indice)

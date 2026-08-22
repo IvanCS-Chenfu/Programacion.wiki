@@ -2,24 +2,30 @@
 
 # C++ (3)
 
-> Continuación de la hoja **C++**. Esta página contiene los apartados **6 a 7**.
+> Continuación de la hoja **C++**. Esta página reúne los apartados **6–7** del temario general.
 
 ## ⬅️ Páginas anteriores
 
-- [Volver a la página 1 de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
 - [Volver a C++ (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
 - [Ir a C++ (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4))
+- [Ir a C++ (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5))
+- [Ir a C++ (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6))
+- [Ir a C++ (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))
+- [Ir a C++ (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
+- [Ir a C++ (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
+- [Ir a C++ (10)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
 
 ---
 
-<a id="indice-pagina-3"></a>
+<a id="indice-cpp-3"></a>
 
 ## 📑 Índice de esta página
 
-6. **[Clases, objetos y diseño orientado a objetos](#6-clases-objetos-y-diseno-orientado-a-objetos)**
+6. [Clases, objetos y diseño orientado a objetos](#6-clases-objetos-y-diseno-orientado-a-objetos)
    - [6.1. class, struct, miembros y encapsulación](#6-1-class-struct-miembros-y-encapsulacion)
    - [6.2. Constructores y listas de inicialización](#6-2-constructores-y-listas-de-inicializacion)
    - [6.3. Destructores y RAII dentro de una clase](#6-3-destructores-y-raii-dentro-de-una-clase)
@@ -31,7 +37,7 @@
    - [6.9. Herencia múltiple, interfaces y virtual inheritance](#6-9-herencia-multiple-interfaces-y-virtual-inheritance)
    - [6.10. Composición, dependencia y diseño de tipos](#6-10-composicion-dependencia-y-diseno-de-tipos)
    - [6.11. PImpl, ocultación de implementación y estabilidad de interfaces](#6-11-pimpl-ocultacion-de-implementacion-y-estabilidad-de-interfaces)
-7. **[Copy/move, RAII y gestión moderna de recursos](#7-copy-move-raii-y-gestion-moderna-de-recursos)**
+7. [Copy/move, RAII y gestión moderna de recursos](#7-copy-move-raii-y-gestion-moderna-de-recursos)
    - [7.1. Special member functions y Rule of Zero/Three/Five](#7-1-special-member-functions-y-rule-of-zero-three-five)
    - [7.2. Semántica de copia](#7-2-semantica-de-copia)
    - [7.3. Semántica de movimiento](#7-3-semantica-de-movimiento)
@@ -46,7 +52,8 @@
 
 # 6. Clases, objetos y diseño orientado a objetos
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Clases, objetos y diseño orientado a objetos**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -54,47 +61,44 @@
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
 - [cppreference — Classes](https://en.cppreference.com/w/cpp/language/classes) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Clases, objetos y diseño orientado a objetos**.
-- [C++ Core Guidelines — Classes and class hierarchies](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-class) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
 
 La orientación a objetos en C++ no se reduce a herencia. El núcleo es diseñar tipos que mantengan invariantes, controlen recursos y expongan interfaces pequeñas y claras.
-
 Este bloque agrupa los conceptos **6.1–6.11**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 6
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["6. Clases, objetos y diseño orientado a objetos"]
-    MAIN --> T1["6.1. class, struct, miembros y encapsulación"]
-    MAIN --> T2["6.2. Constructores y listas de inicialización"]
-    MAIN --> T3["6.3. Destructores y RAII dentro de una clase"]
-    MAIN --> T4["6.4. this, métodos const, static y friend"]
-    MAIN --> T5["6.5. Sobrecarga de operadores"]
-    MAIN --> T6["6.6. Herencia y relación is-a"]
-    MAIN --> T7["6.7. Polimorfismo dinámico y funciones virtuales"]
-    MAIN --> T8["6.8. Object slicing y copias a través de la base"]
-    MAIN --> T9["6.9. Herencia múltiple, interfaces y virtual inheritance"]
-    MAIN --> T10["6.10. Composición, dependencia y diseño de tipos"]
-    MAIN --> T11["6.11. PImpl, ocultación de implementación y estabilidad de interfaces"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-clases-objetos-y-diseno-orientado-a-objetos" "Ir al apartado 6"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-1-class-struct-miembros-y-encapsulacion" "Ir a 6.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-2-constructores-y-listas-de-inicializacion" "Ir a 6.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-3-destructores-y-raii-dentro-de-una-clase" "Ir a 6.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-4-this-metodos-const-static-y-friend" "Ir a 6.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-5-sobrecarga-de-operadores" "Ir a 6.5"
-    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-6-herencia-y-relacion-is-a" "Ir a 6.6"
-    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-7-polimorfismo-dinamico-y-funciones-virtuales" "Ir a 6.7"
-    click T8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-8-object-slicing-y-copias-a-traves-de-la-base" "Ir a 6.8"
-    click T9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-9-herencia-multiple-interfaces-y-virtual-inheritance" "Ir a 6.9"
-    click T10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-10-composicion-dependencia-y-diseno-de-tipos" "Ir a 6.10"
-    click T11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-11-pimpl-ocultacion-de-implementacion-y-estabilidad-de-interfaces" "Ir a 6.11"
+    SEC["6. Clases, objetos y diseño orientado a objetos"]
+    SEC --> A6_1["6.1. class, struct, miembros y encapsulación"]
+    click A6_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-1-class-struct-miembros-y-encapsulacion" "Ir a 6.1"
+    SEC --> A6_2["6.2. Constructores y listas de inicialización"]
+    click A6_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-2-constructores-y-listas-de-inicializacion" "Ir a 6.2"
+    SEC --> A6_3["6.3. Destructores y RAII dentro de una clase"]
+    click A6_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-3-destructores-y-raii-dentro-de-una-clase" "Ir a 6.3"
+    SEC --> A6_4["6.4. this, métodos const, static y friend"]
+    click A6_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-4-this-metodos-const-static-y-friend" "Ir a 6.4"
+    SEC --> A6_5["6.5. Sobrecarga de operadores"]
+    click A6_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-5-sobrecarga-de-operadores" "Ir a 6.5"
+    SEC --> A6_6["6.6. Herencia y relación is-a"]
+    click A6_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-6-herencia-y-relacion-is-a" "Ir a 6.6"
+    SEC --> A6_7["6.7. Polimorfismo dinámico y funciones virtuales"]
+    click A6_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-7-polimorfismo-dinamico-y-funciones-virtuales" "Ir a 6.7"
+    SEC --> A6_8["6.8. Object slicing y copias a través de la base"]
+    click A6_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-8-object-slicing-y-copias-a-traves-de-la-base" "Ir a 6.8"
+    SEC --> A6_9["6.9. Herencia múltiple, interfaces y virtual inheritance"]
+    click A6_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-9-herencia-multiple-interfaces-y-virtual-inheritance" "Ir a 6.9"
+    SEC --> A6_10["6.10. Composición, dependencia y diseño de tipos"]
+    click A6_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-10-composicion-dependencia-y-diseno-de-tipos" "Ir a 6.10"
+    SEC --> A6_11["6.11. PImpl, ocultación de implementación y estabilidad de interfaces"]
+    click A6_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-11-pimpl-ocultacion-de-implementacion-y-estabilidad-de-interfaces" "Ir a 6.11"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-clases-objetos-y-diseno-orientado-a-objetos" "Ir al apartado 6"
 ```
+
+### 📎 Recursos complementarios
+
+- [C++ Core Guidelines — Classes and class hierarchies](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-class) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
+
 
 <a id="6-1-class-struct-miembros-y-encapsulacion"></a>
 
@@ -104,7 +108,7 @@ flowchart LR
 
 class y struct comparten casi toda la mecánica; difieren en accesos por defecto. Un tipo bien diseñado agrupa estado y operaciones que preservan sus invariantes.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -184,8 +188,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 6.1.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/06_clases_objetos_y_diseno_orientado_a_objetos/01_class_struct_miembros_y_encapsulacion.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **class, struct, miembros y encapsulación** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -250,7 +253,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Los miembros se construyen antes de entrar en el cuerpo del constructor. La lista de inicialización expresa directamente cómo nace cada subobjeto y es obligatoria para referencias, const y miembros sin constructor por defecto adecuado.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -330,8 +333,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 6.2.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/06_clases_objetos_y_diseno_orientado_a_objetos/02_constructores_y_listas_de_inicializacion.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Constructores y listas de inicialización** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -397,7 +399,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 El destructor marca el final del lifetime y permite liberar recursos ligados al objeto. En muchos tipos modernos no debe escribirse porque los miembros ya gestionan correctamente sus recursos.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -475,8 +477,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 6.3.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/06_clases_objetos_y_diseno_orientado_a_objetos/03_destructores_y_raii_dentro_de_una_clase.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Destructores y RAII dentro de una clase** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -588,8 +589,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 6.4.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/06_clases_objetos_y_diseno_orientado_a_objetos/04_this_metodos_const_static_y_friend.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **this, métodos const, static y friend** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -703,8 +703,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 6.5.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/06_clases_objetos_y_diseno_orientado_a_objetos/05_sobrecarga_de_operadores.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Sobrecarga de operadores** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -770,7 +769,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 La herencia pública modela una sustitución: un objeto derivado debe poder utilizarse donde se espera la interfaz base. Si la relación real es 'tiene un', composición suele ser más natural.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -848,8 +847,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 6.6.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/06_clases_objetos_y_diseno_orientado_a_objetos/06_herencia_y_relacion_is_a.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Herencia y relación is-a** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -860,8 +858,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Mermaid comparando Robot TIENE Sensor frente a Lidar ES Sensor.
 
-**Ruta prevista:** `C++/assets/06_clases_objetos_y_diseno_orientado_a_objetos/06_herencia_y_relacion_is_a.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="6-6-7-buenas-practicas"></a>
@@ -925,7 +922,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Una función virtual permite despacho dinámico a través de una referencia o puntero a la base. Una interfaz polimórfica debe tener destructor virtual cuando vaya a destruirse mediante la base.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1005,8 +1002,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 6.7.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/06_clases_objetos_y_diseno_orientado_a_objetos/07_polimorfismo_dinamico_y_funciones_virtuales.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Polimorfismo dinámico y funciones virtuales** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1104,8 +1100,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 6.8.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/06_clases_objetos_y_diseno_orientado_a_objetos/08_object_slicing_y_copias_a_traves_de_la_base.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Object slicing y copias a través de la base** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1170,7 +1165,7 @@ Guardar objetos derivados por valor en std::vector<Base> esperando preservar pol
 
 C++ admite herencia múltiple. Puede ser razonable para combinar interfaces puras, pero jerarquías de estado complejas exigen comprender ambigüedades, diamantes y virtual inheritance.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1234,8 +1229,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 6.9.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/06_clases_objetos_y_diseno_orientado_a_objetos/09_herencia_multiple_interfaces_y_virtual_inheritance.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Herencia múltiple, interfaces y virtual inheritance** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1246,8 +1240,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Diagrama de diamante con y sin base virtual.
 
-**Ruta prevista:** `C++/assets/06_clases_objetos_y_diseno_orientado_a_objetos/09_herencia_multiple_interfaces_y_virtual_inheritance.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="6-9-6-buenas-practicas"></a>
@@ -1358,8 +1351,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 6.10.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/06_clases_objetos_y_diseno_orientado_a_objetos/10_composicion_dependencia_y_diseno_de_tipos.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Composición, dependencia y diseño de tipos** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1476,8 +1468,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 6.11.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/06_clases_objetos_y_diseno_orientado_a_objetos/11_pimpl_ocultacion_de_implementacion_y_estabilidad_de_interfaces.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **PImpl, ocultación de implementación y estabilidad de interfaces** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1532,19 +1523,19 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 6
+## 📝 Mini resumen del apartado 6
 
-- [ ] Puedo explicar **6.1. class, struct, miembros y encapsulación** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **6.2. Constructores y listas de inicialización** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **6.3. Destructores y RAII dentro de una clase** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **6.4. this, métodos const, static y friend** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **6.5. Sobrecarga de operadores** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **6.6. Herencia y relación is-a** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **6.7. Polimorfismo dinámico y funciones virtuales** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **6.8. Object slicing y copias a través de la base** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **6.9. Herencia múltiple, interfaces y virtual inheritance** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **6.10. Composición, dependencia y diseño de tipos** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **6.11. PImpl, ocultación de implementación y estabilidad de interfaces** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **6.1. class, struct, miembros y encapsulación** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **6.2. Constructores y listas de inicialización** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **6.3. Destructores y RAII dentro de una clase** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **6.4. this, métodos const, static y friend** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **6.5. Sobrecarga de operadores** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **6.6. Herencia y relación is-a** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **6.7. Polimorfismo dinámico y funciones virtuales** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **6.8. Object slicing y copias a través de la base** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **6.9. Herencia múltiple, interfaces y virtual inheritance** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **6.10. Composición, dependencia y diseño de tipos** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **6.11. PImpl, ocultación de implementación y estabilidad de interfaces** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#6-clases-objetos-y-diseno-orientado-a-objetos)
 
@@ -1554,7 +1545,8 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 # 7. Copy/move, RAII y gestión moderna de recursos
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Copy/move, RAII y gestión moderna de recursos**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -1562,40 +1554,37 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
 - [cppreference — Copy constructor](https://en.cppreference.com/w/cpp/language/copy_constructor) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Copy/move, RAII y gestión moderna de recursos**.
+
+C++ moderno basa gran parte de su seguridad práctica en ligar recursos a objetos y definir correctamente qué significa copiar, mover o compartir esos objetos.
+Este bloque agrupa los conceptos **7.1–7.7**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
+
+## 🧠 Mapa del apartado 7
+
+```mermaid
+flowchart LR
+    SEC["7. Copy/move, RAII y gestión moderna de recursos"]
+    SEC --> A7_1["7.1. Special member functions y Rule of Zero/Three/Five"]
+    click A7_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-1-special-member-functions-y-rule-of-zero-three-five" "Ir a 7.1"
+    SEC --> A7_2["7.2. Semántica de copia"]
+    click A7_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-2-semantica-de-copia" "Ir a 7.2"
+    SEC --> A7_3["7.3. Semántica de movimiento"]
+    click A7_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-3-semantica-de-movimiento" "Ir a 7.3"
+    SEC --> A7_4["7.4. RAII más allá de memoria"]
+    click A7_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-4-raii-mas-alla-de-memoria" "Ir a 7.4"
+    SEC --> A7_5["7.5. std::unique_ptr"]
+    click A7_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-5-std-unique-ptr" "Ir a 7.5"
+    SEC --> A7_6["7.6. std::shared_ptr y std::weak_ptr"]
+    click A7_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-6-std-shared-ptr-y-std-weak-ptr" "Ir a 7.6"
+    SEC --> A7_7["7.7. Exception safety y recursos"]
+    click A7_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-7-exception-safety-y-recursos" "Ir a 7.7"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-copy-move-raii-y-gestion-moderna-de-recursos" "Ir al apartado 7"
+```
+
+### 📎 Recursos complementarios
+
 - [cppreference — Move constructor](https://en.cppreference.com/w/cpp/language/move_constructor) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Copy/move, RAII y gestión moderna de recursos**.
 - [cppreference — Memory management library](https://en.cppreference.com/w/cpp/memory) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Copy/move, RAII y gestión moderna de recursos**.
 
-C++ moderno basa gran parte de su seguridad práctica en ligar recursos a objetos y definir correctamente qué significa copiar, mover o compartir esos objetos.
-
-Este bloque agrupa los conceptos **7.1–7.7**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
-
-## Mapa del apartado
-
-```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
-flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["7. Copy/move, RAII y gestión moderna de recursos"]
-    MAIN --> T1["7.1. Special member functions y Rule of Zero/Three/Five"]
-    MAIN --> T2["7.2. Semántica de copia"]
-    MAIN --> T3["7.3. Semántica de movimiento"]
-    MAIN --> T4["7.4. RAII más allá de memoria"]
-    MAIN --> T5["7.5. std::unique_ptr"]
-    MAIN --> T6["7.6. std::shared_ptr y std::weak_ptr"]
-    MAIN --> T7["7.7. Exception safety y recursos"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-copy-move-raii-y-gestion-moderna-de-recursos" "Ir al apartado 7"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-1-special-member-functions-y-rule-of-zero-three-five" "Ir a 7.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-2-semantica-de-copia" "Ir a 7.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-3-semantica-de-movimiento" "Ir a 7.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-4-raii-mas-alla-de-memoria" "Ir a 7.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-5-std-unique-ptr" "Ir a 7.5"
-    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-6-std-shared-ptr-y-std-weak-ptr" "Ir a 7.6"
-    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#7-7-exception-safety-y-recursos" "Ir a 7.7"
-```
 
 <a id="7-1-special-member-functions-y-rule-of-zero-three-five"></a>
 
@@ -1655,8 +1644,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 7.1.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/07_copy_move_raii_y_gestion_moderna_de_recursos/01_special_member_functions_y_rule_of_zero_three_five.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Special member functions y Rule of Zero/Three/Five** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1720,7 +1708,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Copiar un tipo debe crear otro valor independiente según el contrato del tipo. En tipos propietarios, una copia superficial de un puntero puede provocar ownership duplicado y dobles liberaciones.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1784,8 +1772,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 7.2.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/07_copy_move_raii_y_gestion_moderna_de_recursos/02_semantica_de_copia.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Semántica de copia** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1796,8 +1783,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Dos diagramas: copia de valor correcta y dos propietarios accidentales del mismo recurso.
 
-**Ruta prevista:** `C++/assets/07_copy_move_raii_y_gestion_moderna_de_recursos/02_semantica_de_copia.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="7-2-6-buenas-practicas"></a>
@@ -1860,7 +1846,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Mover permite transferir recursos desde un objeto cuyo valor ya no necesitamos conservar. El objeto movido debe seguir siendo válido, aunque su estado concreto suele quedar sin especificar salvo contrato más fuerte.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1938,8 +1924,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 7.3.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/07_copy_move_raii_y_gestion_moderna_de_recursos/03_semantica_de_movimiento.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Semántica de movimiento** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1950,8 +1935,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Animación propia mostrando buffer poseído por A y transferencia a B.
 
-**Ruta prevista:** `C++/assets/07_copy_move_raii_y_gestion_moderna_de_recursos/03_semantica_de_movimiento.mp4`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El vídeo será corto y demostrativo: deberá mostrar la ejecución o evolución temporal que una captura estática no puede representar adecuadamente.
 
 <a id="7-3-7-buenas-practicas"></a>
@@ -2014,7 +1998,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 RAII gestiona cualquier recurso con adquisición y liberación: archivos, sockets, locks, handles o estados temporales. La destrucción automática hace que todas las rutas de salida compartan una política de limpieza.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -2078,8 +2062,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 7.4.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/07_copy_move_raii_y_gestion_moderna_de_recursos/04_raii_mas_alla_de_memoria.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **RAII más allá de memoria** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2090,8 +2073,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Flujo constructor → recurso activo → múltiples retornos/excepción → destructor.
 
-**Ruta prevista:** `C++/assets/07_copy_move_raii_y_gestion_moderna_de_recursos/04_raii_mas_alla_de_memoria.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="7-4-6-buenas-practicas"></a>
@@ -2198,8 +2180,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 7.5.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/07_copy_move_raii_y_gestion_moderna_de_recursos/05_std_unique_ptr.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **std::unique_ptr** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2298,8 +2279,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 7.6.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/07_copy_move_raii_y_gestion_moderna_de_recursos/06_std_shared_ptr_y_std_weak_ptr.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **std::shared_ptr y std::weak_ptr** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2364,7 +2344,7 @@ Usarlo como sustituto universal de pensar quién posee un objeto.
 
 Una función debe mantener invariantes incluso cuando una operación falla. RAII permite formular garantías básicas, fuertes o de no fallo sin escribir limpieza manual en cada rama.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -2426,8 +2406,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 7.7.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/07_copy_move_raii_y_gestion_moderna_de_recursos/07_exception_safety_y_recursos.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Exception safety y recursos** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2481,35 +2460,52 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 7
+## 📝 Mini resumen del apartado 7
 
-- [ ] Puedo explicar **7.1. Special member functions y Rule of Zero/Three/Five** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **7.2. Semántica de copia** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **7.3. Semántica de movimiento** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **7.4. RAII más allá de memoria** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **7.5. std::unique_ptr** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **7.6. std::shared_ptr y std::weak_ptr** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **7.7. Exception safety y recursos** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **7.1. Special member functions y Rule of Zero/Three/Five** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **7.2. Semántica de copia** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **7.3. Semántica de movimiento** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **7.4. RAII más allá de memoria** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **7.5. std::unique_ptr** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **7.6. std::shared_ptr y std::weak_ptr** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **7.7. Exception safety y recursos** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#7-copy-move-raii-y-gestion-moderna-de-recursos)
 ---
 
 <a id="continuacion"></a>
 
+---
+
 ## ➡️ Continuación de la hoja
 
 ### [C++ (4) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4))
 
-La siguiente página continúa con:
-
 - **8. Biblioteca estándar: contenedores, utilidades y vocabulario**
-- **8.1. std::string y std::string_view**
 
-> **Siguiente lectura recomendada:**  
-> [8.1. std::string y std::string_view](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4)#8-1-std-string-y-std-string-view)
+### [C++ (5) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5))
 
----
+- **9–10. Iteradores, algoritmos, lambdas y ranges → Templates, concepts y metaprogramación**
 
-[⬆️ Volver al índice de esta página](#indice-pagina-3)  
-[⬅️ Volver a la página anterior](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2))  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+### [C++ (6) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6))
+
+- **11–12. Preprocesador, translation units, linkage y organización física → Errores, excepciones, contratos y comportamiento indefinido**
+
+### [C++ (7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))
+
+- **13. Modelo avanzado del lenguaje y C++20**
+
+### [C++ (8) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
+
+- **14–15. Compiladores, CMake y estructura de proyectos → Debugging, sanitizers, análisis estático y testing**
+
+### [C++ (9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
+
+- **16–17. Eigen y consumo de bibliotecas externas → Rendimiento, coste y diseño eficiente**
+
+### [C++ (10) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
+
+- **18. Síntesis, práctica integradora y conexiones**
+
+[⬆️ Volver al índice de esta página](#indice-cpp-3)  
+[🏠 Volver al índice principal de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#indice)

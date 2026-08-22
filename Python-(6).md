@@ -2,19 +2,21 @@
 
 # Python (6)
 
-> Continuación de la hoja **Python**. Esta página contiene los apartados **10 a 11** del temario general.
+> Continuación de la hoja **Python**. Esta página reúne los apartados **10–11** del temario general.
 
 ## ⬅️ Páginas anteriores
 
 - [Volver a Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
-- [Volver a Python-(2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
-- [Volver a Python-(3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
-- [Volver a Python-(4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
-- [Volver a Python-(5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
+- [Volver a Python (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
+- [Volver a Python (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
+- [Volver a Python (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
+- [Volver a Python (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
-- [Ir a Python-(7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
+- [Ir a Python (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
+- [Ir a Python (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
+- [Ir a Python (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
 
 ---
 
@@ -22,7 +24,7 @@
 
 ## 📑 Índice de esta página
 
-10. **Typing, testing, calidad y herramientas de proyecto**
+10. [Typing, testing, calidad y herramientas de proyecto](#10-typing-testing-calidad-y-herramientas-de-proyecto)
    - [10.1. Type hints y tipado estático gradual](#10-1-type-hints-y-tipado-estatico-gradual)
    - [10.2. Alias, Literal, Final y tipos de dominio](#10-2-alias-literal-final-y-tipos-de-dominio)
    - [10.3. Generics, TypeVar y funciones genéricas](#10-3-generics-typevar-y-funciones-genericas)
@@ -35,7 +37,7 @@
    - [10.10. pyproject.toml y configuración moderna de proyecto](#10-10-pyproject-toml-y-configuracion-moderna-de-proyecto)
    - [10.11. requirements, dependencias directas y herramientas de entorno](#10-11-requirements-dependencias-directas-y-herramientas-de-entorno)
    - [10.12. Construcción, instalación editable y publicación: visión general](#10-12-construccion-instalacion-editable-y-publicacion-vision-general)
-11. **Programación asíncrona con async, await y asyncio**
+11. [Programación asíncrona con async, await y asyncio](#11-programacion-asincrona-con-async-await-y-asyncio)
    - [11.1. Qué es una corutina y sintaxis async/await](#11-1-que-es-una-corutina-y-sintaxis-async-await)
    - [11.2. Event loop y asyncio.run()](#11-2-event-loop-y-asyncio-run)
    - [11.3. Tasks y create_task()](#11-3-tasks-y-create-task)
@@ -53,7 +55,7 @@
 
 Un proyecto Python avanzado no se sostiene solo con sintaxis. Este bloque introduce **tipado estático gradual**, pruebas con `unittest` y `pytest`, mocks, PEP 8, linters/formatters, analizadores de tipos y packaging moderno basado en `pyproject.toml`. Las herramientas concretas pueden evolucionar; los principios —interfaces claras, pruebas reproducibles y configuración explícita— son más duraderos.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [typing](https://docs.python.org/3.14/library/typing.html)
 - [typing specification](https://typing.python.org/en/latest/spec/)
@@ -64,57 +66,36 @@ Un proyecto Python avanzado no se sostiene solo con sintaxis. Este bloque introd
 
 > Estas fuentes sirven como referencia técnica del apartado. La explicación de la wiki se organiza pedagógicamente y no pretende copiar la estructura de la documentación oficial.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 10
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    P([Python])
-    S["10. Typing, testing, calidad y<br/>herramientas de proyecto"]
-    P --> S
-    S --> A1["10.1. Type hints y tipado estático<br/>gradual"]
-    S --> A2["10.2. Alias, Literal, Final y tipos de<br/>dominio"]
-    S --> A3["10.3. Generics, TypeVar y funciones<br/>genéricas"]
-    S --> A4["10.4. Protocol y tipado estructural"]
-    S --> A5["10.5. unittest y estructura básica de<br/>pruebas"]
-    S --> A6["10.6. pytest: asserts, fixtures y<br/>parametrización"]
-    S --> A7["10.7. Mocks, monkeypatch y límites de<br/>una prueba"]
-    S --> A8["10.8. PEP 8, nombres, docstrings y<br/>legibilidad"]
-    S --> A9["10.9. Formatters, linters y<br/>analizadores de tipos"]
-    S --> A10["10.10. pyproject.toml y configuración<br/>moderna de proyecto"]
-    S --> A11["10.11. requirements, dependencias<br/>directas y herramientas de entorno"]
-    S --> A12["10.12. Construcción, instalación<br/>editable y publicación: visión general"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class P root;
-    class S section;
-    class A1 item;
-    class A2 item;
-    class A3 item;
-    class A4 item;
-    class A5 item;
-    class A6 item;
-    class A7 item;
-    class A8 item;
-    class A9 item;
-    class A10 item;
-    class A11 item;
-    class A12 item;
-    click P "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#inicio" "Ir a Python"
-    click S "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-typing-testing-calidad-y-herramientas-de-proyecto" "Ir al apartado 10"
-    click A1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-1-type-hints-y-tipado-estatico-gradual" "Ir a 10.1"
-    click A2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-2-alias-literal-final-y-tipos-de-dominio" "Ir a 10.2"
-    click A3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-3-generics-typevar-y-funciones-genericas" "Ir a 10.3"
-    click A4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-4-protocol-y-tipado-estructural" "Ir a 10.4"
-    click A5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-5-unittest-y-estructura-basica-de-pruebas" "Ir a 10.5"
-    click A6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-6-pytest-asserts-fixtures-y-parametrizacion" "Ir a 10.6"
-    click A7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-7-mocks-monkeypatch-y-limites-de-una-prueba" "Ir a 10.7"
-    click A8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-8-pep-8-nombres-docstrings-y-legibilidad" "Ir a 10.8"
-    click A9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-9-formatters-linters-y-analizadores-de-tipos" "Ir a 10.9"
-    click A10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-10-pyproject-toml-y-configuracion-moderna-de-proyecto" "Ir a 10.10"
-    click A11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-11-requirements-dependencias-directas-y-herramientas-de-entorno" "Ir a 10.11"
-    click A12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-12-construccion-instalacion-editable-y-publicacion-vision-general" "Ir a 10.12"
+    SEC["10. Typing, testing, calidad y herramientas de proyecto"]
+    SEC --> A10_1["10.1. Type hints y tipado estático gradual"]
+    click A10_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-1-type-hints-y-tipado-estatico-gradual" "Ir a 10.1"
+    SEC --> A10_2["10.2. Alias, Literal, Final y tipos de dominio"]
+    click A10_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-2-alias-literal-final-y-tipos-de-dominio" "Ir a 10.2"
+    SEC --> A10_3["10.3. Generics, TypeVar y funciones genéricas"]
+    click A10_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-3-generics-typevar-y-funciones-genericas" "Ir a 10.3"
+    SEC --> A10_4["10.4. Protocol y tipado estructural"]
+    click A10_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-4-protocol-y-tipado-estructural" "Ir a 10.4"
+    SEC --> A10_5["10.5. unittest y estructura básica de pruebas"]
+    click A10_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-5-unittest-y-estructura-basica-de-pruebas" "Ir a 10.5"
+    SEC --> A10_6["10.6. pytest: asserts, fixtures y parametrización"]
+    click A10_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-6-pytest-asserts-fixtures-y-parametrizacion" "Ir a 10.6"
+    SEC --> A10_7["10.7. Mocks, monkeypatch y límites de una prueba"]
+    click A10_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-7-mocks-monkeypatch-y-limites-de-una-prueba" "Ir a 10.7"
+    SEC --> A10_8["10.8. PEP 8, nombres, docstrings y legibilidad"]
+    click A10_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-8-pep-8-nombres-docstrings-y-legibilidad" "Ir a 10.8"
+    SEC --> A10_9["10.9. Formatters, linters y analizadores de tipos"]
+    click A10_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-9-formatters-linters-y-analizadores-de-tipos" "Ir a 10.9"
+    SEC --> A10_10["10.10. pyproject.toml y configuración moderna de proyecto"]
+    click A10_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-10-pyproject-toml-y-configuracion-moderna-de-proyecto" "Ir a 10.10"
+    SEC --> A10_11["10.11. requirements, dependencias directas y herramientas de entorno"]
+    click A10_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-11-requirements-dependencias-directas-y-herramientas-de-entorno" "Ir a 10.11"
+    SEC --> A10_12["10.12. Construcción, instalación editable y publicación: visión general"]
+    click A10_12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-12-construccion-instalacion-editable-y-publicacion-vision-general" "Ir a 10.12"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-typing-testing-calidad-y-herramientas-de-proyecto" "Ir al apartado 10"
 ```
 
 ---
@@ -127,14 +108,14 @@ flowchart LR
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
     S["10. Typing, testing, calidad y herramientas de proyecto"] --> A["10.1. Type hints y tipado estático gradual"]
     A --> C1["typing"]
     A --> C2["annotation"]
-    A --> C3["list[int]"]
+    A --> C3["list["int"]"]
     A --> C4["| None"]
     A --> C5["static analysis"]
     classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
@@ -224,7 +205,7 @@ Las anotaciones describen tipos para lectores y herramientas sin convertir Pytho
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -318,7 +299,7 @@ El sistema de typing puede dar nombres a estructuras y restringir valores conoci
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -419,7 +400,7 @@ Los genéricos expresan relaciones entre tipos de entrada y salida sin duplicar 
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -512,7 +493,7 @@ Define un protocolo con `guardar(texto: str) -> None` y dos implementaciones con
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -609,7 +590,7 @@ La biblioteca estándar incluye un framework completo de pruebas unitarias. Conv
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -708,7 +689,7 @@ Parametriza una función de conversión con al menos cinco casos y usa `pytest.a
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -801,7 +782,7 @@ Un mock sustituye una colaboración para observar o controlar interacciones; no 
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -895,7 +876,7 @@ El estilo busca consistencia y lectura; no es un sustituto de un buen diseño. C
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -985,7 +966,7 @@ Automatizar comprobaciones mecánicas reduce discusiones y detecta errores antes
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1084,7 +1065,7 @@ Escribe un `pyproject.toml` mínimo conceptual para un paquete sin dependencias 
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1176,7 +1157,7 @@ Las dependencias deben poder reproducirse; requirements y metadatos de proyecto 
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1265,7 +1246,7 @@ Packaging permite instalar el propio proyecto, distribuir wheels/sdists y defini
 
 Python incorpora sintaxis nativa para programación asíncrona. Aquí se explica lo suficiente para **leer y escribir código async moderno**: corutinas, event loop, tareas, grupos de tareas, timeouts, cancelación, iteradores y context managers asíncronos. No se desarrolla `threading` ni `multiprocessing`, que pertenecen a otro repositorio; tampoco se convierte este apartado en un tratado general de concurrencia.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [asyncio](https://docs.python.org/3.14/library/asyncio.html)
 - [Coroutines and Tasks](https://docs.python.org/3.14/library/asyncio-task.html)
@@ -1274,45 +1255,28 @@ Python incorpora sintaxis nativa para programación asíncrona. Aquí se explica
 
 > Estas fuentes sirven como referencia técnica del apartado. La explicación de la wiki se organiza pedagógicamente y no pretende copiar la estructura de la documentación oficial.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 11
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    P([Python])
-    S["11. Programación asíncrona con async,<br/>await y asyncio"]
-    P --> S
-    S --> A1["11.1. Qué es una corutina y sintaxis<br/>async/await"]
-    S --> A2["11.2. Event loop y asyncio.run()"]
-    S --> A3["11.3. Tasks y create_task()"]
-    S --> A4["11.4. gather y TaskGroup"]
-    S --> A5["11.5. Timeouts, cancelación y cleanup"]
-    S --> A6["11.6. async for e iteradores<br/>asíncronos"]
-    S --> A7["11.7. async with y context managers<br/>asíncronos"]
-    S --> A8["11.8. Cuándo usar asyncio y dónde<br/>termina este temario"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class P root;
-    class S section;
-    class A1 item;
-    class A2 item;
-    class A3 item;
-    class A4 item;
-    class A5 item;
-    class A6 item;
-    class A7 item;
-    class A8 item;
-    click P "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#inicio" "Ir a Python"
-    click S "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-programacion-asincrona-con-async-await-y-asyncio" "Ir al apartado 11"
-    click A1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-1-que-es-una-corutina-y-sintaxis-async-await" "Ir a 11.1"
-    click A2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-2-event-loop-y-asyncio-run" "Ir a 11.2"
-    click A3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-3-tasks-y-create-task" "Ir a 11.3"
-    click A4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-4-gather-y-taskgroup" "Ir a 11.4"
-    click A5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-5-timeouts-cancelacion-y-cleanup" "Ir a 11.5"
-    click A6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-6-async-for-e-iteradores-asincronos" "Ir a 11.6"
-    click A7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-7-async-with-y-context-managers-asincronos" "Ir a 11.7"
-    click A8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-8-cuando-usar-asyncio-y-donde-termina-este-temario" "Ir a 11.8"
+    SEC["11. Programación asíncrona con async, await y asyncio"]
+    SEC --> A11_1["11.1. Qué es una corutina y sintaxis async/await"]
+    click A11_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-1-que-es-una-corutina-y-sintaxis-async-await" "Ir a 11.1"
+    SEC --> A11_2["11.2. Event loop y asyncio.run()"]
+    click A11_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-2-event-loop-y-asyncio-run" "Ir a 11.2"
+    SEC --> A11_3["11.3. Tasks y create_task()"]
+    click A11_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-3-tasks-y-create-task" "Ir a 11.3"
+    SEC --> A11_4["11.4. gather y TaskGroup"]
+    click A11_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-4-gather-y-taskgroup" "Ir a 11.4"
+    SEC --> A11_5["11.5. Timeouts, cancelación y cleanup"]
+    click A11_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-5-timeouts-cancelacion-y-cleanup" "Ir a 11.5"
+    SEC --> A11_6["11.6. async for e iteradores asíncronos"]
+    click A11_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-6-async-for-e-iteradores-asincronos" "Ir a 11.6"
+    SEC --> A11_7["11.7. async with y context managers asíncronos"]
+    click A11_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-7-async-with-y-context-managers-asincronos" "Ir a 11.7"
+    SEC --> A11_8["11.8. Cuándo usar asyncio y dónde termina este temario"]
+    click A11_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-8-cuando-usar-asyncio-y-donde-termina-este-temario" "Ir a 11.8"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#11-programacion-asincrona-con-async-await-y-asyncio" "Ir al apartado 11"
 ```
 
 ---
@@ -1325,7 +1289,7 @@ flowchart LR
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1425,7 +1389,7 @@ Escribe dos corutinas sencillas que esperen tiempos distintos con `asyncio.sleep
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1519,7 +1483,7 @@ El event loop coordina cuándo reanudar corutinas y callbacks preparados. Convie
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1614,7 +1578,7 @@ Una Task programa una corutina para que avance concurrentemente dentro del mismo
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1708,7 +1672,7 @@ Varias operaciones asíncronas pueden coordinarse; TaskGroup aporta concurrencia
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1806,7 +1770,7 @@ Las operaciones async deben diseñarse pensando en que pueden ser canceladas mie
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1901,7 +1865,7 @@ Un iterador asíncrono produce elementos cuyo siguiente valor puede requerir esp
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1998,7 +1962,7 @@ Implementa conceptualmente un context manager asíncrono para un recurso simulad
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -2085,15 +2049,21 @@ Asyncio es especialmente adecuado para muchas esperas de E/S; no sustituye a un 
 
 <a id="continuacion"></a>
 
-## ➡️ Continuación de la hoja
-
-### [Python-(7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
-
-La siguiente página continúa con **12. NumPy: cálculo numérico y arrays multidimensionales**.
-
-> **Siguiente lectura recomendada:** [12.1. ndarray frente a listas de Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7)#12-1-ndarray-frente-a-listas-de-python)
-
 ---
 
+## ➡️ Continuación de la hoja
+
+### [Python (7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
+
+- **12. NumPy: cálculo numérico y arrays multidimensionales**
+
+### [Python (8) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
+
+- **13. Matplotlib: visualización y representación de resultados**
+
+### [Python (9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
+
+- **14–15. Modelo de ejecución avanzado, memoria y rendimiento → Resumen, códigos y conexiones**
+
 [⬆️ Volver al índice de esta página](#indice-python-6)  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
+[🏠 Volver al índice principal de Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#indice)

@@ -2,17 +2,21 @@
 
 # Python (4)
 
-> Continuación de la hoja **Python**. Esta página contiene los apartados **8 a 8** del temario general.
+> Continuación de la hoja **Python**. Esta página reúne los apartados **8** del temario general.
 
 ## ⬅️ Páginas anteriores
 
 - [Volver a Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
-- [Volver a Python-(2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
-- [Volver a Python-(3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
+- [Volver a Python (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
+- [Volver a Python (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
-- [Ir a Python-(5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
+- [Ir a Python (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
+- [Ir a Python (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
+- [Ir a Python (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
+- [Ir a Python (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
+- [Ir a Python (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
 
 ---
 
@@ -20,7 +24,7 @@
 
 ## 📑 Índice de esta página
 
-8. **Programación orientada a objetos en Python**
+8. [Programación orientada a objetos en Python](#8-programacion-orientada-a-objetos-en-python)
    - [8.1. Clases, instancias, self y __init__](#8-1-clases-instancias-self-y-init)
    - [8.2. Atributos de instancia y atributos de clase](#8-2-atributos-de-instancia-y-atributos-de-clase)
    - [8.3. Métodos de instancia, classmethod y staticmethod](#8-3-metodos-de-instancia-classmethod-y-staticmethod)
@@ -42,7 +46,7 @@
 
 La orientación a objetos en Python se apoya en su modelo dinámico: las clases también son objetos, los métodos son atributos y el polimorfismo suele basarse en comportamiento antes que en jerarquías rígidas. El bloque recorre clases desde cero hasta herencia, composición, propiedades, ABC, `dataclass`, `Enum`, métodos especiales y una introducción a `__slots__`.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [Classes](https://docs.python.org/3.14/tutorial/classes.html)
 - [Data model](https://docs.python.org/3.14/reference/datamodel.html)
@@ -52,57 +56,36 @@ La orientación a objetos en Python se apoya en su modelo dinámico: las clases 
 
 > Estas fuentes sirven como referencia técnica del apartado. La explicación de la wiki se organiza pedagógicamente y no pretende copiar la estructura de la documentación oficial.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 8
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    P([Python])
-    S["8. Programación orientada a objetos en<br/>Python"]
-    P --> S
-    S --> A1["8.1. Clases, instancias, self y<br/>__init__"]
-    S --> A2["8.2. Atributos de instancia y<br/>atributos de clase"]
-    S --> A3["8.3. Métodos de instancia, classmethod<br/>y staticmethod"]
-    S --> A4["8.4. Encapsulación, convenciones de<br/>nombres y property"]
-    S --> A5["8.5. Herencia, super() y Method<br/>Resolution Order"]
-    S --> A6["8.6. Composición y delegación"]
-    S --> A7["8.7. Polimorfismo y duck typing"]
-    S --> A8["8.8. Clases abstractas con abc"]
-    S --> A9["8.9. dataclasses para modelos de datos"]
-    S --> A10["8.10. Enum, IntEnum y estados<br/>explícitos"]
-    S --> A11["8.11. Métodos especiales y sobrecarga<br/>de operadores"]
-    S --> A12["8.12. __slots__ como optimización y<br/>restricción opcional"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class P root;
-    class S section;
-    class A1 item;
-    class A2 item;
-    class A3 item;
-    class A4 item;
-    class A5 item;
-    class A6 item;
-    class A7 item;
-    class A8 item;
-    class A9 item;
-    class A10 item;
-    class A11 item;
-    class A12 item;
-    click P "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#inicio" "Ir a Python"
-    click S "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-programacion-orientada-a-objetos-en-python" "Ir al apartado 8"
-    click A1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-1-clases-instancias-self-y-init" "Ir a 8.1"
-    click A2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-2-atributos-de-instancia-y-atributos-de-clase" "Ir a 8.2"
-    click A3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-3-metodos-de-instancia-classmethod-y-staticmethod" "Ir a 8.3"
-    click A4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-4-encapsulacion-convenciones-de-nombres-y-property" "Ir a 8.4"
-    click A5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-5-herencia-super-y-method-resolution-order" "Ir a 8.5"
-    click A6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-6-composicion-y-delegacion" "Ir a 8.6"
-    click A7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-7-polimorfismo-y-duck-typing" "Ir a 8.7"
-    click A8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-8-clases-abstractas-con-abc" "Ir a 8.8"
-    click A9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-9-dataclasses-para-modelos-de-datos" "Ir a 8.9"
-    click A10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-10-enum-intenum-y-estados-explicitos" "Ir a 8.10"
-    click A11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-11-metodos-especiales-y-sobrecarga-de-operadores" "Ir a 8.11"
-    click A12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-12-slots-como-optimizacion-y-restriccion-opcional" "Ir a 8.12"
+    SEC["8. Programación orientada a objetos en Python"]
+    SEC --> A8_1["8.1. Clases, instancias, self y __init__"]
+    click A8_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-1-clases-instancias-self-y-init" "Ir a 8.1"
+    SEC --> A8_2["8.2. Atributos de instancia y atributos de clase"]
+    click A8_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-2-atributos-de-instancia-y-atributos-de-clase" "Ir a 8.2"
+    SEC --> A8_3["8.3. Métodos de instancia, classmethod y staticmethod"]
+    click A8_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-3-metodos-de-instancia-classmethod-y-staticmethod" "Ir a 8.3"
+    SEC --> A8_4["8.4. Encapsulación, convenciones de nombres y property"]
+    click A8_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-4-encapsulacion-convenciones-de-nombres-y-property" "Ir a 8.4"
+    SEC --> A8_5["8.5. Herencia, super() y Method Resolution Order"]
+    click A8_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-5-herencia-super-y-method-resolution-order" "Ir a 8.5"
+    SEC --> A8_6["8.6. Composición y delegación"]
+    click A8_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-6-composicion-y-delegacion" "Ir a 8.6"
+    SEC --> A8_7["8.7. Polimorfismo y duck typing"]
+    click A8_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-7-polimorfismo-y-duck-typing" "Ir a 8.7"
+    SEC --> A8_8["8.8. Clases abstractas con abc"]
+    click A8_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-8-clases-abstractas-con-abc" "Ir a 8.8"
+    SEC --> A8_9["8.9. dataclasses para modelos de datos"]
+    click A8_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-9-dataclasses-para-modelos-de-datos" "Ir a 8.9"
+    SEC --> A8_10["8.10. Enum, IntEnum y estados explícitos"]
+    click A8_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-10-enum-intenum-y-estados-explicitos" "Ir a 8.10"
+    SEC --> A8_11["8.11. Métodos especiales y sobrecarga de operadores"]
+    click A8_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-11-metodos-especiales-y-sobrecarga-de-operadores" "Ir a 8.11"
+    SEC --> A8_12["8.12. __slots__ como optimización y restricción opcional"]
+    click A8_12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-12-slots-como-optimizacion-y-restriccion-opcional" "Ir a 8.12"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-programacion-orientada-a-objetos-en-python" "Ir al apartado 8"
 ```
 
 ---
@@ -115,7 +98,7 @@ flowchart LR
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -214,7 +197,7 @@ Una clase define comportamiento y estructura; una instancia es un objeto creado 
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -310,7 +293,7 @@ Los atributos de instancia pertenecen a cada objeto; los de clase se comparten c
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -409,7 +392,7 @@ Los tres tipos de método expresan relaciones distintas con instancia y clase. C
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -515,7 +498,7 @@ Python prioriza interfaces claras y convenciones; no tiene private al estilo de 
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -621,7 +604,7 @@ La herencia reutiliza y especializa comportamiento; `super()` sigue el MRO, no s
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -718,7 +701,7 @@ Componer significa construir un objeto a partir de otros objetos con responsabil
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -823,7 +806,7 @@ En Python suele importar que un objeto ofrezca el comportamiento esperado, no su
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -920,7 +903,7 @@ Las ABCs permiten exigir operaciones concretas en una jerarquía nominal. Convie
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1015,7 +998,7 @@ Modela una medición con timestamp, valor, unidad y etiquetas; decide qué campo
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1110,7 +1093,7 @@ Los enums representan un conjunto cerrado de estados o categorías con nombres s
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1214,7 +1197,7 @@ El modelo de datos permite que objetos propios participen en `len`, iteración, 
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1302,15 +1285,29 @@ Compara conceptualmente una clase normal y otra con slots; mide memoria solo com
 
 <a id="continuacion"></a>
 
-## ➡️ Continuación de la hoja
-
-### [Python-(5) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
-
-La siguiente página continúa con **9. Iteración, generadores, decoradores y patrones Pythonic**.
-
-> **Siguiente lectura recomendada:** [9.1. Iterables, iteradores, iter() y next()](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-1-iterables-iteradores-iter-y-next)
-
 ---
 
+## ➡️ Continuación de la hoja
+
+### [Python (5) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
+
+- **9. Iteración, generadores, decoradores y patrones Pythonic**
+
+### [Python (6) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
+
+- **10–11. Typing, testing, calidad y herramientas de proyecto → Programación asíncrona con async, await y asyncio**
+
+### [Python (7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
+
+- **12. NumPy: cálculo numérico y arrays multidimensionales**
+
+### [Python (8) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
+
+- **13. Matplotlib: visualización y representación de resultados**
+
+### [Python (9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
+
+- **14–15. Modelo de ejecución avanzado, memoria y rendimiento → Resumen, códigos y conexiones**
+
 [⬆️ Volver al índice de esta página](#indice-python-4)  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
+[🏠 Volver al índice principal de Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#indice)

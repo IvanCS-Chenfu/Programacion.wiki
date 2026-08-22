@@ -2,30 +2,36 @@
 
 # C++ (9)
 
-> Continuación de la hoja **C++**. Esta página contiene los apartados **16 a 17**.
+> Continuación de la hoja **C++**. Esta página reúne los apartados **16–17** del temario general.
 
 ## ⬅️ Páginas anteriores
 
-- [Volver a la página 1 de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++ (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2))
+- [Volver a C++ (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3))
+- [Volver a C++ (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4))
+- [Volver a C++ (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5))
+- [Volver a C++ (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6))
+- [Volver a C++ (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))
 - [Volver a C++ (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
 - [Ir a C++ (10)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
 
 ---
 
-<a id="indice-pagina-9"></a>
+<a id="indice-cpp-9"></a>
 
 ## 📑 Índice de esta página
 
-16. **[Eigen y consumo de bibliotecas externas](#16-eigen-y-consumo-de-bibliotecas-externas)**
+16. [Eigen y consumo de bibliotecas externas](#16-eigen-y-consumo-de-bibliotecas-externas)
    - [16.1. Qué aporta una biblioteca externa](#16-1-que-aporta-una-biblioteca-externa)
    - [16.2. Eigen como biblioteca header-only](#16-2-eigen-como-biblioteca-header-only)
    - [16.3. Operaciones básicas con Eigen](#16-3-operaciones-basicas-con-eigen)
    - [16.4. Alineamiento, expresiones y temporales en Eigen](#16-4-alineamiento-expresiones-y-temporales-en-eigen)
    - [16.5. Integración con CMake](#16-5-integracion-con-cmake)
-17. **[Rendimiento, coste y diseño eficiente](#17-rendimiento-coste-y-diseno-eficiente)**
+17. [Rendimiento, coste y diseño eficiente](#17-rendimiento-coste-y-diseno-eficiente)
    - [17.1. Medir antes de optimizar](#17-1-medir-antes-de-optimizar)
    - [17.2. Copias, movimientos y asignaciones](#17-2-copias-movimientos-y-asignaciones)
    - [17.3. Capacidad y reservas](#17-3-capacidad-y-reservas)
@@ -41,7 +47,8 @@
 
 # 16. Eigen y consumo de bibliotecas externas
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Eigen y consumo de bibliotecas externas**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -49,36 +56,33 @@
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
 - [Eigen — Getting started](https://eigen.tuxfamily.org/dox/GettingStarted.html) — Documentación oficial de Eigen para matrices, vectores y uso de una biblioteca C++ basada intensivamente en templates.
+
+Eigen se usa aquí como ejemplo importante de biblioteca C++ moderna y como puente hacia cálculo numérico. La teoría matemática no se duplica: matrices y transformaciones se enlazan con Métodos Matemáticos.
+Este bloque agrupa los conceptos **16.1–16.5**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
+
+## 🧠 Mapa del apartado 16
+
+```mermaid
+flowchart LR
+    SEC["16. Eigen y consumo de bibliotecas externas"]
+    SEC --> A16_1["16.1. Qué aporta una biblioteca externa"]
+    click A16_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-1-que-aporta-una-biblioteca-externa" "Ir a 16.1"
+    SEC --> A16_2["16.2. Eigen como biblioteca header-only"]
+    click A16_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-2-eigen-como-biblioteca-header-only" "Ir a 16.2"
+    SEC --> A16_3["16.3. Operaciones básicas con Eigen"]
+    click A16_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-3-operaciones-basicas-con-eigen" "Ir a 16.3"
+    SEC --> A16_4["16.4. Alineamiento, expresiones y temporales en Eigen"]
+    click A16_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-4-alineamiento-expresiones-y-temporales-en-eigen" "Ir a 16.4"
+    SEC --> A16_5["16.5. Integración con CMake"]
+    click A16_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-5-integracion-con-cmake" "Ir a 16.5"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-eigen-y-consumo-de-bibliotecas-externas" "Ir al apartado 16"
+```
+
+### 📎 Recursos complementarios
+
 - [Eigen — Documentation](https://eigen.tuxfamily.org/dox/) — Documentación oficial de Eigen para matrices, vectores y uso de una biblioteca C++ basada intensivamente en templates.
 - [Matrices de Transformación — wiki relacionada](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n) — Hoja relacionada del proyecto para la teoría matemática; aquí solo se estudia su implementación y uso desde C++.
 
-Eigen se usa aquí como ejemplo importante de biblioteca C++ moderna y como puente hacia cálculo numérico. La teoría matemática no se duplica: matrices y transformaciones se enlazan con Métodos Matemáticos.
-
-Este bloque agrupa los conceptos **16.1–16.5**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
-
-## Mapa del apartado
-
-```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
-flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["16. Eigen y consumo de bibliotecas externas"]
-    MAIN --> T1["16.1. Qué aporta una biblioteca externa"]
-    MAIN --> T2["16.2. Eigen como biblioteca header-only"]
-    MAIN --> T3["16.3. Operaciones básicas con Eigen"]
-    MAIN --> T4["16.4. Alineamiento, expresiones y temporales en Eigen"]
-    MAIN --> T5["16.5. Integración con CMake"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-eigen-y-consumo-de-bibliotecas-externas" "Ir al apartado 16"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-1-que-aporta-una-biblioteca-externa" "Ir a 16.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-2-eigen-como-biblioteca-header-only" "Ir a 16.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-3-operaciones-basicas-con-eigen" "Ir a 16.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-4-alineamiento-expresiones-y-temporales-en-eigen" "Ir a 16.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-5-integracion-con-cmake" "Ir a 16.5"
-```
 
 <a id="16-1-que-aporta-una-biblioteca-externa"></a>
 
@@ -122,8 +126,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 16.1.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/16_eigen_y_consumo_de_bibliotecas_externas/01_que_aporta_una_biblioteca_externa.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Qué aporta una biblioteca externa** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -188,7 +191,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Eigen proporciona tipos de matrices y vectores principalmente mediante templates en headers. Esto hace visible por qué templates y compilación de headers importan en proyectos reales.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -264,8 +267,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 16.2.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/16_eigen_y_consumo_de_bibliotecas_externas/02_eigen_como_biblioteca_header_only.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Eigen como biblioteca header-only** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -331,7 +333,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 La wiki solo cubre uso C++: construcción, acceso, operaciones y tipos. El significado matemático profundo de rotaciones, transformaciones o álgebra lineal se delega a sus wikis.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -407,8 +409,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 16.3.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/16_eigen_y_consumo_de_bibliotecas_externas/03_operaciones_basicas_con_eigen.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Operaciones básicas con Eigen** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -474,7 +475,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Bibliotecas de alto rendimiento pueden explotar alineamiento y expression templates. Eigen sirve para observar cómo conceptos avanzados de C++ tienen consecuencias prácticas.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -536,8 +537,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 16.4.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/16_eigen_y_consumo_de_bibliotecas_externas/04_alineamiento_expresiones_y_temporales_en_eigen.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Alineamiento, expresiones y temporales en Eigen** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -601,7 +601,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 La forma preferida es encontrar el paquete y enlazar su target importado, de modo que los requisitos de include se propaguen como propiedades de CMake.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -673,8 +673,7 @@ target_link_libraries(app PRIVATE Eigen3::Eigen)
 
 ### 16.5.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/16_eigen_y_consumo_de_bibliotecas_externas/05_integracion_con_cmake.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Integración con CMake** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -728,13 +727,13 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 16
+## 📝 Mini resumen del apartado 16
 
-- [ ] Puedo explicar **16.1. Qué aporta una biblioteca externa** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **16.2. Eigen como biblioteca header-only** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **16.3. Operaciones básicas con Eigen** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **16.4. Alineamiento, expresiones y temporales en Eigen** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **16.5. Integración con CMake** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **16.1. Qué aporta una biblioteca externa** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **16.2. Eigen como biblioteca header-only** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **16.3. Operaciones básicas con Eigen** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **16.4. Alineamiento, expresiones y temporales en Eigen** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **16.5. Integración con CMake** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#16-eigen-y-consumo-de-bibliotecas-externas)
 
@@ -744,7 +743,8 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 # 17. Rendimiento, coste y diseño eficiente
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Rendimiento, coste y diseño eficiente**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -752,41 +752,38 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
 - [GCC — Optimize options](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html) — Documentación del compilador principal utilizado en esta wiki sobre estándares, opciones, diagnóstico y construcción.
-- [C++ Core Guidelines — Performance](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-performance) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
 
 C++ permite controlar costes, pero optimizar sin medir suele empeorar el diseño. Este apartado enseña a razonar sobre asignaciones, copias, localidad y opciones del compilador sin convertir la wiki en un curso de microarquitectura.
-
 Este bloque agrupa los conceptos **17.1–17.8**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 17
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["17. Rendimiento, coste y diseño eficiente"]
-    MAIN --> T1["17.1. Medir antes de optimizar"]
-    MAIN --> T2["17.2. Copias, movimientos y asignaciones"]
-    MAIN --> T3["17.3. Capacidad y reservas"]
-    MAIN --> T4["17.4. Localidad de memoria"]
-    MAIN --> T5["17.5. Optimización del compilador"]
-    MAIN --> T6["17.6. Assembly como herramienta puntual"]
-    MAIN --> T7["17.7. Zero-cost abstractions como objetivo de diseño"]
-    MAIN --> T8["17.8. Rendimiento frente a seguridad y mantenibilidad"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-rendimiento-coste-y-diseno-eficiente" "Ir al apartado 17"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-1-medir-antes-de-optimizar" "Ir a 17.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-2-copias-movimientos-y-asignaciones" "Ir a 17.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-3-capacidad-y-reservas" "Ir a 17.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-4-localidad-de-memoria" "Ir a 17.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-5-optimizacion-del-compilador" "Ir a 17.5"
-    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-6-assembly-como-herramienta-puntual" "Ir a 17.6"
-    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-7-zero-cost-abstractions-como-objetivo-de-diseno" "Ir a 17.7"
-    click T8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-8-rendimiento-frente-a-seguridad-y-mantenibilidad" "Ir a 17.8"
+    SEC["17. Rendimiento, coste y diseño eficiente"]
+    SEC --> A17_1["17.1. Medir antes de optimizar"]
+    click A17_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-1-medir-antes-de-optimizar" "Ir a 17.1"
+    SEC --> A17_2["17.2. Copias, movimientos y asignaciones"]
+    click A17_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-2-copias-movimientos-y-asignaciones" "Ir a 17.2"
+    SEC --> A17_3["17.3. Capacidad y reservas"]
+    click A17_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-3-capacidad-y-reservas" "Ir a 17.3"
+    SEC --> A17_4["17.4. Localidad de memoria"]
+    click A17_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-4-localidad-de-memoria" "Ir a 17.4"
+    SEC --> A17_5["17.5. Optimización del compilador"]
+    click A17_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-5-optimizacion-del-compilador" "Ir a 17.5"
+    SEC --> A17_6["17.6. Assembly como herramienta puntual"]
+    click A17_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-6-assembly-como-herramienta-puntual" "Ir a 17.6"
+    SEC --> A17_7["17.7. Zero-cost abstractions como objetivo de diseño"]
+    click A17_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-7-zero-cost-abstractions-como-objetivo-de-diseno" "Ir a 17.7"
+    SEC --> A17_8["17.8. Rendimiento frente a seguridad y mantenibilidad"]
+    click A17_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-8-rendimiento-frente-a-seguridad-y-mantenibilidad" "Ir a 17.8"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#17-rendimiento-coste-y-diseno-eficiente" "Ir al apartado 17"
 ```
+
+### 📎 Recursos complementarios
+
+- [C++ Core Guidelines — Performance](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-performance) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
+
 
 <a id="17-1-medir-antes-de-optimizar"></a>
 
@@ -796,7 +793,7 @@ flowchart LR
 
 Primero se define un objetivo, después se mide una carga representativa y solo entonces se modifica el cuello de botella. Una intuición no medida puede optimizar la parte equivocada.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -860,8 +857,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 17.1.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/17_rendimiento_coste_y_diseno_eficiente/01_medir_antes_de_optimizar.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Medir antes de optimizar** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -872,8 +868,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Ciclo correcto → medir → localizar → cambiar → volver a medir.
 
-**Ruta prevista:** `C++/assets/17_rendimiento_coste_y_diseno_eficiente/01_medir_antes_de_optimizar.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="17-1-6-buenas-practicas"></a>
@@ -971,8 +966,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 17.2.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/17_rendimiento_coste_y_diseno_eficiente/02_copias_movimientos_y_asignaciones.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Copias, movimientos y asignaciones** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1084,8 +1078,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 17.3.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/17_rendimiento_coste_y_diseno_eficiente/03_capacidad_y_reservas.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Capacidad y reservas** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1153,7 +1146,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 El coste real no depende solo del número de operaciones. Datos contiguos suelen aprovechar mejor cachés que estructuras dispersas, motivo por el que vector es un excelente punto de partida.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1215,8 +1208,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 17.4.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/17_rendimiento_coste_y_diseno_eficiente/04_localidad_de_memoria.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Localidad de memoria** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1324,8 +1316,7 @@ g++ -std=c++20 -O2 app.cpp -o app
 
 ### 17.5.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/17_rendimiento_coste_y_diseno_eficiente/05_optimizacion_del_compilador.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Optimización del compilador** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1392,7 +1383,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 No se enseña ensamblador como lenguaje. Se puede observar salida generada cuando ayude a comprobar una hipótesis sobre inlining, constantes o virtual dispatch, siempre recordando que cambia con compilador, versión, arquitectura y flags.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1454,8 +1445,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 17.6.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/17_rendimiento_coste_y_diseno_eficiente/06_assembly_como_herramienta_puntual.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Assembly como herramienta puntual** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1466,8 +1456,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Captura puntual C++ → fragmento de assembly anotado, solo en demos avanzadas.
 
-**Ruta prevista:** `C++/assets/17_rendimiento_coste_y_diseno_eficiente/06_assembly_como_herramienta_puntual.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="17-6-6-buenas-practicas"></a>
@@ -1564,8 +1553,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 17.7.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/17_rendimiento_coste_y_diseno_eficiente/07_zero_cost_abstractions_como_objetivo_de_diseno.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Zero-cost abstractions como objetivo de diseño** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1633,7 +1621,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Un cambio de rendimiento debe preservar invariantes, claridad y pruebas. Los sanitizers y tests deben seguir formando parte del proceso incluso cuando el código se optimiza.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1694,8 +1682,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 17.8.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/17_rendimiento_coste_y_diseno_eficiente/08_rendimiento_frente_a_seguridad_y_mantenibilidad.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Rendimiento frente a seguridad y mantenibilidad** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1747,40 +1734,33 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ### 17.8.10. Siguiente lectura recomendada
 
-**Siguiente lectura recomendada:** [18. Proyecto integrador, mapa de códigos y conexiones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-proyecto-integrador-mapa-de-codigos-y-conexiones)
+**Siguiente lectura recomendada:** [18. Síntesis, práctica integradora y conexiones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-sintesis-practica-integradora-y-conexiones)
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 17
+## 📝 Mini resumen del apartado 17
 
-- [ ] Puedo explicar **17.1. Medir antes de optimizar** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **17.2. Copias, movimientos y asignaciones** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **17.3. Capacidad y reservas** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **17.4. Localidad de memoria** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **17.5. Optimización del compilador** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **17.6. Assembly como herramienta puntual** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **17.7. Zero-cost abstractions como objetivo de diseño** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **17.8. Rendimiento frente a seguridad y mantenibilidad** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **17.1. Medir antes de optimizar** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **17.2. Copias, movimientos y asignaciones** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **17.3. Capacidad y reservas** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **17.4. Localidad de memoria** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **17.5. Optimización del compilador** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **17.6. Assembly como herramienta puntual** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **17.7. Zero-cost abstractions como objetivo de diseño** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **17.8. Rendimiento frente a seguridad y mantenibilidad** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#17-rendimiento-coste-y-diseno-eficiente)
 ---
 
 <a id="continuacion"></a>
 
+---
+
 ## ➡️ Continuación de la hoja
 
 ### [C++ (10) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
 
-La siguiente página continúa con:
+- **18. Síntesis, práctica integradora y conexiones**
 
-- **18. Proyecto integrador, mapa de códigos y conexiones**
-- **18.1. Proyecto final: simulador de robot 2D en C++ puro**
-
-> **Siguiente lectura recomendada:**  
-> [18.1. Proyecto final: simulador de robot 2D en C++ puro](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-1-proyecto-final-simulador-de-robot-2d-en-cpp-puro)
-
----
-
-[⬆️ Volver al índice de esta página](#indice-pagina-9)  
-[⬅️ Volver a la página anterior](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+[⬆️ Volver al índice de esta página](#indice-cpp-9)  
+[🏠 Volver al índice principal de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#indice)

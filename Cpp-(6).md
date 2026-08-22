@@ -2,24 +2,30 @@
 
 # C++ (6)
 
-> Continuación de la hoja **C++**. Esta página contiene los apartados **11 a 12**.
+> Continuación de la hoja **C++**. Esta página reúne los apartados **11–12** del temario general.
 
 ## ⬅️ Páginas anteriores
 
-- [Volver a la página 1 de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++ (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2))
+- [Volver a C++ (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3))
+- [Volver a C++ (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4))
 - [Volver a C++ (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
 - [Ir a C++ (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))
+- [Ir a C++ (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
+- [Ir a C++ (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
+- [Ir a C++ (10)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
 
 ---
 
-<a id="indice-pagina-6"></a>
+<a id="indice-cpp-6"></a>
 
 ## 📑 Índice de esta página
 
-11. **[Preprocesador, translation units, linkage y organización física](#11-preprocesador-translation-units-linkage-y-organizacion-fisica)**
+11. [Preprocesador, translation units, linkage y organización física](#11-preprocesador-translation-units-linkage-y-organizacion-fisica)
    - [11.1. Preprocesador y directivas](#11-1-preprocesador-y-directivas)
    - [11.2. Headers, include guards y pragma once](#11-2-headers-include-guards-y-pragma-once)
    - [11.3. Translation units](#11-3-translation-units)
@@ -29,7 +35,7 @@
    - [11.7. Separar .hpp y .cpp](#11-7-separar-hpp-y-cpp)
    - [11.8. Bibliotecas estáticas, compartidas y ABI](#11-8-bibliotecas-estaticas-compartidas-y-abi)
    - [11.9. Modules C++20](#11-9-modules-cpp20)
-12. **[Errores, excepciones, contratos y comportamiento indefinido](#12-errores-excepciones-contratos-y-comportamiento-indefinido)**
+12. [Errores, excepciones, contratos y comportamiento indefinido](#12-errores-excepciones-contratos-y-comportamiento-indefinido)
    - [12.1. Errores de compilación, linker, runtime y lógica](#12-1-errores-de-compilacion-linker-runtime-y-logica)
    - [12.2. Excepciones: throw, try y catch](#12-2-excepciones-throw-try-y-catch)
    - [12.3. noexcept y destructores](#12-3-noexcept-y-destructores)
@@ -44,7 +50,8 @@
 
 # 11. Preprocesador, translation units, linkage y organización física
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Preprocesador, translation units, linkage y organización física**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -52,44 +59,41 @@
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
 - [cppreference — Phases of translation](https://en.cppreference.com/w/cpp/language/translation_phases) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Preprocesador, translation units, linkage y organización física**.
+
+Para entender proyectos grandes hay que comprender cómo varios archivos terminan formando un programa y por qué headers, definiciones, símbolos y linkage obedecen reglas precisas.
+Este bloque agrupa los conceptos **11.1–11.9**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
+
+## 🧠 Mapa del apartado 11
+
+```mermaid
+flowchart LR
+    SEC["11. Preprocesador, translation units, linkage y organización física"]
+    SEC --> A11_1["11.1. Preprocesador y directivas"]
+    click A11_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-1-preprocesador-y-directivas" "Ir a 11.1"
+    SEC --> A11_2["11.2. Headers, include guards y pragma once"]
+    click A11_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-2-headers-include-guards-y-pragma-once" "Ir a 11.2"
+    SEC --> A11_3["11.3. Translation units"]
+    click A11_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-3-translation-units" "Ir a 11.3"
+    SEC --> A11_4["11.4. Declaración, definición y ODR"]
+    click A11_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-4-declaracion-definicion-y-odr" "Ir a 11.4"
+    SEC --> A11_5["11.5. Linkage: internal, external y nombres"]
+    click A11_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-5-linkage-internal-external-y-nombres" "Ir a 11.5"
+    SEC --> A11_6["11.6. Namespaces y ADL"]
+    click A11_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-6-namespaces-y-adl" "Ir a 11.6"
+    SEC --> A11_7["11.7. Separar .hpp y .cpp"]
+    click A11_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-7-separar-hpp-y-cpp" "Ir a 11.7"
+    SEC --> A11_8["11.8. Bibliotecas estáticas, compartidas y ABI"]
+    click A11_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-8-bibliotecas-estaticas-compartidas-y-abi" "Ir a 11.8"
+    SEC --> A11_9["11.9. Modules C++20"]
+    click A11_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-9-modules-cpp20" "Ir a 11.9"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-preprocesador-translation-units-linkage-y-organizacion-fisica" "Ir al apartado 11"
+```
+
+### 📎 Recursos complementarios
+
 - [cppreference — Definitions and ODR](https://en.cppreference.com/w/cpp/language/definition) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Preprocesador, translation units, linkage y organización física**.
 - [cppreference — Storage duration and linkage](https://en.cppreference.com/w/cpp/language/storage_duration) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Preprocesador, translation units, linkage y organización física**.
 
-Para entender proyectos grandes hay que comprender cómo varios archivos terminan formando un programa y por qué headers, definiciones, símbolos y linkage obedecen reglas precisas.
-
-Este bloque agrupa los conceptos **11.1–11.9**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
-
-## Mapa del apartado
-
-```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
-flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["11. Preprocesador, translation units, linkage y organización física"]
-    MAIN --> T1["11.1. Preprocesador y directivas"]
-    MAIN --> T2["11.2. Headers, include guards y pragma once"]
-    MAIN --> T3["11.3. Translation units"]
-    MAIN --> T4["11.4. Declaración, definición y ODR"]
-    MAIN --> T5["11.5. Linkage: internal, external y nombres"]
-    MAIN --> T6["11.6. Namespaces y ADL"]
-    MAIN --> T7["11.7. Separar .hpp y .cpp"]
-    MAIN --> T8["11.8. Bibliotecas estáticas, compartidas y ABI"]
-    MAIN --> T9["11.9. Modules C++20"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-preprocesador-translation-units-linkage-y-organizacion-fisica" "Ir al apartado 11"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-1-preprocesador-y-directivas" "Ir a 11.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-2-headers-include-guards-y-pragma-once" "Ir a 11.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-3-translation-units" "Ir a 11.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-4-declaracion-definicion-y-odr" "Ir a 11.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-5-linkage-internal-external-y-nombres" "Ir a 11.5"
-    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-6-namespaces-y-adl" "Ir a 11.6"
-    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-7-separar-hpp-y-cpp" "Ir a 11.7"
-    click T8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-8-bibliotecas-estaticas-compartidas-y-abi" "Ir a 11.8"
-    click T9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-9-modules-cpp20" "Ir a 11.9"
-```
 
 <a id="11-1-preprocesador-y-directivas"></a>
 
@@ -147,8 +151,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 11.1.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/11_preprocesador_translation_units_linkage_y_organizacion_fisica/01_preprocesador_y_directivas.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Preprocesador y directivas** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -259,8 +262,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 11.2.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/11_preprocesador_translation_units_linkage_y_organizacion_fisica/02_headers_include_guards_y_pragma_once.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Headers, include guards y pragma once** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -326,7 +328,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Después del preprocesado, cada fuente genera una translation unit que se compila de forma separada. Este modelo explica tiempos de compilación y la necesidad de que las declaraciones coincidan.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -390,8 +392,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 11.3.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/11_preprocesador_translation_units_linkage_y_organizacion_fisica/03_translation_units.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Translation units** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -402,8 +403,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Tres .cpp → tres translation units → .o → linker.
 
-**Ruta prevista:** `C++/assets/11_preprocesador_translation_units_linkage_y_organizacion_fisica/03_translation_units.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="11-3-6-buenas-practicas"></a>
@@ -501,8 +501,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 11.4.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/11_preprocesador_translation_units_linkage_y_organizacion_fisica/04_declaracion_definicion_y_odr.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Declaración, definición y ODR** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -568,7 +567,7 @@ Definir una variable global no-inline en un header y obtener multiple definition
 
 Linkage determina cuándo declaraciones en distintos lugares se refieren a la misma entidad. namespace-scope, static, inline y unnamed namespaces interactúan con estas reglas.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -631,8 +630,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 11.5.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/11_preprocesador_translation_units_linkage_y_organizacion_fisica/05_linkage_internal_external_y_nombres.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Linkage: internal, external y nombres** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -745,8 +743,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 11.6.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/11_preprocesador_translation_units_linkage_y_organizacion_fisica/06_namespaces_y_adl.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Namespaces y ADL** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -812,7 +809,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 La separación clásica mantiene interfaz en headers e implementación en fuentes. No siempre es obligatoria: templates suelen requerir definiciones visibles y algunas clases pequeñas pueden ser header-only.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -876,8 +873,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 11.7.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/11_preprocesador_translation_units_linkage_y_organizacion_fisica/07_separar_hpp_y_cpp.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Separar .hpp y .cpp** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -888,8 +884,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Árbol include/robot/robot.hpp + src/robot.cpp + src/main.cpp.
 
-**Ruta prevista:** `C++/assets/11_preprocesador_translation_units_linkage_y_organizacion_fisica/07_separar_hpp_y_cpp.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="11-7-6-buenas-practicas"></a>
@@ -987,8 +982,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 11.8.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/11_preprocesador_translation_units_linkage_y_organizacion_fisica/08_bibliotecas_estaticas_compartidas_y_abi.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Bibliotecas estáticas, compartidas y ABI** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1054,7 +1048,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Los modules ofrecen un modelo alternativo a la inclusión textual de headers. Son parte de C++20, pero su integración práctica depende del toolchain y build system, por lo que se enseñan después de dominar translation units tradicionales.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1133,8 +1127,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 11.9.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/11_preprocesador_translation_units_linkage_y_organizacion_fisica/09_modules_cpp20.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Modules C++20** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1145,8 +1138,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Comparación conceptual include textual frente a import de module.
 
-**Ruta prevista:** `C++/assets/11_preprocesador_translation_units_linkage_y_organizacion_fisica/09_modules_cpp20.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="11-9-7-buenas-practicas"></a>
@@ -1199,17 +1191,17 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 11
+## 📝 Mini resumen del apartado 11
 
-- [ ] Puedo explicar **11.1. Preprocesador y directivas** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **11.2. Headers, include guards y pragma once** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **11.3. Translation units** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **11.4. Declaración, definición y ODR** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **11.5. Linkage: internal, external y nombres** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **11.6. Namespaces y ADL** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **11.7. Separar .hpp y .cpp** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **11.8. Bibliotecas estáticas, compartidas y ABI** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **11.9. Modules C++20** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **11.1. Preprocesador y directivas** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **11.2. Headers, include guards y pragma once** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **11.3. Translation units** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **11.4. Declaración, definición y ODR** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **11.5. Linkage: internal, external y nombres** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **11.6. Namespaces y ADL** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **11.7. Separar .hpp y .cpp** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **11.8. Bibliotecas estáticas, compartidas y ABI** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **11.9. Modules C++20** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#11-preprocesador-translation-units-linkage-y-organizacion-fisica)
 
@@ -1219,7 +1211,8 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 # 12. Errores, excepciones, contratos y comportamiento indefinido
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Errores, excepciones, contratos y comportamiento indefinido**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -1227,40 +1220,37 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
 - [cppreference — Exceptions](https://en.cppreference.com/w/cpp/language/exceptions) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Errores, excepciones, contratos y comportamiento indefinido**.
+
+Un programa robusto no solo produce resultados correctos en el camino feliz. Debe distinguir fallos de compilación, errores recuperables, violaciones de precondiciones y comportamientos que el estándar no define.
+Este bloque agrupa los conceptos **12.1–12.7**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
+
+## 🧠 Mapa del apartado 12
+
+```mermaid
+flowchart LR
+    SEC["12. Errores, excepciones, contratos y comportamiento indefinido"]
+    SEC --> A12_1["12.1. Errores de compilación, linker, runtime y lógica"]
+    click A12_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-1-errores-de-compilacion-linker-runtime-y-logica" "Ir a 12.1"
+    SEC --> A12_2["12.2. Excepciones: throw, try y catch"]
+    click A12_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-2-excepciones-throw-try-y-catch" "Ir a 12.2"
+    SEC --> A12_3["12.3. noexcept y destructores"]
+    click A12_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-3-noexcept-y-destructores" "Ir a 12.3"
+    SEC --> A12_4["12.4. Errores esperables: optional, códigos y tipos de resultado"]
+    click A12_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-4-errores-esperables-optional-codigos-y-tipos-de-resultado" "Ir a 12.4"
+    SEC --> A12_5["12.5. assert y precondiciones internas"]
+    click A12_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-5-assert-y-precondiciones-internas" "Ir a 12.5"
+    SEC --> A12_6["12.6. Undefined, unspecified e implementation-defined"]
+    click A12_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-6-undefined-unspecified-e-implementation-defined" "Ir a 12.6"
+    SEC --> A12_7["12.7. Errores de memoria y sanitizers como conexión"]
+    click A12_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-7-errores-de-memoria-y-sanitizers-como-conexion" "Ir a 12.7"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-errores-excepciones-contratos-y-comportamiento-indefinido" "Ir al apartado 12"
+```
+
+### 📎 Recursos complementarios
+
 - [cppreference — Undefined behavior](https://en.cppreference.com/w/cpp/language/ub) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Errores, excepciones, contratos y comportamiento indefinido**.
 - [Clang — UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html) — Documentación de Clang/LLVM para sanitizers, análisis, diagnóstico y herramientas del ecosistema C++.
 
-Un programa robusto no solo produce resultados correctos en el camino feliz. Debe distinguir fallos de compilación, errores recuperables, violaciones de precondiciones y comportamientos que el estándar no define.
-
-Este bloque agrupa los conceptos **12.1–12.7**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
-
-## Mapa del apartado
-
-```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
-flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["12. Errores, excepciones, contratos y comportamiento indefinido"]
-    MAIN --> T1["12.1. Errores de compilación, linker, runtime y lógica"]
-    MAIN --> T2["12.2. Excepciones: throw, try y catch"]
-    MAIN --> T3["12.3. noexcept y destructores"]
-    MAIN --> T4["12.4. Errores esperables: optional, códigos y tipos de resultado"]
-    MAIN --> T5["12.5. assert y precondiciones internas"]
-    MAIN --> T6["12.6. Undefined, unspecified e implementation-defined"]
-    MAIN --> T7["12.7. Errores de memoria y sanitizers como conexión"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-errores-excepciones-contratos-y-comportamiento-indefinido" "Ir al apartado 12"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-1-errores-de-compilacion-linker-runtime-y-logica" "Ir a 12.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-2-excepciones-throw-try-y-catch" "Ir a 12.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-3-noexcept-y-destructores" "Ir a 12.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-4-errores-esperables-optional-codigos-y-tipos-de-resultado" "Ir a 12.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-5-assert-y-precondiciones-internas" "Ir a 12.5"
-    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-6-undefined-unspecified-e-implementation-defined" "Ir a 12.6"
-    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#12-7-errores-de-memoria-y-sanitizers-como-conexion" "Ir a 12.7"
-```
 
 <a id="12-1-errores-de-compilacion-linker-runtime-y-logica"></a>
 
@@ -1270,7 +1260,7 @@ flowchart LR
 
 Clasificar el fallo orienta la herramienta correcta. El compilador diagnostica sintaxis/tipos; el linker símbolos; sanitizers y debugger ayudan en runtime; los tests detectan muchas desviaciones lógicas.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1334,8 +1324,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 12.1.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/12_errores_excepciones_contratos_y_comportamiento_indefinido/01_errores_de_compilacion_linker_runtime_y_logica.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Errores de compilación, linker, runtime y lógica** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1346,8 +1335,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Árbol diagnóstico según fase del fallo.
 
-**Ruta prevista:** `C++/assets/12_errores_excepciones_contratos_y_comportamiento_indefinido/01_errores_de_compilacion_linker_runtime_y_logica.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="12-1-6-buenas-practicas"></a>
@@ -1458,8 +1446,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 12.2.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/12_errores_excepciones_contratos_y_comportamiento_indefinido/02_excepciones_throw_try_y_catch.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Excepciones: throw, try y catch** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1525,7 +1512,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 noexcept forma parte del contrato de una función. También influye en decisiones de la biblioteca estándar, por ejemplo al elegir mover o copiar elementos durante ciertas realocaciones.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1599,8 +1586,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 12.3.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/12_errores_excepciones_contratos_y_comportamiento_indefinido/03_noexcept_y_destructores.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **noexcept y destructores** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1699,8 +1685,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 12.4.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/12_errores_excepciones_contratos_y_comportamiento_indefinido/04_errores_esperables_optional_codigos_y_tipos_de_resultado.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Errores esperables: optional, códigos y tipos de resultado** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1809,8 +1794,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 12.5.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/12_errores_excepciones_contratos_y_comportamiento_indefinido/05_assert_y_precondiciones_internas.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **assert y precondiciones internas** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1876,7 +1860,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Estas categorías no son sinónimas. El comportamiento indefinido no impone requisitos al programa; unspecified ofrece un conjunto de posibilidades; implementation-defined exige que la implementación documente su elección.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1940,8 +1924,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 12.6.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/12_errores_excepciones_contratos_y_comportamiento_indefinido/06_undefined_unspecified_e_implementation_defined.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Undefined, unspecified e implementation-defined** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1952,8 +1935,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Tabla comparativa de las tres categorías.
 
-**Ruta prevista:** `C++/assets/12_errores_excepciones_contratos_y_comportamiento_indefinido/06_undefined_unspecified_e_implementation_defined.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="12-6-6-buenas-practicas"></a>
@@ -2017,7 +1999,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Out-of-bounds, use-after-free, null dereference o ciertas operaciones aritméticas pueden detectarse durante pruebas mediante sanitizers. Las herramientas se desarrollan más adelante, pero aquí se explica qué clase de error buscan.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -2091,8 +2073,7 @@ g++ -std=c++20 -g -fsanitize=address,undefined demo.cpp -o demo
 
 ### 12.7.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/12_errores_excepciones_contratos_y_comportamiento_indefinido/07_errores_de_memoria_y_sanitizers_como_conexion.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Errores de memoria y sanitizers como conexión** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2103,8 +2084,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Vídeo propio provocando intencionadamente un acceso fuera de rango en una demo aislada y leyendo el informe del sanitizer.
 
-**Ruta prevista:** `C++/assets/12_errores_excepciones_contratos_y_comportamiento_indefinido/07_errores_de_memoria_y_sanitizers_como_conexion.mp4`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El vídeo será corto y demostrativo: deberá mostrar la ejecución o evolución temporal que una captura estática no puede representar adecuadamente.
 
 <a id="12-7-7-buenas-practicas"></a>
@@ -2157,35 +2137,40 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 12
+## 📝 Mini resumen del apartado 12
 
-- [ ] Puedo explicar **12.1. Errores de compilación, linker, runtime y lógica** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **12.2. Excepciones: throw, try y catch** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **12.3. noexcept y destructores** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **12.4. Errores esperables: optional, códigos y tipos de resultado** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **12.5. assert y precondiciones internas** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **12.6. Undefined, unspecified e implementation-defined** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **12.7. Errores de memoria y sanitizers como conexión** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **12.1. Errores de compilación, linker, runtime y lógica** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **12.2. Excepciones: throw, try y catch** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **12.3. noexcept y destructores** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **12.4. Errores esperables: optional, códigos y tipos de resultado** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **12.5. assert y precondiciones internas** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **12.6. Undefined, unspecified e implementation-defined** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **12.7. Errores de memoria y sanitizers como conexión** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#12-errores-excepciones-contratos-y-comportamiento-indefinido)
 ---
 
 <a id="continuacion"></a>
 
+---
+
 ## ➡️ Continuación de la hoja
 
 ### [C++ (7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))
 
-La siguiente página continúa con:
-
 - **13. Modelo avanzado del lenguaje y C++20**
-- **13.1. lvalue, xvalue, prvalue y glvalue**
 
-> **Siguiente lectura recomendada:**  
-> [13.1. lvalue, xvalue, prvalue y glvalue](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7)#13-1-lvalue-xvalue-prvalue-y-glvalue)
+### [C++ (8) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
 
----
+- **14–15. Compiladores, CMake y estructura de proyectos → Debugging, sanitizers, análisis estático y testing**
 
-[⬆️ Volver al índice de esta página](#indice-pagina-6)  
-[⬅️ Volver a la página anterior](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5))  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+### [C++ (9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
+
+- **16–17. Eigen y consumo de bibliotecas externas → Rendimiento, coste y diseño eficiente**
+
+### [C++ (10) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
+
+- **18. Síntesis, práctica integradora y conexiones**
+
+[⬆️ Volver al índice de esta página](#indice-cpp-6)  
+[🏠 Volver al índice principal de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#indice)

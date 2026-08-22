@@ -2,29 +2,36 @@
 
 # C++ (2)
 
-> Continuación de la hoja **C++**. Esta página contiene los apartados **3 a 5**.
+> Continuación de la hoja **C++**. Esta página reúne los apartados **3–5** del temario general.
 
 ## ⬅️ Páginas anteriores
 
-- [Volver a la página 1 de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
 - [Ir a C++ (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3))
+- [Ir a C++ (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4))
+- [Ir a C++ (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5))
+- [Ir a C++ (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6))
+- [Ir a C++ (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))
+- [Ir a C++ (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
+- [Ir a C++ (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
+- [Ir a C++ (10)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
 
 ---
 
-<a id="indice-pagina-2"></a>
+<a id="indice-cpp-2"></a>
 
 ## 📑 Índice de esta página
 
-3. **[Control de flujo, ámbito y decisiones](#3-control-de-flujo-ambito-y-decisiones)**
+3. [Control de flujo, ámbito y decisiones](#3-control-de-flujo-ambito-y-decisiones)
    - [3.1. if, else y condiciones](#3-1-if-else-y-condiciones)
    - [3.2. switch y estados discretos](#3-2-switch-y-estados-discretos)
    - [3.3. for, while y do-while](#3-3-for-while-y-do-while)
    - [3.4. range-for, break y continue](#3-4-range-for-break-y-continue)
    - [3.5. Ámbito de bloque y vida local](#3-5-ambito-de-bloque-y-vida-local)
-4. **[Funciones, interfaces y descomposición del programa](#4-funciones-interfaces-y-descomposicion-del-programa)**
+4. [Funciones, interfaces y descomposición del programa](#4-funciones-interfaces-y-descomposicion-del-programa)
    - [4.1. Declarar, definir y llamar funciones](#4-1-declarar-definir-y-llamar-funciones)
    - [4.2. Parámetros por valor](#4-2-parametros-por-valor)
    - [4.3. Referencias y const reference como parámetros](#4-3-referencias-y-const-reference-como-parametros)
@@ -33,7 +40,7 @@
    - [4.6. Funciones inline, constexpr y noexcept](#4-6-funciones-inline-constexpr-y-noexcept)
    - [4.7. Punteros a función, lambdas y std::function](#4-7-punteros-a-funcion-lambdas-y-std-function)
    - [4.8. Recursión](#4-8-recursion)
-5. **[Referencias, punteros, arrays y tiempo de vida](#5-referencias-punteros-arrays-y-tiempo-de-vida)**
+5. [Referencias, punteros, arrays y tiempo de vida](#5-referencias-punteros-arrays-y-tiempo-de-vida)
    - [5.1. Direcciones, referencias y alias](#5-1-direcciones-referencias-y-alias)
    - [5.2. Punteros y nullptr](#5-2-punteros-y-nullptr)
    - [5.3. Arrays nativos y aritmética de punteros](#5-3-arrays-nativos-y-aritmetica-de-punteros)
@@ -50,7 +57,7 @@
 
 # 3. Control de flujo, ámbito y decisiones
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Control de flujo, ámbito y decisiones**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -63,28 +70,22 @@ Un programa útil decide y repite. Este apartado enseña las estructuras de cont
 
 Este bloque agrupa los conceptos **3.1–3.5**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 3
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["3. Control de flujo, ámbito y decisiones"]
-    MAIN --> T1["3.1. if, else y condiciones"]
-    MAIN --> T2["3.2. switch y estados discretos"]
-    MAIN --> T3["3.3. for, while y do-while"]
-    MAIN --> T4["3.4. range-for, break y continue"]
-    MAIN --> T5["3.5. Ámbito de bloque y vida local"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-control-de-flujo-ambito-y-decisiones" "Ir al apartado 3"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-1-if-else-y-condiciones" "Ir a 3.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-2-switch-y-estados-discretos" "Ir a 3.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-3-for-while-y-do-while" "Ir a 3.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-4-range-for-break-y-continue" "Ir a 3.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-5-ambito-de-bloque-y-vida-local" "Ir a 3.5"
+    SEC["3. Control de flujo, ámbito y decisiones"]
+    SEC --> A3_1["3.1. if, else y condiciones"]
+    click A3_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-1-if-else-y-condiciones" "Ir a 3.1"
+    SEC --> A3_2["3.2. switch y estados discretos"]
+    click A3_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-2-switch-y-estados-discretos" "Ir a 3.2"
+    SEC --> A3_3["3.3. for, while y do-while"]
+    click A3_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-3-for-while-y-do-while" "Ir a 3.3"
+    SEC --> A3_4["3.4. range-for, break y continue"]
+    click A3_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-4-range-for-break-y-continue" "Ir a 3.4"
+    SEC --> A3_5["3.5. Ámbito de bloque y vida local"]
+    click A3_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-5-ambito-de-bloque-y-vida-local" "Ir a 3.5"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#3-control-de-flujo-ambito-y-decisiones" "Ir al apartado 3"
 ```
 
 <a id="3-1-if-else-y-condiciones"></a>
@@ -143,8 +144,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 3.1.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/03_control_de_flujo_ambito_y_decisiones/01_if_else_y_condiciones.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **if, else y condiciones** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -259,8 +259,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 3.2.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/03_control_de_flujo_ambito_y_decisiones/02_switch_y_estados_discretos.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **switch y estados discretos** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -372,8 +371,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 3.3.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/03_control_de_flujo_ambito_y_decisiones/03_for_while_y_do_while.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **for, while y do-while** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -439,7 +437,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 El range-for evita manipular índices cuando solo se necesita recorrer una secuencia. break termina el bucle y continue salta a la siguiente iteración; ambos deben utilizarse con intención clara.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -517,8 +515,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 3.4.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/03_control_de_flujo_ambito_y_decisiones/04_range_for_break_y_continue.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **range-for, break y continue** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -629,8 +626,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 3.5.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/03_control_de_flujo_ambito_y_decisiones/05_ambito_de_bloque_y_vida_local.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Ámbito de bloque y vida local** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -685,13 +681,13 @@ Reutilizar un mismo nombre en ámbitos anidados hasta ocultar variables importan
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 3
+## 📝 Mini resumen del apartado 3
 
-- [ ] Puedo explicar **3.1. if, else y condiciones** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **3.2. switch y estados discretos** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **3.3. for, while y do-while** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **3.4. range-for, break y continue** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **3.5. Ámbito de bloque y vida local** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **3.1. if, else y condiciones** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **3.2. switch y estados discretos** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **3.3. for, while y do-while** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **3.4. range-for, break y continue** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **3.5. Ámbito de bloque y vida local** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#3-control-de-flujo-ambito-y-decisiones)
 
@@ -701,7 +697,8 @@ Reutilizar un mismo nombre en ámbitos anidados hasta ocultar variables importan
 
 # 4. Funciones, interfaces y descomposición del programa
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Funciones, interfaces y descomposición del programa**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -709,41 +706,38 @@ Reutilizar un mismo nombre en ámbitos anidados hasta ocultar variables importan
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
 - [cppreference — Functions](https://en.cppreference.com/w/cpp/language/functions) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Funciones, interfaces y descomposición del programa**.
-- [C++ Core Guidelines — Functions](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-functions) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
 
 Las funciones son la primera herramienta seria para controlar complejidad. Separan responsabilidades, expresan contratos y permiten reutilizar comportamiento sin duplicarlo.
-
 Este bloque agrupa los conceptos **4.1–4.8**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 4
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["4. Funciones, interfaces y descomposición del programa"]
-    MAIN --> T1["4.1. Declarar, definir y llamar funciones"]
-    MAIN --> T2["4.2. Parámetros por valor"]
-    MAIN --> T3["4.3. Referencias y const reference como parámetros"]
-    MAIN --> T4["4.4. Valores de retorno y múltiples resultados"]
-    MAIN --> T5["4.5. Sobrecarga y argumentos por defecto"]
-    MAIN --> T6["4.6. Funciones inline, constexpr y noexcept"]
-    MAIN --> T7["4.7. Punteros a función, lambdas y std::function"]
-    MAIN --> T8["4.8. Recursión"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-funciones-interfaces-y-descomposicion-del-programa" "Ir al apartado 4"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-1-declarar-definir-y-llamar-funciones" "Ir a 4.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-2-parametros-por-valor" "Ir a 4.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-3-referencias-y-const-reference-como-parametros" "Ir a 4.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-4-valores-de-retorno-y-multiples-resultados" "Ir a 4.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-5-sobrecarga-y-argumentos-por-defecto" "Ir a 4.5"
-    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-6-funciones-inline-constexpr-y-noexcept" "Ir a 4.6"
-    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-7-punteros-a-funcion-lambdas-y-std-function" "Ir a 4.7"
-    click T8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-8-recursion" "Ir a 4.8"
+    SEC["4. Funciones, interfaces y descomposición del programa"]
+    SEC --> A4_1["4.1. Declarar, definir y llamar funciones"]
+    click A4_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-1-declarar-definir-y-llamar-funciones" "Ir a 4.1"
+    SEC --> A4_2["4.2. Parámetros por valor"]
+    click A4_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-2-parametros-por-valor" "Ir a 4.2"
+    SEC --> A4_3["4.3. Referencias y const reference como parámetros"]
+    click A4_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-3-referencias-y-const-reference-como-parametros" "Ir a 4.3"
+    SEC --> A4_4["4.4. Valores de retorno y múltiples resultados"]
+    click A4_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-4-valores-de-retorno-y-multiples-resultados" "Ir a 4.4"
+    SEC --> A4_5["4.5. Sobrecarga y argumentos por defecto"]
+    click A4_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-5-sobrecarga-y-argumentos-por-defecto" "Ir a 4.5"
+    SEC --> A4_6["4.6. Funciones inline, constexpr y noexcept"]
+    click A4_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-6-funciones-inline-constexpr-y-noexcept" "Ir a 4.6"
+    SEC --> A4_7["4.7. Punteros a función, lambdas y std::function"]
+    click A4_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-7-punteros-a-funcion-lambdas-y-std-function" "Ir a 4.7"
+    SEC --> A4_8["4.8. Recursión"]
+    click A4_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-8-recursion" "Ir a 4.8"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#4-funciones-interfaces-y-descomposicion-del-programa" "Ir al apartado 4"
 ```
+
+### 📎 Recursos complementarios
+
+- [C++ Core Guidelines — Functions](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-functions) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
+
 
 <a id="4-1-declarar-definir-y-llamar-funciones"></a>
 
@@ -801,8 +795,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 4.1.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/04_funciones_interfaces_y_descomposicion_del_programa/01_declarar_definir_y_llamar_funciones.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Declarar, definir y llamar funciones** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -915,8 +908,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 4.2.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/04_funciones_interfaces_y_descomposicion_del_programa/02_parametros_por_valor.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Parámetros por valor** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1029,8 +1021,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 4.3.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/04_funciones_interfaces_y_descomposicion_del_programa/03_referencias_y_const_reference_como_parametros.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Referencias y const reference como parámetros** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1143,8 +1134,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 4.4.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/04_funciones_interfaces_y_descomposicion_del_programa/04_valores_de_retorno_y_multiples_resultados.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Valores de retorno y múltiples resultados** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1257,8 +1247,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 4.5.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/04_funciones_interfaces_y_descomposicion_del_programa/05_sobrecarga_y_argumentos_por_defecto.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Sobrecarga y argumentos por defecto** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1371,8 +1360,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 4.6.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/04_funciones_interfaces_y_descomposicion_del_programa/06_funciones_inline_constexpr_y_noexcept.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Funciones inline, constexpr y noexcept** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1440,7 +1428,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 C++ puede tratar comportamiento como dato. Los punteros a función son la forma más simple; las lambdas pueden capturar contexto; std::function ofrece type erasure a cambio de coste y flexibilidad.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1517,8 +1505,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 4.7.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/04_funciones_interfaces_y_descomposicion_del_programa/07_punteros_a_funcion_lambdas_y_std_function.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Punteros a función, lambdas y std::function** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1631,8 +1618,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 4.8.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/04_funciones_interfaces_y_descomposicion_del_programa/08_recursion.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Recursión** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1689,16 +1675,16 @@ Recursión sin caso base, o usar recursión profunda cuando una iteración simpl
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 4
+## 📝 Mini resumen del apartado 4
 
-- [ ] Puedo explicar **4.1. Declarar, definir y llamar funciones** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **4.2. Parámetros por valor** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **4.3. Referencias y const reference como parámetros** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **4.4. Valores de retorno y múltiples resultados** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **4.5. Sobrecarga y argumentos por defecto** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **4.6. Funciones inline, constexpr y noexcept** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **4.7. Punteros a función, lambdas y std::function** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **4.8. Recursión** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **4.1. Declarar, definir y llamar funciones** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **4.2. Parámetros por valor** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **4.3. Referencias y const reference como parámetros** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **4.4. Valores de retorno y múltiples resultados** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **4.5. Sobrecarga y argumentos por defecto** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **4.6. Funciones inline, constexpr y noexcept** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **4.7. Punteros a función, lambdas y std::function** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **4.8. Recursión** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#4-funciones-interfaces-y-descomposicion-del-programa)
 
@@ -1708,7 +1694,8 @@ Recursión sin caso base, o usar recursión profunda cuando una iteración simpl
 
 # 5. Referencias, punteros, arrays y tiempo de vida
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Referencias, punteros, arrays y tiempo de vida**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -1716,44 +1703,41 @@ Recursión sin caso base, o usar recursión profunda cuando una iteración simpl
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
 - [cppreference — References](https://en.cppreference.com/w/cpp/language/reference) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Referencias, punteros, arrays y tiempo de vida**.
+
+Este es uno de los bloques centrales de C++. Se estudia el modelo mental necesario para distinguir objeto, dirección, referencia, propiedad y tiempo de vida sin enseñar gestión manual como estilo por defecto.
+Este bloque agrupa los conceptos **5.1–5.9**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
+
+## 🧠 Mapa del apartado 5
+
+```mermaid
+flowchart LR
+    SEC["5. Referencias, punteros, arrays y tiempo de vida"]
+    SEC --> A5_1["5.1. Direcciones, referencias y alias"]
+    click A5_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-1-direcciones-referencias-y-alias" "Ir a 5.1"
+    SEC --> A5_2["5.2. Punteros y nullptr"]
+    click A5_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-2-punteros-y-nullptr" "Ir a 5.2"
+    SEC --> A5_3["5.3. Arrays nativos y aritmética de punteros"]
+    click A5_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-3-arrays-nativos-y-aritmetica-de-punteros" "Ir a 5.3"
+    SEC --> A5_4["5.4. std::array, std::vector y std::span como alternativas modernas"]
+    click A5_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-4-std-array-std-vector-y-std-span-como-alternativas-modernas" "Ir a 5.4"
+    SEC --> A5_5["5.5. Duración de almacenamiento"]
+    click A5_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-5-duracion-de-almacenamiento" "Ir a 5.5"
+    SEC --> A5_6["5.6. Tiempo de vida y referencias colgantes"]
+    click A5_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-6-tiempo-de-vida-y-referencias-colgantes" "Ir a 5.6"
+    SEC --> A5_7["5.7. new/delete y por qué no son el estilo por defecto"]
+    click A5_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-7-new-delete-y-por-que-no-son-el-estilo-por-defecto" "Ir a 5.7"
+    SEC --> A5_8["5.8. Memoria contigua, sizeof y alignof"]
+    click A5_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-8-memoria-contigua-sizeof-y-alignof" "Ir a 5.8"
+    SEC --> A5_9["5.9. Modelo mental de ownership"]
+    click A5_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-9-modelo-mental-de-ownership" "Ir a 5.9"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-referencias-punteros-arrays-y-tiempo-de-vida" "Ir al apartado 5"
+```
+
+### 📎 Recursos complementarios
+
 - [cppreference — Pointers](https://en.cppreference.com/w/cpp/language/pointer) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Referencias, punteros, arrays y tiempo de vida**.
 - [cppreference — Object lifetime](https://en.cppreference.com/w/cpp/language/lifetime) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Referencias, punteros, arrays y tiempo de vida**.
 
-Este es uno de los bloques centrales de C++. Se estudia el modelo mental necesario para distinguir objeto, dirección, referencia, propiedad y tiempo de vida sin enseñar gestión manual como estilo por defecto.
-
-Este bloque agrupa los conceptos **5.1–5.9**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
-
-## Mapa del apartado
-
-```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
-flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["5. Referencias, punteros, arrays y tiempo de vida"]
-    MAIN --> T1["5.1. Direcciones, referencias y alias"]
-    MAIN --> T2["5.2. Punteros y nullptr"]
-    MAIN --> T3["5.3. Arrays nativos y aritmética de punteros"]
-    MAIN --> T4["5.4. std::array, std::vector y std::span como alternativas modernas"]
-    MAIN --> T5["5.5. Duración de almacenamiento"]
-    MAIN --> T6["5.6. Tiempo de vida y referencias colgantes"]
-    MAIN --> T7["5.7. new/delete y por qué no son el estilo por defecto"]
-    MAIN --> T8["5.8. Memoria contigua, sizeof y alignof"]
-    MAIN --> T9["5.9. Modelo mental de ownership"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-referencias-punteros-arrays-y-tiempo-de-vida" "Ir al apartado 5"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-1-direcciones-referencias-y-alias" "Ir a 5.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-2-punteros-y-nullptr" "Ir a 5.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-3-arrays-nativos-y-aritmetica-de-punteros" "Ir a 5.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-4-std-array-std-vector-y-std-span-como-alternativas-modernas" "Ir a 5.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-5-duracion-de-almacenamiento" "Ir a 5.5"
-    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-6-tiempo-de-vida-y-referencias-colgantes" "Ir a 5.6"
-    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-7-new-delete-y-por-que-no-son-el-estilo-por-defecto" "Ir a 5.7"
-    click T8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-8-memoria-contigua-sizeof-y-alignof" "Ir a 5.8"
-    click T9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2)#5-9-modelo-mental-de-ownership" "Ir a 5.9"
-```
 
 <a id="5-1-direcciones-referencias-y-alias"></a>
 
@@ -1763,7 +1747,7 @@ flowchart LR
 
 Dos expresiones pueden designar el mismo objeto. Una referencia es un alias que debe vincularse a un objeto válido en su inicialización; no es un contenedor nullable como un puntero.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1841,8 +1825,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 5.1.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/05_referencias_punteros_arrays_y_tiempo_de_vida/01_direcciones_referencias_y_alias.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Direcciones, referencias y alias** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1853,8 +1836,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Diagrama propio con dos nombres apuntando al mismo objeto.
 
-**Ruta prevista:** `C++/assets/05_referencias_punteros_arrays_y_tiempo_de_vida/01_direcciones_referencias_y_alias.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="5-1-7-buenas-practicas"></a>
@@ -1918,7 +1900,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Un puntero contiene una dirección y puede representar ausencia mediante nullptr. Desreferenciar solo es válido cuando el puntero designa un objeto vivo del tipo adecuado.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -2000,8 +1982,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 5.2.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/05_referencias_punteros_arrays_y_tiempo_de_vida/02_punteros_y_nullptr.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Punteros y nullptr** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2012,8 +1993,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Esquema de memoria: variable, dirección y puntero.
 
-**Ruta prevista:** `C++/assets/05_referencias_punteros_arrays_y_tiempo_de_vida/02_punteros_y_nullptr.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="5-2-7-buenas-practicas"></a>
@@ -2078,7 +2058,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Los arrays nativos existen y son fundamentales para comprender interoperabilidad y memoria contigua, pero para código de aplicación suelen preferirse std::array, std::vector y std::span. La aritmética de punteros solo es válida dentro de reglas estrictas.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -2155,8 +2135,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 5.3.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/05_referencias_punteros_arrays_y_tiempo_de_vida/03_arrays_nativos_y_aritmetica_de_punteros.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Arrays nativos y aritmética de punteros** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2223,7 +2202,7 @@ Suponer que un puntero conserva información del tamaño del array.
 
 std::array representa tamaño fijo conocido en compilación; std::vector tamaño dinámico contiguo y con ownership; std::span es una vista no propietaria sobre una secuencia contigua.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -2300,8 +2279,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 5.4.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/05_referencias_punteros_arrays_y_tiempo_de_vida/04_std_array_std_vector_y_std_span_como_alternativas_modernas.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **std::array, std::vector y std::span como alternativas modernas** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2415,8 +2393,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 5.5.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/05_referencias_punteros_arrays_y_tiempo_de_vida/05_duracion_de_almacenamiento.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Duración de almacenamiento** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2483,7 +2460,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Una dirección puede seguir siendo numéricamente la misma después de que el objeto haya muerto, pero usarla como si el objeto siguiera vivo puede ser inválido. El lifetime es una propiedad semántica, no solo una cuestión de memoria reservada.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -2560,8 +2537,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 5.6.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/05_referencias_punteros_arrays_y_tiempo_de_vida/06_tiempo_de_vida_y_referencias_colgantes.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Tiempo de vida y referencias colgantes** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2572,8 +2548,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Línea temporal: construcción → objeto vivo → destrucción → referencia colgante.
 
-**Ruta prevista:** `C++/assets/05_referencias_punteros_arrays_y_tiempo_de_vida/06_tiempo_de_vida_y_referencias_colgantes.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="5-6-7-buenas-practicas"></a>
@@ -2683,8 +2658,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 5.7.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/05_referencias_punteros_arrays_y_tiempo_de_vida/07_new_delete_y_por_que_no_son_el_estilo_por_defecto.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **new/delete y por qué no son el estilo por defecto** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2751,7 +2725,7 @@ Introducir new/delete manualmente cuando std::vector o std::unique_ptr resuelven
 
 sizeof informa del tamaño de representación de un tipo u objeto; alignof de su requisito de alineación. Estos valores importan en estructuras, buffers y rendimiento, pero no deben confundirse con 'cantidad de información útil'.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -2828,8 +2802,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 5.8.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/05_referencias_punteros_arrays_y_tiempo_de_vida/08_memoria_contigua_sizeof_y_alignof.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Memoria contigua, sizeof y alignof** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2840,8 +2813,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Captura comparando sizeof de varios tipos en la plataforma Ubuntu usada.
 
-**Ruta prevista:** `C++/assets/05_referencias_punteros_arrays_y_tiempo_de_vida/08_memoria_contigua_sizeof_y_alignof.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="5-8-7-buenas-practicas"></a>
@@ -2906,7 +2878,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Antes de entrar en RAII formal conviene clasificar cada acceso: propietario, compartido o no propietario. Un puntero crudo no debería dejar dudas sobre quién destruye el recurso.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -2970,8 +2942,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 5.9.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/05_referencias_punteros_arrays_y_tiempo_de_vida/09_modelo_mental_de_ownership.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Modelo mental de ownership** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2982,8 +2953,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Árbol de decisión ownership → unique_ptr / shared_ptr / referencia-span-puntero no propietario.
 
-**Ruta prevista:** `C++/assets/05_referencias_punteros_arrays_y_tiempo_de_vida/09_modelo_mental_de_ownership.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="5-9-6-buenas-practicas"></a>
@@ -3037,37 +3007,58 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 5
+## 📝 Mini resumen del apartado 5
 
-- [ ] Puedo explicar **5.1. Direcciones, referencias y alias** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **5.2. Punteros y nullptr** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **5.3. Arrays nativos y aritmética de punteros** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **5.4. std::array, std::vector y std::span como alternativas modernas** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **5.5. Duración de almacenamiento** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **5.6. Tiempo de vida y referencias colgantes** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **5.7. new/delete y por qué no son el estilo por defecto** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **5.8. Memoria contigua, sizeof y alignof** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **5.9. Modelo mental de ownership** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **5.1. Direcciones, referencias y alias** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **5.2. Punteros y nullptr** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **5.3. Arrays nativos y aritmética de punteros** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **5.4. std::array, std::vector y std::span como alternativas modernas** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **5.5. Duración de almacenamiento** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **5.6. Tiempo de vida y referencias colgantes** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **5.7. new/delete y por qué no son el estilo por defecto** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **5.8. Memoria contigua, sizeof y alignof** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **5.9. Modelo mental de ownership** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#5-referencias-punteros-arrays-y-tiempo-de-vida)
 ---
 
 <a id="continuacion"></a>
 
+---
+
 ## ➡️ Continuación de la hoja
 
 ### [C++ (3) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3))
 
-La siguiente página continúa con:
+- **6–7. Clases, objetos y diseño orientado a objetos → Copy/move, RAII y gestión moderna de recursos**
 
-- **6. Clases, objetos y diseño orientado a objetos**
-- **6.1. class, struct, miembros y encapsulación**
+### [C++ (4) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4))
 
-> **Siguiente lectura recomendada:**  
-> [6.1. class, struct, miembros y encapsulación](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3)#6-1-class-struct-miembros-y-encapsulacion)
+- **8. Biblioteca estándar: contenedores, utilidades y vocabulario**
 
----
+### [C++ (5) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5))
 
-[⬆️ Volver al índice de esta página](#indice-pagina-2)  
-[⬅️ Volver a la página anterior](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- **9–10. Iteradores, algoritmos, lambdas y ranges → Templates, concepts y metaprogramación**
+
+### [C++ (6) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6))
+
+- **11–12. Preprocesador, translation units, linkage y organización física → Errores, excepciones, contratos y comportamiento indefinido**
+
+### [C++ (7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))
+
+- **13. Modelo avanzado del lenguaje y C++20**
+
+### [C++ (8) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
+
+- **14–15. Compiladores, CMake y estructura de proyectos → Debugging, sanitizers, análisis estático y testing**
+
+### [C++ (9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
+
+- **16–17. Eigen y consumo de bibliotecas externas → Rendimiento, coste y diseño eficiente**
+
+### [C++ (10) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
+
+- **18. Síntesis, práctica integradora y conexiones**
+
+[⬆️ Volver al índice de esta página](#indice-cpp-2)  
+[🏠 Volver al índice principal de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#indice)

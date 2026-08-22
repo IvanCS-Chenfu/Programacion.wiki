@@ -2,21 +2,21 @@
 
 # Python (8)
 
-> Continuación de la hoja **Python**. Esta página contiene los apartados **13 a 13** del temario general.
+> Continuación de la hoja **Python**. Esta página reúne los apartados **13** del temario general.
 
 ## ⬅️ Páginas anteriores
 
 - [Volver a Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
-- [Volver a Python-(2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
-- [Volver a Python-(3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
-- [Volver a Python-(4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
-- [Volver a Python-(5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
-- [Volver a Python-(6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
-- [Volver a Python-(7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
+- [Volver a Python (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
+- [Volver a Python (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
+- [Volver a Python (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
+- [Volver a Python (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
+- [Volver a Python (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
+- [Volver a Python (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
-- [Ir a Python-(9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
+- [Ir a Python (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
 
 ---
 
@@ -24,7 +24,7 @@
 
 ## 📑 Índice de esta página
 
-13. **Matplotlib: visualización y representación de resultados**
+13. [Matplotlib: visualización y representación de resultados](#13-matplotlib-visualizacion-y-representacion-de-resultados)
    - [13.1. Figure, Axes y API orientada a objetos](#13-1-figure-axes-y-api-orientada-a-objetos)
    - [13.2. Gráficos de líneas, etiquetas, grid y leyenda](#13-2-graficos-de-lineas-etiquetas-grid-y-leyenda)
    - [13.3. Scatter, barras e histogramas](#13-3-scatter-barras-e-histogramas)
@@ -44,7 +44,7 @@
 
 Matplotlib se desarrolla porque una parte importante del aprendizaje técnico consiste en **ver los datos**. Se prioriza la interfaz orientada a objetos `Figure`/`Axes`, etiquetas y unidades, gráficos de líneas, scatter, barras, histogramas, imágenes, múltiples ejes, 3D básico, animación y guardado. El objetivo es crear figuras que expliquen resultados, no decorar gráficos.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [Matplotlib documentation](https://matplotlib.org/stable/)
 - [Quick start guide](https://matplotlib.org/stable/users/explain/quick_start.html)
@@ -53,51 +53,32 @@ Matplotlib se desarrolla porque una parte importante del aprendizaje técnico co
 
 > Estas fuentes sirven como referencia técnica del apartado. La explicación de la wiki se organiza pedagógicamente y no pretende copiar la estructura de la documentación oficial.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 13
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    P([Python])
-    S["13. Matplotlib: visualización y<br/>representación de resultados"]
-    P --> S
-    S --> A1["13.1. Figure, Axes y API orientada a<br/>objetos"]
-    S --> A2["13.2. Gráficos de líneas, etiquetas,<br/>grid y leyenda"]
-    S --> A3["13.3. Scatter, barras e histogramas"]
-    S --> A4["13.4. Múltiples Axes y subplots"]
-    S --> A5["13.5. imshow, matrices e imágenes"]
-    S --> A6["13.6. Escalas, ticks y representación<br/>logarítmica"]
-    S --> A7["13.7. Representación 3D básica"]
-    S --> A8["13.8. Animaciones y datos que cambian<br/>con el tiempo"]
-    S --> A9["13.9. Guardar figuras y<br/>reproducibilidad visual"]
-    S --> A10["13.10. Integración NumPy + Matplotlib"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class P root;
-    class S section;
-    class A1 item;
-    class A2 item;
-    class A3 item;
-    class A4 item;
-    class A5 item;
-    class A6 item;
-    class A7 item;
-    class A8 item;
-    class A9 item;
-    class A10 item;
-    click P "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#inicio" "Ir a Python"
-    click S "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-matplotlib-visualizacion-y-representacion-de-resultados" "Ir al apartado 13"
-    click A1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-1-figure-axes-y-api-orientada-a-objetos" "Ir a 13.1"
-    click A2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-2-graficos-de-lineas-etiquetas-grid-y-leyenda" "Ir a 13.2"
-    click A3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-3-scatter-barras-e-histogramas" "Ir a 13.3"
-    click A4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-4-multiples-axes-y-subplots" "Ir a 13.4"
-    click A5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-5-imshow-matrices-e-imagenes" "Ir a 13.5"
-    click A6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-6-escalas-ticks-y-representacion-logaritmica" "Ir a 13.6"
-    click A7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-7-representacion-3d-basica" "Ir a 13.7"
-    click A8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-8-animaciones-y-datos-que-cambian-con-el-tiempo" "Ir a 13.8"
-    click A9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-9-guardar-figuras-y-reproducibilidad-visual" "Ir a 13.9"
-    click A10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-10-integracion-numpy-matplotlib" "Ir a 13.10"
+    SEC["13. Matplotlib: visualización y representación de resultados"]
+    SEC --> A13_1["13.1. Figure, Axes y API orientada a objetos"]
+    click A13_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-1-figure-axes-y-api-orientada-a-objetos" "Ir a 13.1"
+    SEC --> A13_2["13.2. Gráficos de líneas, etiquetas, grid y leyenda"]
+    click A13_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-2-graficos-de-lineas-etiquetas-grid-y-leyenda" "Ir a 13.2"
+    SEC --> A13_3["13.3. Scatter, barras e histogramas"]
+    click A13_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-3-scatter-barras-e-histogramas" "Ir a 13.3"
+    SEC --> A13_4["13.4. Múltiples Axes y subplots"]
+    click A13_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-4-multiples-axes-y-subplots" "Ir a 13.4"
+    SEC --> A13_5["13.5. imshow, matrices e imágenes"]
+    click A13_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-5-imshow-matrices-e-imagenes" "Ir a 13.5"
+    SEC --> A13_6["13.6. Escalas, ticks y representación logarítmica"]
+    click A13_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-6-escalas-ticks-y-representacion-logaritmica" "Ir a 13.6"
+    SEC --> A13_7["13.7. Representación 3D básica"]
+    click A13_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-7-representacion-3d-basica" "Ir a 13.7"
+    SEC --> A13_8["13.8. Animaciones y datos que cambian con el tiempo"]
+    click A13_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-8-animaciones-y-datos-que-cambian-con-el-tiempo" "Ir a 13.8"
+    SEC --> A13_9["13.9. Guardar figuras y reproducibilidad visual"]
+    click A13_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-9-guardar-figuras-y-reproducibilidad-visual" "Ir a 13.9"
+    SEC --> A13_10["13.10. Integración NumPy + Matplotlib"]
+    click A13_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-10-integracion-numpy-matplotlib" "Ir a 13.10"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8)#13-matplotlib-visualizacion-y-representacion-de-resultados" "Ir al apartado 13"
 ```
 
 ---
@@ -110,7 +91,7 @@ flowchart LR
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -212,7 +193,7 @@ Una Figure es el lienzo completo; cada Axes es una región de datos con ejes, t�
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -315,7 +296,7 @@ Las líneas son apropiadas cuando existe continuidad u orden natural en la varia
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -418,7 +399,7 @@ Cada tipo de gráfico responde a preguntas distintas: relación, comparación ca
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -520,7 +501,7 @@ Varias vistas relacionadas pueden organizarse en una misma Figure sin mezclar es
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -623,7 +604,7 @@ Representa una matriz de distancias 2D y añade una colorbar con unidades.
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -724,7 +705,7 @@ La escala lineal no siempre es la más informativa; ejes logarítmicos permiten 
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -827,7 +808,7 @@ Representa la misma función como superficie 3D y como `imshow`/contour; decide 
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -934,7 +915,7 @@ Matplotlib puede actualizar artistas para mostrar evolución temporal, útil cua
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1027,7 +1008,7 @@ Una figura destinada a documentación debe poder regenerarse desde código con t
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1123,15 +1104,13 @@ NumPy genera y transforma arrays; Matplotlib convierte esos resultados en repres
 
 <a id="continuacion"></a>
 
-## ➡️ Continuación de la hoja
-
-### [Python-(9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
-
-La siguiente página continúa con **14. Modelo de ejecución avanzado, memoria y rendimiento**.
-
-> **Siguiente lectura recomendada:** [14.1. Vida de objetos, referencias y recolección en CPython](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-1-vida-de-objetos-referencias-y-recoleccion-en-cpython)
-
 ---
 
+## ➡️ Continuación de la hoja
+
+### [Python (9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
+
+- **14–15. Modelo de ejecución avanzado, memoria y rendimiento → Resumen, códigos y conexiones**
+
 [⬆️ Volver al índice de esta página](#indice-python-8)  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
+[🏠 Volver al índice principal de Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#indice)

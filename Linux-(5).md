@@ -2,7 +2,7 @@
 
 # Linux (5)
 
-> Continuación de la hoja **Linux**. Esta página desarrolla los apartados **11 a 12**.
+> Continuación de la hoja **Linux**. Esta página reúne los apartados **11–12** del temario general.
 
 ## ⬅️ Páginas anteriores
 
@@ -11,9 +11,10 @@
 - [Volver a Linux (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3))
 - [Volver a Linux (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
 - [Ir a Linux (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6))
+- [Ir a Linux (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7))
 
 ---
 
@@ -21,7 +22,7 @@
 
 ## 📑 Índice de esta página
 
-11. **Bash scripting: fundamentos**
+11. [Bash scripting: fundamentos](#11-bash-scripting-fundamentos)
    - [11.1. Shebang, permisos y formas de ejecutar un script](#11-1-shebang-permisos-y-formas-de-ejecutar-un-script)
    - [11.2. Variables, comillas y expansiones](#11-2-variables-comillas-y-expansiones)
    - [11.3. Parámetros posicionales: $0, $1, $#, $@ y $?](#11-3-parametros-posicionales-0-1-y)
@@ -32,7 +33,7 @@
    - [11.8. Funciones, local y valores de retorno](#11-8-funciones-local-y-valores-de-retorno)
    - [11.9. Arrays indexados y asociativos](#11-9-arrays-indexados-y-asociativos)
    - [11.10. Sustitución de comandos y sustitución de procesos](#11-10-sustitucion-de-comandos-y-sustitucion-de-procesos)
-12. **Bash robusto y automatización**
+12. [Bash robusto y automatización](#12-bash-robusto-y-automatizacion)
    - [12.1. Estados de salida, &&, ||, ; y agrupación](#12-1-estados-de-salida-yy-y-agrupacion)
    - [12.2. set -euo pipefail: utilidad y límites](#12-2-set-euo-pipefail-utilidad-y-limites)
    - [12.3. trap y limpieza al salir](#12-3-trap-y-limpieza-al-salir)
@@ -45,63 +46,44 @@
 
 ---
 
-
 <a id="11-bash-scripting-fundamentos"></a>
 
 # 11. Bash scripting: fundamentos
 
 Bash scripting permite convertir secuencias repetitivas de terminal en programas pequeños y automatizaciones. No sustituye a Python o C++ para cualquier problema: destaca al orquestar comandos, manipular archivos, preparar entornos y conectar herramientas. Los ejemplos grandes se dejarán como `TODO`, pero la hoja incluye fragmentos cortos suficientes para entender sintaxis y comportamiento.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/) — Referencia principal de sintaxis, expansiones, condicionales, arrays, funciones y builtins.
 - [GNU Bash — Shell Expansions](https://www.gnu.org/software/bash/manual/html_node/Shell-Expansions.html) — Explica el orden de expansiones, comillas y sustituciones.
 - [ShellCheck](https://www.shellcheck.net/) — Analizador estático para detectar errores y malas prácticas habituales en scripts shell.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 11
 
 ```mermaid
 flowchart LR
-    L([Linux])
-    SEC11["11. Bash scripting: fundamentos"]
-    L --> SEC11
-    SEC11 --> A11_1["11.1. Shebang, permisos y<br/>formas de ejecutar un script"]
-    SEC11 --> A11_2["11.2. Variables, comillas y expansiones"]
-    SEC11 --> A11_3["11.3. Parámetros posicionales: $0, $1, $#, $@ y $?"]
-    SEC11 --> A11_4["11.4. Leer entrada con read"]
-    SEC11 --> A11_5["11.5. Tests, [[ ]], comparaciones y aritmética"]
-    SEC11 --> A11_6["11.6. if, elif, else y case"]
-    SEC11 --> A11_7["11.7. Bucles for, while y lectura línea a línea"]
-    SEC11 --> A11_8["11.8. Funciones, local y valores de retorno"]
-    SEC11 --> A11_9["11.9. Arrays indexados y asociativos"]
-    SEC11 --> A11_10["11.10. Sustitución de comandos<br/>y sustitución de procesos"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class L root;
-    class SEC11 section;
-    class A11_1 item;
-    class A11_2 item;
-    class A11_3 item;
-    class A11_4 item;
-    class A11_5 item;
-    class A11_6 item;
-    class A11_7 item;
-    class A11_8 item;
-    class A11_9 item;
-    class A11_10 item;
-    click L "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#linux" "Ir a Linux"
-    click SEC11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-bash-scripting-fundamentos" "Ir al apartado 11"
+    SEC["11. Bash scripting: fundamentos"]
+    SEC --> A11_1["11.1. Shebang, permisos y formas de ejecutar un script"]
     click A11_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-1-shebang-permisos-y-formas-de-ejecutar-un-script" "Ir a 11.1"
+    SEC --> A11_2["11.2. Variables, comillas y expansiones"]
     click A11_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-2-variables-comillas-y-expansiones" "Ir a 11.2"
+    SEC --> A11_3["11.3. Parámetros posicionales: $0, $1, $#, $@ y $?"]
     click A11_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-3-parametros-posicionales-0-1-y" "Ir a 11.3"
+    SEC --> A11_4["11.4. Leer entrada con read"]
     click A11_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-4-leer-entrada-con-read" "Ir a 11.4"
+    SEC --> A11_5["11.5. Tests, [[ ]], comparaciones y aritmética"]
     click A11_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-5-tests-comparaciones-y-aritmetica" "Ir a 11.5"
+    SEC --> A11_6["11.6. if, elif, else y case"]
     click A11_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-6-if-elif-else-y-case" "Ir a 11.6"
+    SEC --> A11_7["11.7. Bucles for, while y lectura línea a línea"]
     click A11_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-7-bucles-for-while-y-lectura-linea-a-linea" "Ir a 11.7"
+    SEC --> A11_8["11.8. Funciones, local y valores de retorno"]
     click A11_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-8-funciones-local-y-valores-de-retorno" "Ir a 11.8"
+    SEC --> A11_9["11.9. Arrays indexados y asociativos"]
     click A11_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-9-arrays-indexados-y-asociativos" "Ir a 11.9"
+    SEC --> A11_10["11.10. Sustitución de comandos y sustitución de procesos"]
     click A11_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-10-sustitucion-de-comandos-y-sustitucion-de-procesos" "Ir a 11.10"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-bash-scripting-fundamentos" "Ir al apartado 11"
 ```
 
 <a id="11-1-shebang-permisos-y-formas-de-ejecutar-un-script"></a>
@@ -343,7 +325,7 @@ Estas técnicas son potentes, pero pueden ocultar errores si se encadenan demasi
 
 Un script útil debe fallar de manera comprensible, limpiar temporales, aceptar opciones y poder ejecutarse sin intervención cuando corresponde. Este apartado introduce composición con estados de salida, `set -euo pipefail` con sus matices, `trap`, `mktemp`, `getopts`, depuración, ShellCheck y planificadores como cron o timers de systemd.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [GNU Bash — The Set Builtin](https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html) — Referencia oficial para opciones como `-e` y `-u`.
 - [GNU Bash — Bourne Shell Builtins](https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html) — Incluye `trap`, `getopts` y otros builtins clave.
@@ -351,47 +333,30 @@ Un script útil debe fallar de manera comprensible, limpiar temporales, aceptar 
 - [systemd.timer manual](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html) — Documentación oficial de temporizadores systemd.
 - [ShellCheck Wiki](https://www.shellcheck.net/wiki/) — Explicaciones de diagnósticos comunes de ShellCheck.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 12
 
 ```mermaid
 flowchart LR
-    L([Linux])
-    SEC12["12. Bash robusto y automatización"]
-    L --> SEC12
-    SEC12 --> A12_1["12.1. Estados de salida, &&, ||, ; y agrupación"]
-    SEC12 --> A12_2["12.2. set -euo pipefail: utilidad y límites"]
-    SEC12 --> A12_3["12.3. trap y limpieza al salir"]
-    SEC12 --> A12_4["12.4. Archivos temporales con mktemp"]
-    SEC12 --> A12_5["12.5. Opciones de línea de comandos con getopts"]
-    SEC12 --> A12_6["12.6. Logs, depuración y ShellCheck"]
-    SEC12 --> A12_7["12.7. Automatización con cron"]
-    SEC12 --> A12_8["12.8. Timers de systemd"]
-    SEC12 --> A12_9["12.9. Patrón de un script mantenible"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class L root;
-    class SEC12 section;
-    class A12_1 item;
-    class A12_2 item;
-    class A12_3 item;
-    class A12_4 item;
-    class A12_5 item;
-    class A12_6 item;
-    class A12_7 item;
-    class A12_8 item;
-    class A12_9 item;
-    click L "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#linux" "Ir a Linux"
-    click SEC12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-bash-robusto-y-automatizacion" "Ir al apartado 12"
+    SEC["12. Bash robusto y automatización"]
+    SEC --> A12_1["12.1. Estados de salida, &&, ||, ; y agrupación"]
     click A12_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-1-estados-de-salida-yy-y-agrupacion" "Ir a 12.1"
+    SEC --> A12_2["12.2. set -euo pipefail: utilidad y límites"]
     click A12_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-2-set-euo-pipefail-utilidad-y-limites" "Ir a 12.2"
+    SEC --> A12_3["12.3. trap y limpieza al salir"]
     click A12_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-3-trap-y-limpieza-al-salir" "Ir a 12.3"
+    SEC --> A12_4["12.4. Archivos temporales con mktemp"]
     click A12_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-4-archivos-temporales-con-mktemp" "Ir a 12.4"
+    SEC --> A12_5["12.5. Opciones de línea de comandos con getopts"]
     click A12_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-5-opciones-de-linea-de-comandos-con-getopts" "Ir a 12.5"
+    SEC --> A12_6["12.6. Logs, depuración y ShellCheck"]
     click A12_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-6-logs-depuracion-y-shellcheck" "Ir a 12.6"
+    SEC --> A12_7["12.7. Automatización con cron"]
     click A12_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-7-automatizacion-con-cron" "Ir a 12.7"
+    SEC --> A12_8["12.8. Timers de systemd"]
     click A12_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-8-timers-de-systemd" "Ir a 12.8"
+    SEC --> A12_9["12.9. Patrón de un script mantenible"]
     click A12_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-9-patron-de-un-script-mantenible" "Ir a 12.9"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-bash-robusto-y-automatizacion" "Ir al apartado 12"
 ```
 
 <a id="12-1-estados-de-salida-yy-y-agrupacion"></a>
@@ -564,14 +529,17 @@ Cuando aparecen estructuras complejas, concurrencia, JSON avanzado, APIs grandes
 
 <a id="continuacion"></a>
 
+---
+
 ## ➡️ Continuación de la hoja
 
 ### [Linux (6) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6))
 
-La siguiente página comienza con:
-
 - **13. Herramientas de desarrollo en Linux**
-- [13.1. Paquetes de desarrollo y build-essential](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6)#13-1-paquetes-de-desarrollo-y-build-essential)
+
+### [Linux (7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7))
+
+- **14–15. Ejercicios y práctica integradora de Linux → Resumen, recursos previstos y conexiones**
 
 [⬆️ Volver al índice de esta página](#indice-linux-5)  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux)
+[🏠 Volver al índice principal de Linux](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#indice)

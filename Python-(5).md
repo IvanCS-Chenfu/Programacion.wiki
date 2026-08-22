@@ -2,18 +2,21 @@
 
 # Python (5)
 
-> Continuación de la hoja **Python**. Esta página contiene los apartados **9 a 9** del temario general.
+> Continuación de la hoja **Python**. Esta página reúne los apartados **9** del temario general.
 
 ## ⬅️ Páginas anteriores
 
 - [Volver a Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
-- [Volver a Python-(2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
-- [Volver a Python-(3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
-- [Volver a Python-(4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
+- [Volver a Python (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
+- [Volver a Python (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
+- [Volver a Python (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
-- [Ir a Python-(6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
+- [Ir a Python (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
+- [Ir a Python (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
+- [Ir a Python (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
+- [Ir a Python (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
 
 ---
 
@@ -21,7 +24,7 @@
 
 ## 📑 Índice de esta página
 
-9. **Iteración, generadores, decoradores y patrones Pythonic**
+9. [Iteración, generadores, decoradores y patrones Pythonic](#9-iteracion-generadores-decoradores-y-patrones-pythonic)
    - [9.1. Iterables, iteradores, iter() y next()](#9-1-iterables-iteradores-iter-y-next)
    - [9.2. Generadores y yield](#9-2-generadores-y-yield)
    - [9.3. yield from y composición de generadores](#9-3-yield-from-y-composicion-de-generadores)
@@ -42,7 +45,7 @@
 
 Python tiene protocolos que permiten construir código expresivo sin depender de jerarquías rígidas. Aquí se estudian iterables, iteradores, generadores, expresiones generadoras, decoradores y context managers propios. También se introducen EAFP/LBYL, introspección, descriptores y metaclases únicamente hasta el nivel necesario para reconocer cómo funciona el lenguaje y leer código avanzado.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [Iterator Types](https://docs.python.org/3.14/library/stdtypes.html#iterator-types)
 - [Functional Programming HOWTO](https://docs.python.org/3.14/howto/functional.html)
@@ -52,54 +55,34 @@ Python tiene protocolos que permiten construir código expresivo sin depender de
 
 > Estas fuentes sirven como referencia técnica del apartado. La explicación de la wiki se organiza pedagógicamente y no pretende copiar la estructura de la documentación oficial.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 9
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    P([Python])
-    S["9. Iteración, generadores, decoradores y<br/>patrones Pythonic"]
-    P --> S
-    S --> A1["9.1. Iterables, iteradores, iter() y<br/>next()"]
-    S --> A2["9.2. Generadores y yield"]
-    S --> A3["9.3. yield from y composición de<br/>generadores"]
-    S --> A4["9.4. Expresiones generadoras y<br/>evaluación perezosa"]
-    S --> A5["9.5. Decoradores de funciones"]
-    S --> A6["9.6. Decoradores parametrizados"]
-    S --> A7["9.7. Context managers propios y<br/>contextlib"]
-    S --> A8["9.8. EAFP, LBYL y tratamiento Pythonic<br/>de errores"]
-    S --> A9["9.9. Introspección: dir, getattr,<br/>hasattr y callable"]
-    S --> A10["9.10. Descriptores: introducción<br/>conceptual"]
-    S --> A11["9.11. Metaclases: qué son y cuándo<br/>aparecen"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class P root;
-    class S section;
-    class A1 item;
-    class A2 item;
-    class A3 item;
-    class A4 item;
-    class A5 item;
-    class A6 item;
-    class A7 item;
-    class A8 item;
-    class A9 item;
-    class A10 item;
-    class A11 item;
-    click P "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#inicio" "Ir a Python"
-    click S "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-iteracion-generadores-decoradores-y-patrones-pythonic" "Ir al apartado 9"
-    click A1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-1-iterables-iteradores-iter-y-next" "Ir a 9.1"
-    click A2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-2-generadores-y-yield" "Ir a 9.2"
-    click A3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-3-yield-from-y-composicion-de-generadores" "Ir a 9.3"
-    click A4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-4-expresiones-generadoras-y-evaluacion-perezosa" "Ir a 9.4"
-    click A5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-5-decoradores-de-funciones" "Ir a 9.5"
-    click A6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-6-decoradores-parametrizados" "Ir a 9.6"
-    click A7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-7-context-managers-propios-y-contextlib" "Ir a 9.7"
-    click A8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-8-eafp-lbyl-y-tratamiento-pythonic-de-errores" "Ir a 9.8"
-    click A9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-9-introspeccion-dir-getattr-hasattr-y-callable" "Ir a 9.9"
-    click A10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-10-descriptores-introduccion-conceptual" "Ir a 9.10"
-    click A11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-11-metaclases-que-son-y-cuando-aparecen" "Ir a 9.11"
+    SEC["9. Iteración, generadores, decoradores y patrones Pythonic"]
+    SEC --> A9_1["9.1. Iterables, iteradores, iter() y next()"]
+    click A9_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-1-iterables-iteradores-iter-y-next" "Ir a 9.1"
+    SEC --> A9_2["9.2. Generadores y yield"]
+    click A9_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-2-generadores-y-yield" "Ir a 9.2"
+    SEC --> A9_3["9.3. yield from y composición de generadores"]
+    click A9_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-3-yield-from-y-composicion-de-generadores" "Ir a 9.3"
+    SEC --> A9_4["9.4. Expresiones generadoras y evaluación perezosa"]
+    click A9_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-4-expresiones-generadoras-y-evaluacion-perezosa" "Ir a 9.4"
+    SEC --> A9_5["9.5. Decoradores de funciones"]
+    click A9_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-5-decoradores-de-funciones" "Ir a 9.5"
+    SEC --> A9_6["9.6. Decoradores parametrizados"]
+    click A9_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-6-decoradores-parametrizados" "Ir a 9.6"
+    SEC --> A9_7["9.7. Context managers propios y contextlib"]
+    click A9_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-7-context-managers-propios-y-contextlib" "Ir a 9.7"
+    SEC --> A9_8["9.8. EAFP, LBYL y tratamiento Pythonic de errores"]
+    click A9_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-8-eafp-lbyl-y-tratamiento-pythonic-de-errores" "Ir a 9.8"
+    SEC --> A9_9["9.9. Introspección: dir, getattr, hasattr y callable"]
+    click A9_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-9-introspeccion-dir-getattr-hasattr-y-callable" "Ir a 9.9"
+    SEC --> A9_10["9.10. Descriptores: introducción conceptual"]
+    click A9_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-10-descriptores-introduccion-conceptual" "Ir a 9.10"
+    SEC --> A9_11["9.11. Metaclases: qué son y cuándo aparecen"]
+    click A9_11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-11-metaclases-que-son-y-cuando-aparecen" "Ir a 9.11"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5)#9-iteracion-generadores-decoradores-y-patrones-pythonic" "Ir al apartado 9"
 ```
 
 ---
@@ -112,7 +95,7 @@ flowchart LR
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -203,7 +186,7 @@ Un iterable puede producir un iterador; un iterador mantiene estado de recorrido
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -294,7 +277,7 @@ Una función que contiene `yield` produce un generador que conserva su estado en
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -384,7 +367,7 @@ Crea tres generadores pequeños y un cuarto que los concatene con `yield from`.
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -475,7 +458,7 @@ Una expresión generadora se parece a una list comprehension, pero produce eleme
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -575,7 +558,7 @@ Un decorador transforma una función en el momento de definirla y permite añadi
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -679,7 +662,7 @@ Un decorador con parámetros añade una capa: una factoría recibe configuració
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -776,7 +759,7 @@ Un context manager propio puede implementarse mediante métodos especiales o con
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -869,7 +852,7 @@ Python usa con frecuencia EAFP: intentar la operación y manejar la excepción e
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -963,7 +946,7 @@ Python permite inspeccionar atributos y comportamiento en runtime, pero la intro
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1061,7 +1044,7 @@ Los descriptores explican internamente propiedades, métodos y varios mecanismos
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1149,15 +1132,25 @@ Una metaclase es la clase de una clase. La metaclase por defecto habitual es `ty
 
 <a id="continuacion"></a>
 
-## ➡️ Continuación de la hoja
-
-### [Python-(6) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
-
-La siguiente página continúa con **10. Typing, testing, calidad y herramientas de proyecto**.
-
-> **Siguiente lectura recomendada:** [10.1. Type hints y tipado estático gradual](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6)#10-1-type-hints-y-tipado-estatico-gradual)
-
 ---
 
+## ➡️ Continuación de la hoja
+
+### [Python (6) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
+
+- **10–11. Typing, testing, calidad y herramientas de proyecto → Programación asíncrona con async, await y asyncio**
+
+### [Python (7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
+
+- **12. NumPy: cálculo numérico y arrays multidimensionales**
+
+### [Python (8) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
+
+- **13. Matplotlib: visualización y representación de resultados**
+
+### [Python (9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
+
+- **14–15. Modelo de ejecución avanzado, memoria y rendimiento → Resumen, códigos y conexiones**
+
 [⬆️ Volver al índice de esta página](#indice-python-5)  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
+[🏠 Volver al índice principal de Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#indice)

@@ -2,16 +2,21 @@
 
 # Python (3)
 
-> Continuación de la hoja **Python**. Esta página contiene los apartados **6 a 7** del temario general.
+> Continuación de la hoja **Python**. Esta página reúne los apartados **6–7** del temario general.
 
 ## ⬅️ Páginas anteriores
 
 - [Volver a Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
-- [Volver a Python-(2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
+- [Volver a Python (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
-- [Ir a Python-(4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
+- [Ir a Python (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
+- [Ir a Python (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
+- [Ir a Python (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
+- [Ir a Python (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
+- [Ir a Python (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
+- [Ir a Python (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
 
 ---
 
@@ -19,7 +24,7 @@
 
 ## 📑 Índice de esta página
 
-6. **Módulos, paquetes y biblioteca estándar**
+6. [Módulos, paquetes y biblioteca estándar](#6-modulos-paquetes-y-biblioteca-estandar)
    - [6.1. Módulos, import y espacio de nombres](#6-1-modulos-import-y-espacio-de-nombres)
    - [6.2. __name__, ejecución directa y punto de entrada](#6-2-name-ejecucion-directa-y-punto-de-entrada)
    - [6.3. Paquetes, __init__.py e imports absolutos/relativos](#6-3-paquetes-init-py-e-imports-absolutos-relativos)
@@ -30,7 +35,7 @@
    - [6.8. random y generación pseudoaleatoria](#6-8-random-y-generacion-pseudoaleatoria)
    - [6.9. Expresiones regulares con re](#6-9-expresiones-regulares-con-re)
    - [6.10. itertools y functools](#6-10-itertools-y-functools)
-7. **Errores, excepciones, archivos y diagnóstico**
+7. [Errores, excepciones, archivos y diagnóstico](#7-errores-excepciones-archivos-y-diagnostico)
    - [7.1. Errores de sintaxis frente a excepciones](#7-1-errores-de-sintaxis-frente-a-excepciones)
    - [7.2. try, except, else y finally](#7-2-try-except-else-y-finally)
    - [7.3. raise, excepciones propias y encadenamiento](#7-3-raise-excepciones-propias-y-encadenamiento)
@@ -48,7 +53,7 @@
 
 Cuando un programa crece deja de ser razonable mantener todo en un archivo. Python organiza código mediante **módulos** y **paquetes**, mientras que la biblioteca estándar aporta soluciones maduras para rutas, sistema operativo, fechas, formatos de datos, expresiones regulares, iteración y muchas tareas cotidianas. El objetivo no es memorizar toda la biblioteca estándar, sino aprender a descubrir y elegir herramientas antes de reinventarlas.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [Modules](https://docs.python.org/3.14/tutorial/modules.html)
 - [The Python Standard Library](https://docs.python.org/3.14/library/)
@@ -57,51 +62,32 @@ Cuando un programa crece deja de ser razonable mantener todo en un archivo. Pyth
 
 > Estas fuentes sirven como referencia técnica del apartado. La explicación de la wiki se organiza pedagógicamente y no pretende copiar la estructura de la documentación oficial.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 6
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    P([Python])
-    S["6. Módulos, paquetes y biblioteca estándar"]
-    P --> S
-    S --> A1["6.1. Módulos, import y espacio de<br/>nombres"]
-    S --> A2["6.2. __name__, ejecución directa y<br/>punto de entrada"]
-    S --> A3["6.3. Paquetes, __init__.py e imports<br/>absolutos/relativos"]
-    S --> A4["6.4. pathlib, os, shutil y tempfile"]
-    S --> A5["6.5. JSON y CSV"]
-    S --> A6["6.6. datetime, time y zonas horarias"]
-    S --> A7["6.7. math, statistics, decimal y<br/>fractions"]
-    S --> A8["6.8. random y generación<br/>pseudoaleatoria"]
-    S --> A9["6.9. Expresiones regulares con re"]
-    S --> A10["6.10. itertools y functools"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class P root;
-    class S section;
-    class A1 item;
-    class A2 item;
-    class A3 item;
-    class A4 item;
-    class A5 item;
-    class A6 item;
-    class A7 item;
-    class A8 item;
-    class A9 item;
-    class A10 item;
-    click P "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#inicio" "Ir a Python"
-    click S "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-modulos-paquetes-y-biblioteca-estandar" "Ir al apartado 6"
-    click A1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-1-modulos-import-y-espacio-de-nombres" "Ir a 6.1"
-    click A2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-2-name-ejecucion-directa-y-punto-de-entrada" "Ir a 6.2"
-    click A3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-3-paquetes-init-py-e-imports-absolutos-relativos" "Ir a 6.3"
-    click A4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-4-pathlib-os-shutil-y-tempfile" "Ir a 6.4"
-    click A5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-5-json-y-csv" "Ir a 6.5"
-    click A6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-6-datetime-time-y-zonas-horarias" "Ir a 6.6"
-    click A7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-7-math-statistics-decimal-y-fractions" "Ir a 6.7"
-    click A8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-8-random-y-generacion-pseudoaleatoria" "Ir a 6.8"
-    click A9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-9-expresiones-regulares-con-re" "Ir a 6.9"
-    click A10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-10-itertools-y-functools" "Ir a 6.10"
+    SEC["6. Módulos, paquetes y biblioteca estándar"]
+    SEC --> A6_1["6.1. Módulos, import y espacio de nombres"]
+    click A6_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-1-modulos-import-y-espacio-de-nombres" "Ir a 6.1"
+    SEC --> A6_2["6.2. __name__, ejecución directa y punto de entrada"]
+    click A6_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-2-name-ejecucion-directa-y-punto-de-entrada" "Ir a 6.2"
+    SEC --> A6_3["6.3. Paquetes, __init__.py e imports absolutos/relativos"]
+    click A6_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-3-paquetes-init-py-e-imports-absolutos-relativos" "Ir a 6.3"
+    SEC --> A6_4["6.4. pathlib, os, shutil y tempfile"]
+    click A6_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-4-pathlib-os-shutil-y-tempfile" "Ir a 6.4"
+    SEC --> A6_5["6.5. JSON y CSV"]
+    click A6_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-5-json-y-csv" "Ir a 6.5"
+    SEC --> A6_6["6.6. datetime, time y zonas horarias"]
+    click A6_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-6-datetime-time-y-zonas-horarias" "Ir a 6.6"
+    SEC --> A6_7["6.7. math, statistics, decimal y fractions"]
+    click A6_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-7-math-statistics-decimal-y-fractions" "Ir a 6.7"
+    SEC --> A6_8["6.8. random y generación pseudoaleatoria"]
+    click A6_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-8-random-y-generacion-pseudoaleatoria" "Ir a 6.8"
+    SEC --> A6_9["6.9. Expresiones regulares con re"]
+    click A6_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-9-expresiones-regulares-con-re" "Ir a 6.9"
+    SEC --> A6_10["6.10. itertools y functools"]
+    click A6_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-10-itertools-y-functools" "Ir a 6.10"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-modulos-paquetes-y-biblioteca-estandar" "Ir al apartado 6"
 ```
 
 ---
@@ -114,7 +100,7 @@ flowchart LR
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -207,7 +193,7 @@ Cada archivo `.py` puede actuar como módulo y posee su propio espacio de nombre
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -297,7 +283,7 @@ Un módulo puede distinguir si se ejecuta directamente o si ha sido importado. C
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -391,7 +377,7 @@ Un paquete agrupa módulos bajo un espacio de nombres común. Conviene poder exp
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -485,7 +471,7 @@ Las rutas se manipulan preferentemente como objetos `Path`, dejando `os` para op
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -577,7 +563,7 @@ JSON sirve para datos estructurados simples; CSV para tablas planas. Ambos requi
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -671,7 +657,7 @@ El tiempo necesita distinguir fecha/hora civil, duración y reloj monotónico. C
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -765,7 +751,7 @@ La biblioteca estándar incluye cálculo elemental, estadísticas básicas y rep
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -856,7 +842,7 @@ Genera 100 muestras reproducibles y calcula su media; después cambia la semilla
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -947,7 +933,7 @@ Las expresiones regulares describen patrones de texto y son útiles para validac
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1038,7 +1024,7 @@ Estas bibliotecas aportan combinadores de iteración y herramientas funcionales 
 
 Los programas reales fallan: datos inválidos, archivos inexistentes, errores de red o estados no previstos. Python utiliza excepciones para separar el flujo normal de los casos excepcionales. Este bloque enseña a capturar solo lo que se puede gestionar, a liberar recursos con `with`, a trabajar con archivos de texto/binarios y a registrar información útil para diagnosticar problemas.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [Errors and Exceptions](https://docs.python.org/3.14/tutorial/errors.html)
 - [Built-in Exceptions](https://docs.python.org/3.14/library/exceptions.html)
@@ -1048,45 +1034,28 @@ Los programas reales fallan: datos inválidos, archivos inexistentes, errores de
 
 > Estas fuentes sirven como referencia técnica del apartado. La explicación de la wiki se organiza pedagógicamente y no pretende copiar la estructura de la documentación oficial.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 7
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    P([Python])
-    S["7. Errores, excepciones, archivos y<br/>diagnóstico"]
-    P --> S
-    S --> A1["7.1. Errores de sintaxis frente a<br/>excepciones"]
-    S --> A2["7.2. try, except, else y finally"]
-    S --> A3["7.3. raise, excepciones propias y<br/>encadenamiento"]
-    S --> A4["7.4. Context managers y sentencia with"]
-    S --> A5["7.5. Archivos de texto, binarios y<br/>codificación"]
-    S --> A6["7.6. Logging: niveles, mensajes y<br/>contexto"]
-    S --> A7["7.7. Depuración con breakpoint() y pdb"]
-    S --> A8["7.8. Interfaces de línea de comandos<br/>con argparse"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class P root;
-    class S section;
-    class A1 item;
-    class A2 item;
-    class A3 item;
-    class A4 item;
-    class A5 item;
-    class A6 item;
-    class A7 item;
-    class A8 item;
-    click P "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#inicio" "Ir a Python"
-    click S "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-errores-excepciones-archivos-y-diagnostico" "Ir al apartado 7"
-    click A1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-1-errores-de-sintaxis-frente-a-excepciones" "Ir a 7.1"
-    click A2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-2-try-except-else-y-finally" "Ir a 7.2"
-    click A3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-3-raise-excepciones-propias-y-encadenamiento" "Ir a 7.3"
-    click A4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-4-context-managers-y-sentencia-with" "Ir a 7.4"
-    click A5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-5-archivos-de-texto-binarios-y-codificacion" "Ir a 7.5"
-    click A6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-6-logging-niveles-mensajes-y-contexto" "Ir a 7.6"
-    click A7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-7-depuracion-con-breakpoint-y-pdb" "Ir a 7.7"
-    click A8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-8-interfaces-de-linea-de-comandos-con-argparse" "Ir a 7.8"
+    SEC["7. Errores, excepciones, archivos y diagnóstico"]
+    SEC --> A7_1["7.1. Errores de sintaxis frente a excepciones"]
+    click A7_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-1-errores-de-sintaxis-frente-a-excepciones" "Ir a 7.1"
+    SEC --> A7_2["7.2. try, except, else y finally"]
+    click A7_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-2-try-except-else-y-finally" "Ir a 7.2"
+    SEC --> A7_3["7.3. raise, excepciones propias y encadenamiento"]
+    click A7_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-3-raise-excepciones-propias-y-encadenamiento" "Ir a 7.3"
+    SEC --> A7_4["7.4. Context managers y sentencia with"]
+    click A7_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-4-context-managers-y-sentencia-with" "Ir a 7.4"
+    SEC --> A7_5["7.5. Archivos de texto, binarios y codificación"]
+    click A7_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-5-archivos-de-texto-binarios-y-codificacion" "Ir a 7.5"
+    SEC --> A7_6["7.6. Logging: niveles, mensajes y contexto"]
+    click A7_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-6-logging-niveles-mensajes-y-contexto" "Ir a 7.6"
+    SEC --> A7_7["7.7. Depuración con breakpoint() y pdb"]
+    click A7_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-7-depuracion-con-breakpoint-y-pdb" "Ir a 7.7"
+    SEC --> A7_8["7.8. Interfaces de línea de comandos con argparse"]
+    click A7_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-8-interfaces-de-linea-de-comandos-con-argparse" "Ir a 7.8"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#7-errores-excepciones-archivos-y-diagnostico" "Ir al apartado 7"
 ```
 
 ---
@@ -1099,7 +1068,7 @@ flowchart LR
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1190,7 +1159,7 @@ Un SyntaxError impide analizar el programa; una excepción aparece durante la ej
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1286,7 +1255,7 @@ Cada parte del bloque tiene un propósito: capturar, continuar tras éxito y gar
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1383,7 +1352,7 @@ Una excepción propia comunica un fallo del dominio mejor que un mensaje genéri
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1482,7 +1451,7 @@ Escribe un archivo dentro de `with`, provoca una excepción antes de terminar y 
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1577,7 +1546,7 @@ Abrir un archivo exige decidir modo, texto/binario y codificación. Conviene pod
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1672,7 +1641,7 @@ Sustituye varios `print` de diagnóstico por un logger y prueba dos niveles de c
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1762,7 +1731,7 @@ Un depurador permite detener la ejecución e inspeccionar el estado real del pro
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1848,15 +1817,33 @@ Diseña una CLI con archivo de entrada, opción `--salida` y un umbral numérico
 
 <a id="continuacion"></a>
 
-## ➡️ Continuación de la hoja
-
-### [Python-(4) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
-
-La siguiente página continúa con **8. Programación orientada a objetos en Python**.
-
-> **Siguiente lectura recomendada:** [8.1. Clases, instancias, self y __init__](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4)#8-1-clases-instancias-self-y-init)
-
 ---
 
+## ➡️ Continuación de la hoja
+
+### [Python (4) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
+
+- **8. Programación orientada a objetos en Python**
+
+### [Python (5) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
+
+- **9. Iteración, generadores, decoradores y patrones Pythonic**
+
+### [Python (6) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
+
+- **10–11. Typing, testing, calidad y herramientas de proyecto → Programación asíncrona con async, await y asyncio**
+
+### [Python (7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
+
+- **12. NumPy: cálculo numérico y arrays multidimensionales**
+
+### [Python (8) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
+
+- **13. Matplotlib: visualización y representación de resultados**
+
+### [Python (9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
+
+- **14–15. Modelo de ejecución avanzado, memoria y rendimiento → Resumen, códigos y conexiones**
+
 [⬆️ Volver al índice de esta página](#indice-python-3)  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
+[🏠 Volver al índice principal de Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#indice)

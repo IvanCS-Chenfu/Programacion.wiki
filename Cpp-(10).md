@@ -2,22 +2,29 @@
 
 # C++ (10)
 
-> Continuación de la hoja **C++**. Esta página contiene los apartados **18 a 18**.
+> Continuación de la hoja **C++**. Esta página reúne los apartados **18** del temario general.
 
 ## ⬅️ Páginas anteriores
 
-- [Volver a la página 1 de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++ (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2))
+- [Volver a C++ (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3))
+- [Volver a C++ (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4))
+- [Volver a C++ (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5))
+- [Volver a C++ (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6))
+- [Volver a C++ (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))
+- [Volver a C++ (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
 - [Volver a C++ (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
 
 ---
 
-<a id="indice-pagina-10"></a>
+<a id="indice-cpp-10"></a>
 
 ## 📑 Índice de esta página
 
-18. **[Proyecto integrador, mapa de códigos y conexiones](#18-proyecto-integrador-mapa-de-codigos-y-conexiones)**
-   - [18.1. Proyecto final: simulador de robot 2D en C++ puro](#18-1-proyecto-final-simulador-de-robot-2d-en-cpp-puro)
-   - [18.2. Arquitectura del proyecto final](#18-2-arquitectura-del-proyecto-final)
+18. [Síntesis, práctica integradora y conexiones](#18-sintesis-practica-integradora-y-conexiones)
+   - [18.1. Práctica integradora propuesta: simulador de robot 2D en C++ puro](#18-1-practica-integradora-propuesta-simulador-de-robot-2d-en-cpp-puro)
+   - [18.2. Arquitectura de la práctica integradora](#18-2-arquitectura-de-la-practica-integradora)
    - [18.3. Modelo cinemático mínimo como caso de uso](#18-3-modelo-cinematico-minimo-como-caso-de-uso)
    - [18.4. Mapa de códigos previstos](#18-4-mapa-de-codigos-previstos)
    - [18.5. Mapa de imágenes y vídeos](#18-5-mapa-de-imagenes-y-videos)
@@ -25,66 +32,64 @@
 
 ---
 
-<a id="18-proyecto-integrador-mapa-de-codigos-y-conexiones"></a>
+<a id="18-sintesis-practica-integradora-y-conexiones"></a>
 
-# 18. Proyecto integrador, mapa de códigos y conexiones
+# 18. Síntesis, práctica integradora y conexiones
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
-- [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Proyecto integrador, mapa de códigos y conexiones**.
+
+- [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Síntesis, práctica integradora y conexiones**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
 - [WG21 — Comité de estandarización de C++](https://www.open-std.org/jtc1/sc22/wg21/) — Portal del comité de estandarización; útil para entender la evolución del lenguaje y localizar documentos normativos y propuestas.
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
-- [Repositorio Programacion](https://github.com/IvanCS-Chenfu/Programacion) — Fuente complementaria para ampliar y contrastar los conceptos del apartado **Proyecto integrador, mapa de códigos y conexiones**.
-- [Wiki de Grafos](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Grafos) — Hoja relacionada que sirve además como referencia de estructura documental y conecta C++ con implementaciones algorítmicas.
-- [Repositorio ROS2](https://github.com/IvanCS-Chenfu/ROS2) — Fuente complementaria para ampliar y contrastar los conceptos del apartado **Proyecto integrador, mapa de códigos y conexiones**.
-- [Repositorio OpenCV](https://github.com/IvanCS-Chenfu/OpenCV) — Fuente complementaria para ampliar y contrastar los conceptos del apartado **Proyecto integrador, mapa de códigos y conexiones**.
+- [Repositorio Programacion](https://github.com/IvanCS-Chenfu/Programacion) — Fuente complementaria para ampliar y contrastar los conceptos del apartado **Síntesis, práctica integradora y conexiones**.
 
-La hoja termina reuniendo los conceptos en un proyecto exclusivamente C++ y dejando un mapa claro de recursos. No utiliza ROS 2 ni OpenCV; esas wikis consumirán esta base cuando necesiten programación C++.
-
+La hoja termina reuniendo los conceptos en un práctica integradora exclusivamente en C++ y dejando un mapa claro de recursos. No utiliza ROS 2 ni OpenCV; esas wikis consumirán esta base cuando necesiten programación C++.
 Este bloque agrupa los conceptos **18.1–18.6**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 18
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["18. Proyecto integrador, mapa de códigos y conexiones"]
-    MAIN --> T1["18.1. Proyecto final: simulador de robot 2D en C++ puro"]
-    MAIN --> T2["18.2. Arquitectura del proyecto final"]
-    MAIN --> T3["18.3. Modelo cinemático mínimo como caso de uso"]
-    MAIN --> T4["18.4. Mapa de códigos previstos"]
-    MAIN --> T5["18.5. Mapa de imágenes y vídeos"]
-    MAIN --> T6["18.6. Conexiones con otras wikis y siguientes lecturas"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-proyecto-integrador-mapa-de-codigos-y-conexiones" "Ir al apartado 18"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-1-proyecto-final-simulador-de-robot-2d-en-cpp-puro" "Ir a 18.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-arquitectura-del-proyecto-final" "Ir a 18.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-3-modelo-cinematico-minimo-como-caso-de-uso" "Ir a 18.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-4-mapa-de-codigos-previstos" "Ir a 18.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-5-mapa-de-imagenes-y-videos" "Ir a 18.5"
-    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-6-conexiones-con-otras-wikis-y-siguientes-lecturas" "Ir a 18.6"
+    SEC["18. Síntesis, práctica integradora y conexiones"]
+    SEC --> A18_1["18.1. Práctica integradora propuesta: simulador de robot 2D en C++ puro"]
+    click A18_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-1-practica-integradora-propuesta-simulador-de-robot-2d-en-cpp-puro" "Ir a 18.1"
+    SEC --> A18_2["18.2. Arquitectura de la práctica integradora"]
+    click A18_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-arquitectura-de-la-practica-integradora" "Ir a 18.2"
+    SEC --> A18_3["18.3. Modelo cinemático mínimo como caso de uso"]
+    click A18_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-3-modelo-cinematico-minimo-como-caso-de-uso" "Ir a 18.3"
+    SEC --> A18_4["18.4. Mapa de códigos previstos"]
+    click A18_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-4-mapa-de-codigos-previstos" "Ir a 18.4"
+    SEC --> A18_5["18.5. Mapa de imágenes y vídeos"]
+    click A18_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-5-mapa-de-imagenes-y-videos" "Ir a 18.5"
+    SEC --> A18_6["18.6. Conexiones con otras wikis y siguientes lecturas"]
+    click A18_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-6-conexiones-con-otras-wikis-y-siguientes-lecturas" "Ir a 18.6"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-sintesis-practica-integradora-y-conexiones" "Ir al apartado 18"
 ```
 
-<a id="18-1-proyecto-final-simulador-de-robot-2d-en-cpp-puro"></a>
+### 📎 Recursos complementarios
 
-## 18.1. Proyecto final: simulador de robot 2D en C++ puro
+- [Wiki de Grafos](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Grafos) — Hoja relacionada que sirve además como referencia de estructura documental y conecta C++ con implementaciones algorítmicas.
+- [Repositorio ROS2](https://github.com/IvanCS-Chenfu/ROS2) — Fuente complementaria para ampliar y contrastar los conceptos del apartado **Síntesis, práctica integradora y conexiones**.
+- [Repositorio OpenCV](https://github.com/IvanCS-Chenfu/OpenCV) — Fuente complementaria para ampliar y contrastar los conceptos del apartado **Síntesis, práctica integradora y conexiones**.
+
+
+<a id="18-1-practica-integradora-propuesta-simulador-de-robot-2d-en-cpp-puro"></a>
+
+## 18.1. Práctica integradora propuesta: simulador de robot 2D en C++ puro
 
 > **Nivel orientativo:** 🟢 → 🔴 Integrador
 
-El proyecto integra tipos, clases, STL, RAII, CMake y testing sin depender de ROS 2. El robot mantiene pose (x,y,theta), recibe comandos (v,omega) y actualiza su estado por pasos de tiempo.
+La práctica integra tipos, clases, STL, RAII, CMake y testing sin depender de ROS 2. El robot mantiene pose (x,y,theta), recibe comandos (v,omega) y actualiza su estado por pasos de tiempo.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    N18_1["18.1. Proyecto final: simulador de robot 2D en C++ puro"]
+    N18_1["18.1. Práctica integradora propuesta: simulador de robot 2D en C++ puro"]
     N18_1 --> N18_1_1["18.1.1. Idea intuitiva y objetivo"]
     N18_1_1 --> N18_1_2["18.1.2. Conceptos fundamentales"]
     N18_1_2 --> N18_1_3["18.1.3. Cómo interpretar este concepto en C++"]
@@ -98,7 +103,7 @@ flowchart LR
     N18_1_10 --> N18_1_11["18.1.11. Conexiones con otros apartados"]
     N18_1_11 --> N18_1_12["18.1.12. Posibles relaciones con otras disciplinas"]
     N18_1_12 --> N18_1_13["18.1.13. Siguiente lectura recomendada"]
-    click N18_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-1-proyecto-final-simulador-de-robot-2d-en-cpp-puro"
+    click N18_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-1-practica-integradora-propuesta-simulador-de-robot-2d-en-cpp-puro"
     click N18_1_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-1-1-idea-intuitiva-y-objetivo"
     click N18_1_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-1-2-conceptos-fundamentales"
     click N18_1_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-1-3-como-interpretar-este-concepto-en-cpp"
@@ -118,7 +123,7 @@ flowchart LR
 
 ### 18.1.1. Idea intuitiva y objetivo
 
-El proyecto integra tipos, clases, STL, RAII, CMake y testing sin depender de ROS 2. El robot mantiene pose (x,y,theta), recibe comandos (v,omega) y actualiza su estado por pasos de tiempo.
+La práctica integra tipos, clases, STL, RAII, CMake y testing sin depender de ROS 2. El robot mantiene pose (x,y,theta), recibe comandos (v,omega) y actualiza su estado por pasos de tiempo.
 
 La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
 
@@ -160,9 +165,8 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 18.1.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/18_proyecto_integrador_mapa_de_codigos_y_conexiones/01_proyecto_final_simulador_de_robot_2d_en_cpp_puro.cpp`
-
-El código completo deberá aislar **Proyecto final: simulador de robot 2D en C++ puro** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
+El código completo deberá aislar **Práctica integradora propuesta: simulador de robot 2D en C++ puro** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
 
@@ -172,8 +176,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Animación futura de trayectoria 2D generada por el programa o por una utilidad separada.
 
-**Ruta prevista:** `C++/assets/18_proyecto_integrador_mapa_de_codigos_y_conexiones/01_proyecto_final_simulador_de_robot_2d_en_cpp_puro.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="18-1-7-video-previsto"></a>
@@ -182,8 +185,7 @@ La imagen deberá mostrar el estado, flujo o relación entre elementos que no re
 
 Vídeo principal de cierre: compilar, ejecutar distintos comandos y visualizar trayectoria.
 
-**Ruta prevista:** `C++/assets/18_proyecto_integrador_mapa_de_codigos_y_conexiones/01_proyecto_final_simulador_de_robot_2d_en_cpp_puro.mp4`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El vídeo será corto y demostrativo: deberá mostrar la ejecución o evolución temporal que una captura estática no puede representar adecuadamente.
 
 <a id="18-1-8-buenas-practicas"></a>
@@ -204,8 +206,8 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ### 18.1.10. Mini resumen
 
-- **Qué es:** Proyecto final: simulador de robot 2D en C++ puro.
-- **Idea central:** El proyecto integra tipos, clases, STL, RAII, CMake y testing sin depender de ROS 2.
+- **Qué es:** Práctica integradora propuesta: simulador de robot 2D en C++ puro.
+- **Idea central:** La práctica integra tipos, clases, STL, RAII, CMake y testing sin depender de ROS 2.
 - **Recordatorio:** Pose2D.
 - **Recordatorio:** Command.
 - **Recordatorio:** RobotModel.
@@ -217,7 +219,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 | Apartado | Relación |
 |---|---|
-| [18.2. Arquitectura del proyecto final](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-arquitectura-del-proyecto-final) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
+| [18.2. Arquitectura de la práctica integradora](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-arquitectura-de-la-practica-integradora) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
 | [14.1. Opciones de compilación útiles](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-1-opciones-de-compilacion-utiles) | Conecta este concepto con **Compiladores, CMake y estructura de proyectos**, donde la misma base se utiliza desde otra perspectiva. |
 
 <a id="18-1-12-posibles-relaciones-con-otras-disciplinas"></a>
@@ -236,24 +238,24 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ### 18.1.13. Siguiente lectura recomendada
 
-**Siguiente lectura recomendada:** [18.2. Arquitectura del proyecto final](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-arquitectura-del-proyecto-final)
+**Siguiente lectura recomendada:** [18.2. Arquitectura de la práctica integradora](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-arquitectura-de-la-practica-integradora)
 
 ---
 
-<a id="18-2-arquitectura-del-proyecto-final"></a>
+<a id="18-2-arquitectura-de-la-practica-integradora"></a>
 
-## 18.2. Arquitectura del proyecto final
+## 18.2. Arquitectura de la práctica integradora
 
 > **Nivel orientativo:** 🟢 → 🔴 Integrador
 
 El ejecutable se divide en biblioteca de dominio, aplicación y tests. La física simplificada permanece aislada de entrada/salida para poder verificarla de forma determinista.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    N18_2["18.2. Arquitectura del proyecto final"]
+    N18_2["18.2. Arquitectura de la práctica integradora"]
     N18_2 --> N18_2_1["18.2.1. Idea intuitiva y objetivo"]
     N18_2_1 --> N18_2_2["18.2.2. Conceptos fundamentales"]
     N18_2_2 --> N18_2_3["18.2.3. Cómo interpretar este concepto en C++"]
@@ -265,7 +267,7 @@ flowchart LR
     N18_2_8 --> N18_2_9["18.2.9. Conexiones con otros apartados"]
     N18_2_9 --> N18_2_10["18.2.10. Posibles relaciones con otras disciplinas"]
     N18_2_10 --> N18_2_11["18.2.11. Siguiente lectura recomendada"]
-    click N18_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-arquitectura-del-proyecto-final"
+    click N18_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-arquitectura-de-la-practica-integradora"
     click N18_2_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-1-idea-intuitiva-y-objetivo"
     click N18_2_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-2-conceptos-fundamentales"
     click N18_2_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-3-como-interpretar-este-concepto-en-cpp"
@@ -313,9 +315,8 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 18.2.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/18_proyecto_integrador_mapa_de_codigos_y_conexiones/02_arquitectura_del_proyecto_final.cpp`
-
-El código completo deberá aislar **Arquitectura del proyecto final** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
+El código completo deberá aislar **Arquitectura de la práctica integradora** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
 
@@ -323,10 +324,9 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 ### 18.2.5. Imágenes y resultado visual previstos
 
-Mermaid de targets y clases del proyecto.
+Mermaid de targets y clases dla práctica.
 
-**Ruta prevista:** `C++/assets/18_proyecto_integrador_mapa_de_codigos_y_conexiones/02_arquitectura_del_proyecto_final.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="18-2-6-buenas-practicas"></a>
@@ -347,7 +347,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ### 18.2.8. Mini resumen
 
-- **Qué es:** Arquitectura del proyecto final.
+- **Qué es:** Arquitectura de la práctica integradora.
 - **Idea central:** El ejecutable se divide en biblioteca de dominio, aplicación y tests.
 - **Recordatorio:** robot_core library.
 - **Recordatorio:** app executable.
@@ -360,7 +360,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 | Apartado | Relación |
 |---|---|
-| [18.1. Proyecto final: simulador de robot 2D en C++ puro](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-1-proyecto-final-simulador-de-robot-2d-en-cpp-puro) | Es el concepto anterior y aporta el contexto inmediato para **Arquitectura del proyecto final**. |
+| [18.1. Práctica integradora propuesta: simulador de robot 2D en C++ puro](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-1-practica-integradora-propuesta-simulador-de-robot-2d-en-cpp-puro) | Es el concepto anterior y aporta el contexto inmediato para **Arquitectura de la práctica integradora**. |
 | [18.3. Modelo cinemático mínimo como caso de uso](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-3-modelo-cinematico-minimo-como-caso-de-uso) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
 | [14.1. Opciones de compilación útiles](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-1-opciones-de-compilacion-utiles) | Conecta este concepto con **Compiladores, CMake y estructura de proyectos**, donde la misma base se utiliza desde otra perspectiva. |
 
@@ -468,8 +468,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 18.3.6. Código ejemplo previsto
 
-**Ruta prevista:** `C++/18_proyecto_integrador_mapa_de_codigos_y_conexiones/03_modelo_cinematico_minimo_como_caso_de_uso.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Modelo cinemático mínimo como caso de uso** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -503,7 +502,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 | Apartado | Relación |
 |---|---|
-| [18.2. Arquitectura del proyecto final](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-arquitectura-del-proyecto-final) | Es el concepto anterior y aporta el contexto inmediato para **Modelo cinemático mínimo como caso de uso**. |
+| [18.2. Arquitectura de la práctica integradora](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-2-arquitectura-de-la-practica-integradora) | Es el concepto anterior y aporta el contexto inmediato para **Modelo cinemático mínimo como caso de uso**. |
 | [18.4. Mapa de códigos previstos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10)#18-4-mapa-de-codigos-previstos) | Continúa la progresión del apartado y reutiliza las ideas introducidas aquí. |
 | [14.1. Opciones de compilación útiles](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-1-opciones-de-compilacion-utiles) | Conecta este concepto con **Compiladores, CMake y estructura de proyectos**, donde la misma base se utiliza desde otra perspectiva. |
 
@@ -533,9 +532,9 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 > **Nivel orientativo:** 🟢 → 🔴 Integrador
 
-Cada subapartado importante de esta wiki tiene una ruta de código prevista bajo C++/NN_nombre/. Cuando se creen los códigos, esta sección se convertirá en una tabla de enlaces reales y verificables.
+Los códigos se incorporarán progresivamente cuando existan archivos reales en el repositorio. Esta sección se convertirá entonces en una tabla de enlaces verificados, sin fijar rutas por adelantado.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -568,7 +567,7 @@ flowchart LR
 
 ### 18.4.1. Idea intuitiva y objetivo
 
-Cada subapartado importante de esta wiki tiene una ruta de código prevista bajo C++/NN_nombre/. Cuando se creen los códigos, esta sección se convertirá en una tabla de enlaces reales y verificables.
+Los códigos se incorporarán progresivamente cuando existan archivos reales en el repositorio. Esta sección se convertirá entonces en una tabla de enlaces verificados, sin fijar rutas por adelantado.
 
 La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
 
@@ -597,8 +596,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 18.4.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/18_proyecto_integrador_mapa_de_codigos_y_conexiones/04_mapa_de_codigos_previstos.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Mapa de códigos previstos** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -622,7 +620,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 ### 18.4.7. Mini resumen
 
 - **Qué es:** Mapa de códigos previstos.
-- **Idea central:** Cada subapartado importante de esta wiki tiene una ruta de código prevista bajo C++/NN_nombre/.
+- **Idea central:** Los códigos se enlazarán únicamente cuando existan archivos reales en el repositorio.
 - **Recordatorio:** numeración por apartado.
 - **Recordatorio:** cpp/hpp/CMakeLists según necesidad.
 - **Recordatorio:** assets con numeración equivalente.
@@ -664,9 +662,9 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 > **Nivel orientativo:** 🟢 → 🔴 Integrador
 
-Los recursos multimedia se producirán cuando exista el código que deben demostrar. No se fuerza un vídeo en conceptos estáticos; se priorizan punteros/memoria, compilación, move, ranges, sanitizers, CMake y proyecto final.
+Los recursos multimedia se producirán cuando exista el código que deben demostrar. No se fuerza un vídeo en conceptos estáticos; se priorizan punteros/memoria, compilación, move, ranges, sanitizers, CMake y práctica integradora.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -699,7 +697,7 @@ flowchart LR
 
 ### 18.5.1. Idea intuitiva y objetivo
 
-Los recursos multimedia se producirán cuando exista el código que deben demostrar. No se fuerza un vídeo en conceptos estáticos; se priorizan punteros/memoria, compilación, move, ranges, sanitizers, CMake y proyecto final.
+Los recursos multimedia se producirán cuando exista el código que deben demostrar. No se fuerza un vídeo en conceptos estáticos; se priorizan punteros/memoria, compilación, move, ranges, sanitizers, CMake y práctica integradora.
 
 La meta es poder reconocer el concepto en código real y explicar qué problema resuelve antes de memorizar la sintaxis.
 
@@ -728,8 +726,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 18.5.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/18_proyecto_integrador_mapa_de_codigos_y_conexiones/05_mapa_de_imagenes_y_videos.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Mapa de imágenes y vídeos** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -797,7 +794,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 C++ actúa como base transversal. ROS 2 puede enlazar a clases, lambdas, smart pointers y CMake; OpenCV a objetos, contenedores y CMake; Métodos Matemáticos a Eigen y tipos numéricos; concurrencia tendrá su propio repositorio.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -863,8 +860,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 18.6.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/18_proyecto_integrador_mapa_de_codigos_y_conexiones/06_conexiones_con_otras_wikis_y_siguientes_lecturas.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Conexiones con otras wikis y siguientes lecturas** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -875,8 +871,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Grafo final de wikis con C++ como nodo de programación base.
 
-**Ruta prevista:** `C++/assets/18_proyecto_integrador_mapa_de_codigos_y_conexiones/06_conexiones_con_otras_wikis_y_siguientes_lecturas.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="18-6-6-buenas-practicas"></a>
@@ -931,29 +926,17 @@ Este subapartado cierra el temario principal de la hoja.
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 18
+## 📝 Mini resumen del apartado 18
 
-- [ ] Puedo explicar **18.1. Proyecto final: simulador de robot 2D en C++ puro** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **18.2. Arquitectura del proyecto final** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **18.3. Modelo cinemático mínimo como caso de uso** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **18.4. Mapa de códigos previstos** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **18.5. Mapa de imágenes y vídeos** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **18.6. Conexiones con otras wikis y siguientes lecturas** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **18.1. Práctica integradora propuesta: simulador de robot 2D en C++ puro** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **18.2. Arquitectura de la práctica integradora** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **18.3. Modelo cinemático mínimo como caso de uso** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **18.4. Mapa de códigos previstos** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **18.5. Mapa de imágenes y vídeos** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **18.6. Conexiones con otras wikis y siguientes lecturas** y reconocer un ejemplo correcto de uso.
 
-[⬆️ Volver al mapa del apartado](#18-proyecto-integrador-mapa-de-codigos-y-conexiones)
+[⬆️ Volver al mapa del apartado](#18-sintesis-practica-integradora-y-conexiones)
 ---
 
-## ⬅️ Volver a las páginas anteriores
-
-- [Volver a C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
-- [Volver a C++ (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2))
-- [Volver a C++ (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3))
-- [Volver a C++ (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4))
-- [Volver a C++ (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5))
-- [Volver a C++ (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6))
-- [Volver a C++ (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))
-- [Volver a C++ (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
-- [Volver a C++ (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
-
-[⬆️ Volver al índice de esta página](#indice-pagina-10)  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+[⬆️ Volver al índice de esta página](#indice-cpp-10)  
+[🏠 Volver al índice principal de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#indice)

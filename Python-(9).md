@@ -2,18 +2,18 @@
 
 # Python (9)
 
-> Continuación de la hoja **Python**. Esta página contiene los apartados **14 a 15** del temario general.
+> Continuación de la hoja **Python**. Esta página reúne los apartados **14–15** del temario general.
 
 ## ⬅️ Páginas anteriores
 
 - [Volver a Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
-- [Volver a Python-(2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
-- [Volver a Python-(3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
-- [Volver a Python-(4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
-- [Volver a Python-(5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
-- [Volver a Python-(6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
-- [Volver a Python-(7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
-- [Volver a Python-(8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
+- [Volver a Python (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
+- [Volver a Python (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
+- [Volver a Python (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
+- [Volver a Python (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
+- [Volver a Python (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
+- [Volver a Python (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
+- [Volver a Python (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
 
 ---
 
@@ -21,7 +21,7 @@
 
 ## 📑 Índice de esta página
 
-14. **Modelo de ejecución avanzado, memoria y rendimiento**
+14. [Modelo de ejecución avanzado, memoria y rendimiento](#14-modelo-de-ejecucion-avanzado-memoria-y-rendimiento)
    - [14.1. Vida de objetos, referencias y recolección en CPython](#14-1-vida-de-objetos-referencias-y-recoleccion-en-cpython)
    - [14.2. __del__ y finalización: por qué usarla con cautela](#14-2-del-y-finalizacion-por-que-usarla-con-cautela)
    - [14.3. weakref y cachés que no poseen objetos](#14-3-weakref-y-caches-que-no-poseen-objetos)
@@ -31,7 +31,7 @@
    - [14.7. Complejidad algorítmica antes que microoptimización](#14-7-complejidad-algoritmica-antes-que-microoptimizacion)
    - [14.8. Interoperabilidad con C y C++: visión general](#14-8-interoperabilidad-con-c-y-cpp-vision-general)
    - [14.9. Cuándo no profundizar más: internals, bytecode y metaprogramación](#14-9-cuando-no-profundizar-mas-internals-bytecode-y-metaprogramacion)
-15. **Resumen, códigos y conexiones**
+15. [Resumen, códigos y conexiones](#15-resumen-codigos-y-conexiones)
    - [15.1. Ruta de aprendizaje y conceptos que deben quedar dominados](#15-1-ruta-de-aprendizaje-y-conceptos-que-deben-quedar-dominados)
    - [15.2. Estrategia para los códigos explicativos futuros](#15-2-estrategia-para-los-codigos-explicativos-futuros)
    - [15.3. Errores recurrentes que conviene reconocer](#15-3-errores-recurrentes-que-conviene-reconocer)
@@ -47,7 +47,8 @@
 
 Este bloque cierra la parte avanzada del lenguaje con detalles suficientes para diagnosticar comportamiento y rendimiento sin convertir la hoja en documentación interna de CPython. Se revisan gestión de memoria, recolector de ciclos, `weakref`, cachés, profiling, `timeit`, `tracemalloc`, complejidad y extensiones C/C++. Se distingue cuidadosamente qué ideas pertenecen a Python y cuáles son detalles de CPython.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [Data model](https://docs.python.org/3.14/reference/datamodel.html)
 - [gc](https://docs.python.org/3.14/library/gc.html)
@@ -55,53 +56,39 @@ Este bloque cierra la parte avanzada del lenguaje con detalles suficientes para 
 - [timeit](https://docs.python.org/3.14/library/timeit.html)
 - [profile/cProfile](https://docs.python.org/3.14/library/profile.html)
 - [tracemalloc](https://docs.python.org/3.14/library/tracemalloc.html)
-- [Extending and Embedding](https://docs.python.org/3.14/extending/index.html)
 
 > Estas fuentes sirven como referencia técnica del apartado. La explicación de la wiki se organiza pedagógicamente y no pretende copiar la estructura de la documentación oficial.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 14
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    P([Python])
-    S["14. Modelo de ejecución avanzado, memoria<br/>y rendimiento"]
-    P --> S
-    S --> A1["14.1. Vida de objetos, referencias y<br/>recolección en CPython"]
-    S --> A2["14.2. __del__ y finalización: por qué<br/>usarla con cautela"]
-    S --> A3["14.3. weakref y cachés que no poseen<br/>objetos"]
-    S --> A4["14.4. Medición de microcódigo con<br/>timeit"]
-    S --> A5["14.5. Perfilado con cProfile"]
-    S --> A6["14.6. Memoria con tracemalloc"]
-    S --> A7["14.7. Complejidad algorítmica antes<br/>que microoptimización"]
-    S --> A8["14.8. Interoperabilidad con C y C++:<br/>visión general"]
-    S --> A9["14.9. Cuándo no profundizar más:<br/>internals, bytecode y metaprogramación"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class P root;
-    class S section;
-    class A1 item;
-    class A2 item;
-    class A3 item;
-    class A4 item;
-    class A5 item;
-    class A6 item;
-    class A7 item;
-    class A8 item;
-    class A9 item;
-    click P "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#inicio" "Ir a Python"
-    click S "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-modelo-de-ejecucion-avanzado-memoria-y-rendimiento" "Ir al apartado 14"
-    click A1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-1-vida-de-objetos-referencias-y-recoleccion-en-cpython" "Ir a 14.1"
-    click A2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-2-del-y-finalizacion-por-que-usarla-con-cautela" "Ir a 14.2"
-    click A3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-3-weakref-y-caches-que-no-poseen-objetos" "Ir a 14.3"
-    click A4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-4-medicion-de-microcodigo-con-timeit" "Ir a 14.4"
-    click A5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-5-perfilado-con-cprofile" "Ir a 14.5"
-    click A6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-6-memoria-con-tracemalloc" "Ir a 14.6"
-    click A7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-7-complejidad-algoritmica-antes-que-microoptimizacion" "Ir a 14.7"
-    click A8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-8-interoperabilidad-con-c-y-cpp-vision-general" "Ir a 14.8"
-    click A9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-9-cuando-no-profundizar-mas-internals-bytecode-y-metaprogramacion" "Ir a 14.9"
+    SEC["14. Modelo de ejecución avanzado, memoria y rendimiento"]
+    SEC --> A14_1["14.1. Vida de objetos, referencias y recolección en CPython"]
+    click A14_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-1-vida-de-objetos-referencias-y-recoleccion-en-cpython" "Ir a 14.1"
+    SEC --> A14_2["14.2. __del__ y finalización: por qué usarla con cautela"]
+    click A14_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-2-del-y-finalizacion-por-que-usarla-con-cautela" "Ir a 14.2"
+    SEC --> A14_3["14.3. weakref y cachés que no poseen objetos"]
+    click A14_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-3-weakref-y-caches-que-no-poseen-objetos" "Ir a 14.3"
+    SEC --> A14_4["14.4. Medición de microcódigo con timeit"]
+    click A14_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-4-medicion-de-microcodigo-con-timeit" "Ir a 14.4"
+    SEC --> A14_5["14.5. Perfilado con cProfile"]
+    click A14_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-5-perfilado-con-cprofile" "Ir a 14.5"
+    SEC --> A14_6["14.6. Memoria con tracemalloc"]
+    click A14_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-6-memoria-con-tracemalloc" "Ir a 14.6"
+    SEC --> A14_7["14.7. Complejidad algorítmica antes que microoptimización"]
+    click A14_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-7-complejidad-algoritmica-antes-que-microoptimizacion" "Ir a 14.7"
+    SEC --> A14_8["14.8. Interoperabilidad con C y C++: visión general"]
+    click A14_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-8-interoperabilidad-con-c-y-cpp-vision-general" "Ir a 14.8"
+    SEC --> A14_9["14.9. Cuándo no profundizar más: internals, bytecode y metaprogramación"]
+    click A14_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-9-cuando-no-profundizar-mas-internals-bytecode-y-metaprogramacion" "Ir a 14.9"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#14-modelo-de-ejecucion-avanzado-memoria-y-rendimiento" "Ir al apartado 14"
 ```
+
+### 📎 Recursos complementarios
+
+- [Extending and Embedding](https://docs.python.org/3.14/extending/index.html)
+
 
 ---
 
@@ -113,7 +100,7 @@ flowchart LR
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -211,7 +198,7 @@ Python define semántica de objetos; CPython utiliza mecanismos concretos como c
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -300,7 +287,7 @@ Reescribe conceptualmente una clase que usa `__del__` para cerrar un archivo com
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -395,7 +382,7 @@ Una referencia débil observa un objeto sin impedir que sea recolectado. Convien
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -484,7 +471,7 @@ Compara dos formas de construir una pequeña lista, repite mediciones y explica 
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -573,7 +560,7 @@ Un profiler identifica dónde se consume tiempo antes de decidir qué optimizar.
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -665,7 +652,7 @@ Compara snapshots antes y después de construir una estructura grande y localiza
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -757,7 +744,7 @@ Cambiar el algoritmo o estructura de datos suele superar cualquier truco de sint
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -852,7 +839,7 @@ Python puede llamar código nativo y muchas librerías científicas delegan trab
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -945,7 +932,7 @@ Conocer que existen dis, AST, import hooks y metaprogramación ayuda a leer herr
 
 La última sección funciona como mapa de repaso y punto de unión con el resto de la wiki. No introduce un proyecto robótico ni duplica ROS 2/OpenCV/Pandas: señala cuándo esos repositorios podrán aprovechar conocimientos de Python. También deja preparada la estrategia para crear más adelante los **códigos explicativos grandes** de cada apartado sin modificar la estructura conceptual de la hoja.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [Python documentation](https://docs.python.org/3.14/)
 - [Python Packaging User Guide](https://packaging.python.org/en/latest/)
@@ -954,39 +941,24 @@ La última sección funciona como mapa de repaso y punto de unión con el resto 
 
 > Estas fuentes sirven como referencia técnica del apartado. La explicación de la wiki se organiza pedagógicamente y no pretende copiar la estructura de la documentación oficial.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 15
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    P([Python])
-    S["15. Resumen, códigos y conexiones"]
-    P --> S
-    S --> A1["15.1. Ruta de aprendizaje y conceptos<br/>que deben quedar dominados"]
-    S --> A2["15.2. Estrategia para los códigos<br/>explicativos futuros"]
-    S --> A3["15.3. Errores recurrentes que conviene<br/>reconocer"]
-    S --> A4["15.4. Conexiones con la hoja de C++"]
-    S --> A5["15.5. Conexiones con futuras wikis<br/>especializadas"]
-    S --> A6["15.6. Qué estudiar después"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class P root;
-    class S section;
-    class A1 item;
-    class A2 item;
-    class A3 item;
-    class A4 item;
-    class A5 item;
-    class A6 item;
-    click P "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#inicio" "Ir a Python"
-    click S "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#15-resumen-codigos-y-conexiones" "Ir al apartado 15"
-    click A1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#15-1-ruta-de-aprendizaje-y-conceptos-que-deben-quedar-dominados" "Ir a 15.1"
-    click A2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#15-2-estrategia-para-los-codigos-explicativos-futuros" "Ir a 15.2"
-    click A3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#15-3-errores-recurrentes-que-conviene-reconocer" "Ir a 15.3"
-    click A4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#15-4-conexiones-con-la-hoja-de-cpp" "Ir a 15.4"
-    click A5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#15-5-conexiones-con-futuras-wikis-especializadas" "Ir a 15.5"
-    click A6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#15-6-que-estudiar-despues" "Ir a 15.6"
+    SEC["15. Resumen, códigos y conexiones"]
+    SEC --> A15_1["15.1. Ruta de aprendizaje y conceptos que deben quedar dominados"]
+    click A15_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#15-1-ruta-de-aprendizaje-y-conceptos-que-deben-quedar-dominados" "Ir a 15.1"
+    SEC --> A15_2["15.2. Estrategia para los códigos explicativos futuros"]
+    click A15_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#15-2-estrategia-para-los-codigos-explicativos-futuros" "Ir a 15.2"
+    SEC --> A15_3["15.3. Errores recurrentes que conviene reconocer"]
+    click A15_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#15-3-errores-recurrentes-que-conviene-reconocer" "Ir a 15.3"
+    SEC --> A15_4["15.4. Conexiones con la hoja de C++"]
+    click A15_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#15-4-conexiones-con-la-hoja-de-cpp" "Ir a 15.4"
+    SEC --> A15_5["15.5. Conexiones con futuras wikis especializadas"]
+    click A15_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#15-5-conexiones-con-futuras-wikis-especializadas" "Ir a 15.5"
+    SEC --> A15_6["15.6. Qué estudiar después"]
+    click A15_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#15-6-que-estudiar-despues" "Ir a 15.6"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9)#15-resumen-codigos-y-conexiones" "Ir al apartado 15"
 ```
 
 ---
@@ -999,7 +971,7 @@ flowchart LR
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1094,7 +1066,7 @@ El objetivo final no es recordar toda la sintaxis, sino poder diseñar, leer, pr
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1186,7 +1158,7 @@ Los ejemplos mínimos permanecen en la wiki; los programas completos se crearán
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1277,7 +1249,7 @@ Los mismos fallos aparecen en temas distintos y forman un buen checklist mental,
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1372,7 +1344,7 @@ Python y C++ comparten conceptos de programación, pero sus modelos de tipos, ob
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1463,7 +1435,7 @@ Python sirve de base para otras áreas, pero esas áreas deben conservar su prop
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1547,16 +1519,5 @@ Después de dominar la hoja, el siguiente tema depende del tipo de proyecto, no 
 
 ---
 
-## ⬅️ Volver a las páginas anteriores
-
-- [Volver a Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
-- [Volver a Python-(2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2))
-- [Volver a Python-(3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
-- [Volver a Python-(4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
-- [Volver a Python-(5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
-- [Volver a Python-(6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
-- [Volver a Python-(7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
-- [Volver a Python-(8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
-
 [⬆️ Volver al índice de esta página](#indice-python-9)  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
+[🏠 Volver al índice principal de Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#indice)

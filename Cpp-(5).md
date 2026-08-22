@@ -2,24 +2,30 @@
 
 # C++ (5)
 
-> Continuación de la hoja **C++**. Esta página contiene los apartados **9 a 10**.
+> Continuación de la hoja **C++**. Esta página reúne los apartados **9–10** del temario general.
 
 ## ⬅️ Páginas anteriores
 
-- [Volver a la página 1 de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++ (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2))
+- [Volver a C++ (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3))
 - [Volver a C++ (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
 - [Ir a C++ (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6))
+- [Ir a C++ (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))
+- [Ir a C++ (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
+- [Ir a C++ (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
+- [Ir a C++ (10)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
 
 ---
 
-<a id="indice-pagina-5"></a>
+<a id="indice-cpp-5"></a>
 
 ## 📑 Índice de esta página
 
-9. **[Iteradores, algoritmos, lambdas y ranges](#9-iteradores-algoritmos-lambdas-y-ranges)**
+9. [Iteradores, algoritmos, lambdas y ranges](#9-iteradores-algoritmos-lambdas-y-ranges)
    - [9.1. Modelo de iteradores](#9-1-modelo-de-iteradores)
    - [9.2. Algoritmos no modificadores](#9-2-algoritmos-no-modificadores)
    - [9.3. Algoritmos modificadores y ordenación](#9-3-algoritmos-modificadores-y-ordenacion)
@@ -27,7 +33,7 @@
    - [9.5. Ranges C++20](#9-5-ranges-cpp20)
    - [9.6. Views y evaluación perezosa](#9-6-views-y-evaluacion-perezosa)
    - [9.7. Complejidad y elección de herramientas](#9-7-complejidad-y-eleccion-de-herramientas)
-10. **[Templates, concepts y metaprogramación](#10-templates-concepts-y-metaprogramacion)**
+10. [Templates, concepts y metaprogramación](#10-templates-concepts-y-metaprogramacion)
    - [10.1. Function templates y class templates](#10-1-function-templates-y-class-templates)
    - [10.2. Deducción, CTAD y deduction guides](#10-2-deduccion-ctad-y-deduction-guides)
    - [10.3. Especialización y partial specialization](#10-3-especializacion-y-partial-specialization)
@@ -45,7 +51,8 @@
 
 # 9. Iteradores, algoritmos, lambdas y ranges
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Iteradores, algoritmos, lambdas y ranges**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -53,40 +60,37 @@
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
 - [cppreference — Algorithms](https://en.cppreference.com/w/cpp/algorithm) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Iteradores, algoritmos, lambdas y ranges**.
+
+La STL separa datos y algoritmos mediante iteradores y, desde C++20, ranges y views. El objetivo es aprender a componer operaciones de biblioteca sin reimplementar algoritmos genéricos.
+Este bloque agrupa los conceptos **9.1–9.7**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
+
+## 🧠 Mapa del apartado 9
+
+```mermaid
+flowchart LR
+    SEC["9. Iteradores, algoritmos, lambdas y ranges"]
+    SEC --> A9_1["9.1. Modelo de iteradores"]
+    click A9_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-1-modelo-de-iteradores" "Ir a 9.1"
+    SEC --> A9_2["9.2. Algoritmos no modificadores"]
+    click A9_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-2-algoritmos-no-modificadores" "Ir a 9.2"
+    SEC --> A9_3["9.3. Algoritmos modificadores y ordenación"]
+    click A9_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-3-algoritmos-modificadores-y-ordenacion" "Ir a 9.3"
+    SEC --> A9_4["9.4. Lambdas en profundidad"]
+    click A9_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-4-lambdas-en-profundidad" "Ir a 9.4"
+    SEC --> A9_5["9.5. Ranges C++20"]
+    click A9_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-5-ranges-cpp20" "Ir a 9.5"
+    SEC --> A9_6["9.6. Views y evaluación perezosa"]
+    click A9_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-6-views-y-evaluacion-perezosa" "Ir a 9.6"
+    SEC --> A9_7["9.7. Complejidad y elección de herramientas"]
+    click A9_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-7-complejidad-y-eleccion-de-herramientas" "Ir a 9.7"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-iteradores-algoritmos-lambdas-y-ranges" "Ir al apartado 9"
+```
+
+### 📎 Recursos complementarios
+
 - [cppreference — Iterators](https://en.cppreference.com/w/cpp/iterator) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Iteradores, algoritmos, lambdas y ranges**.
 - [cppreference — Ranges](https://en.cppreference.com/w/cpp/ranges) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Iteradores, algoritmos, lambdas y ranges**.
 
-La STL separa datos y algoritmos mediante iteradores y, desde C++20, ranges y views. El objetivo es aprender a componer operaciones de biblioteca sin reimplementar algoritmos genéricos.
-
-Este bloque agrupa los conceptos **9.1–9.7**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
-
-## Mapa del apartado
-
-```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
-flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["9. Iteradores, algoritmos, lambdas y ranges"]
-    MAIN --> T1["9.1. Modelo de iteradores"]
-    MAIN --> T2["9.2. Algoritmos no modificadores"]
-    MAIN --> T3["9.3. Algoritmos modificadores y ordenación"]
-    MAIN --> T4["9.4. Lambdas en profundidad"]
-    MAIN --> T5["9.5. Ranges C++20"]
-    MAIN --> T6["9.6. Views y evaluación perezosa"]
-    MAIN --> T7["9.7. Complejidad y elección de herramientas"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-iteradores-algoritmos-lambdas-y-ranges" "Ir al apartado 9"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-1-modelo-de-iteradores" "Ir a 9.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-2-algoritmos-no-modificadores" "Ir a 9.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-3-algoritmos-modificadores-y-ordenacion" "Ir a 9.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-4-lambdas-en-profundidad" "Ir a 9.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-5-ranges-cpp20" "Ir a 9.5"
-    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-6-views-y-evaluacion-perezosa" "Ir a 9.6"
-    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#9-7-complejidad-y-eleccion-de-herramientas" "Ir a 9.7"
-```
 
 <a id="9-1-modelo-de-iteradores"></a>
 
@@ -142,8 +146,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 9.1.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/09_iteradores_algoritmos_lambdas_y_ranges/01_modelo_de_iteradores.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Modelo de iteradores** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -209,7 +212,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 find, count, all_of, any_of y similares expresan consultas sobre rangos. Usarlos hace visible la intención y reduce bucles manuales propensos a errores.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -282,8 +285,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 9.2.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/09_iteradores_algoritmos_lambdas_y_ranges/02_algoritmos_no_modificadores.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Algoritmos no modificadores** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -349,7 +351,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 copy, transform, remove, sort y otros operan mediante contratos definidos. El patrón erase-remove debe reconocerse en C++20, aunque algunas APIs modernas ofrecen funciones auxiliares.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -425,8 +427,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 9.3.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/09_iteradores_algoritmos_lambdas_y_ranges/03_algoritmos_modificadores_y_ordenacion.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Algoritmos modificadores y ordenación** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -493,7 +494,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Una lambda crea un objeto función anónimo. Las capturas determinan qué contexto forma parte del cierre y si se copia o referencia, por lo que también tienen implicaciones de lifetime.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -570,8 +571,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 9.4.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/09_iteradores_algoritmos_lambdas_y_ranges/04_lambdas_en_profundidad.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Lambdas en profundidad** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -638,7 +638,7 @@ Capturar por referencia datos que morirán antes que la lambda.
 
 La biblioteca ranges permite pasar rangos directamente, usar projections y mejorar composición y restricciones de tipos. No elimina los iteradores: construye una interfaz más segura sobre ellos.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -712,8 +712,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 9.5.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/09_iteradores_algoritmos_lambdas_y_ranges/05_ranges_cpp20.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Ranges C++20** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -780,7 +779,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Las views describen transformaciones ligeras que normalmente no poseen los elementos. Pueden encadenarse y evaluarse al iterar, lo que reduce temporales pero exige entender lifetime.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -858,8 +857,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 9.6.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/09_iteradores_algoritmos_lambdas_y_ranges/06_views_y_evaluacion_perezosa.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Views y evaluación perezosa** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -870,8 +868,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Pipeline datos → filter → transform → consumidor.
 
-**Ruta prevista:** `C++/assets/09_iteradores_algoritmos_lambdas_y_ranges/06_views_y_evaluacion_perezosa.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="9-6-7-buenas-practicas"></a>
@@ -969,8 +966,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 9.7.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/09_iteradores_algoritmos_lambdas_y_ranges/07_complejidad_y_eleccion_de_herramientas.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Complejidad y elección de herramientas** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1026,15 +1022,15 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 9
+## 📝 Mini resumen del apartado 9
 
-- [ ] Puedo explicar **9.1. Modelo de iteradores** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **9.2. Algoritmos no modificadores** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **9.3. Algoritmos modificadores y ordenación** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **9.4. Lambdas en profundidad** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **9.5. Ranges C++20** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **9.6. Views y evaluación perezosa** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **9.7. Complejidad y elección de herramientas** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **9.1. Modelo de iteradores** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **9.2. Algoritmos no modificadores** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **9.3. Algoritmos modificadores y ordenación** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **9.4. Lambdas en profundidad** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **9.5. Ranges C++20** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **9.6. Views y evaluación perezosa** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **9.7. Complejidad y elección de herramientas** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#9-iteradores-algoritmos-lambdas-y-ranges)
 
@@ -1044,7 +1040,8 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 # 10. Templates, concepts y metaprogramación
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Templates, concepts y metaprogramación**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -1052,46 +1049,43 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
 - [cppreference — Templates](https://en.cppreference.com/w/cpp/language/templates) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Templates, concepts y metaprogramación**.
+
+La programación genérica es una de las características definitorias de C++. Se estudia desde templates básicos hasta técnicas avanzadas, manteniendo como objetivo principal expresar restricciones y generar código verificable.
+Este bloque agrupa los conceptos **10.1–10.10**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
+
+## 🧠 Mapa del apartado 10
+
+```mermaid
+flowchart LR
+    SEC["10. Templates, concepts y metaprogramación"]
+    SEC --> A10_1["10.1. Function templates y class templates"]
+    click A10_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-1-function-templates-y-class-templates" "Ir a 10.1"
+    SEC --> A10_2["10.2. Deducción, CTAD y deduction guides"]
+    click A10_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-2-deduccion-ctad-y-deduction-guides" "Ir a 10.2"
+    SEC --> A10_3["10.3. Especialización y partial specialization"]
+    click A10_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-3-especializacion-y-partial-specialization" "Ir a 10.3"
+    SEC --> A10_4["10.4. Parameter packs y variadic templates"]
+    click A10_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-4-parameter-packs-y-variadic-templates" "Ir a 10.4"
+    SEC --> A10_5["10.5. Fold expressions"]
+    click A10_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-5-fold-expressions" "Ir a 10.5"
+    SEC --> A10_6["10.6. Type traits y programación en compilación"]
+    click A10_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-6-type-traits-y-programacion-en-compilacion" "Ir a 10.6"
+    SEC --> A10_7["10.7. SFINAE y std::enable_if"]
+    click A10_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-7-sfinae-y-std-enable-if" "Ir a 10.7"
+    SEC --> A10_8["10.8. Concepts y requires"]
+    click A10_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-8-concepts-y-requires" "Ir a 10.8"
+    SEC --> A10_9["10.9. Perfect forwarding y std::forward"]
+    click A10_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-9-perfect-forwarding-y-std-forward" "Ir a 10.9"
+    SEC --> A10_10["10.10. Metaprogramación avanzada, CRTP y técnicas de diseño"]
+    click A10_10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-10-metaprogramacion-avanzada-crtp-y-tecnicas-de-diseno" "Ir a 10.10"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-templates-concepts-y-metaprogramacion" "Ir al apartado 10"
+```
+
+### 📎 Recursos complementarios
+
 - [cppreference — Concepts](https://en.cppreference.com/w/cpp/language/constraints) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Templates, concepts y metaprogramación**.
 - [cppreference — Type traits](https://en.cppreference.com/w/cpp/meta) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Templates, concepts y metaprogramación**.
 
-La programación genérica es una de las características definitorias de C++. Se estudia desde templates básicos hasta técnicas avanzadas, manteniendo como objetivo principal expresar restricciones y generar código verificable.
-
-Este bloque agrupa los conceptos **10.1–10.10**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
-
-## Mapa del apartado
-
-```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
-flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["10. Templates, concepts y metaprogramación"]
-    MAIN --> T1["10.1. Function templates y class templates"]
-    MAIN --> T2["10.2. Deducción, CTAD y deduction guides"]
-    MAIN --> T3["10.3. Especialización y partial specialization"]
-    MAIN --> T4["10.4. Parameter packs y variadic templates"]
-    MAIN --> T5["10.5. Fold expressions"]
-    MAIN --> T6["10.6. Type traits y programación en compilación"]
-    MAIN --> T7["10.7. SFINAE y std::enable_if"]
-    MAIN --> T8["10.8. Concepts y requires"]
-    MAIN --> T9["10.9. Perfect forwarding y std::forward"]
-    MAIN --> T10["10.10. Metaprogramación avanzada, CRTP y técnicas de diseño"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-templates-concepts-y-metaprogramacion" "Ir al apartado 10"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-1-function-templates-y-class-templates" "Ir a 10.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-2-deduccion-ctad-y-deduction-guides" "Ir a 10.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-3-especializacion-y-partial-specialization" "Ir a 10.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-4-parameter-packs-y-variadic-templates" "Ir a 10.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-5-fold-expressions" "Ir a 10.5"
-    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-6-type-traits-y-programacion-en-compilacion" "Ir a 10.6"
-    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-7-sfinae-y-std-enable-if" "Ir a 10.7"
-    click T8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-8-concepts-y-requires" "Ir a 10.8"
-    click T9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-9-perfect-forwarding-y-std-forward" "Ir a 10.9"
-    click T10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5)#10-10-metaprogramacion-avanzada-crtp-y-tecnicas-de-diseno" "Ir a 10.10"
-```
 
 <a id="10-1-function-templates-y-class-templates"></a>
 
@@ -1101,7 +1095,7 @@ flowchart LR
 
 Un template describe una familia de funciones o tipos parametrizados. La instanciación produce entidades concretas para argumentos específicos.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1176,8 +1170,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 10.1.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/10_templates_concepts_y_metaprogramacion/01_function_templates_y_class_templates.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Function templates y class templates** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1287,8 +1280,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 10.2.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/10_templates_concepts_y_metaprogramacion/02_deduccion_ctad_y_deduction_guides.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Deducción, CTAD y deduction guides** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1399,8 +1391,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 10.3.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/10_templates_concepts_y_metaprogramacion/03_especializacion_y_partial_specialization.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Especialización y partial specialization** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1467,7 +1458,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Los parameter packs permiten recibir un número variable de tipos o valores en tiempo de compilación. Son la base de muchas utilidades genéricas modernas.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1544,8 +1535,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 10.4.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/10_templates_concepts_y_metaprogramacion/04_parameter_packs_y_variadic_templates.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Parameter packs y variadic templates** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1656,8 +1646,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 10.5.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/10_templates_concepts_y_metaprogramacion/05_fold_expressions.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Fold expressions** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1768,8 +1757,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 10.6.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/10_templates_concepts_y_metaprogramacion/06_type_traits_y_programacion_en_compilacion.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Type traits y programación en compilación** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1837,7 +1825,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 SFINAE fue durante años una técnica central para retirar candidatos inválidos de la resolución de sobrecarga. Sigue siendo necesario leerlo en código existente, aunque concepts suele producir interfaces y diagnósticos más claros.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1899,8 +1887,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 10.7.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/10_templates_concepts_y_metaprogramacion/07_sfinae_y_std_enable_if.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **SFINAE y std::enable_if** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1968,7 +1955,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Un concept nombra una condición sobre tipos o expresiones. Permite que la interfaz diga qué necesita un algoritmo en vez de depender de errores profundos durante instanciación.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -2046,8 +2033,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 10.8.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/10_templates_concepts_y_metaprogramacion/08_concepts_y_requires.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Concepts y requires** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2115,7 +2101,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 En plantillas, una forwarding reference puede preservar la categoría de valor original. std::forward no mueve siempre: reexpresa el argumento con la categoría que recibió.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -2192,8 +2178,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 10.9.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/10_templates_concepts_y_metaprogramacion/09_perfect_forwarding_y_std_forward.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Perfect forwarding y std::forward** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2309,8 +2294,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 10.10.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/10_templates_concepts_y_metaprogramacion/10_metaprogramacion_avanzada_crtp_y_tecnicas_de_diseno.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Metaprogramación avanzada, CRTP y técnicas de diseño** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2367,38 +2351,47 @@ Construir capas de templates opacas donde una función normal o un concept simpl
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 10
+## 📝 Mini resumen del apartado 10
 
-- [ ] Puedo explicar **10.1. Function templates y class templates** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **10.2. Deducción, CTAD y deduction guides** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **10.3. Especialización y partial specialization** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **10.4. Parameter packs y variadic templates** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **10.5. Fold expressions** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **10.6. Type traits y programación en compilación** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **10.7. SFINAE y std::enable_if** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **10.8. Concepts y requires** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **10.9. Perfect forwarding y std::forward** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **10.10. Metaprogramación avanzada, CRTP y técnicas de diseño** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **10.1. Function templates y class templates** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **10.2. Deducción, CTAD y deduction guides** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **10.3. Especialización y partial specialization** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **10.4. Parameter packs y variadic templates** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **10.5. Fold expressions** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **10.6. Type traits y programación en compilación** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **10.7. SFINAE y std::enable_if** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **10.8. Concepts y requires** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **10.9. Perfect forwarding y std::forward** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **10.10. Metaprogramación avanzada, CRTP y técnicas de diseño** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#10-templates-concepts-y-metaprogramacion)
 ---
 
 <a id="continuacion"></a>
 
+---
+
 ## ➡️ Continuación de la hoja
 
 ### [C++ (6) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6))
 
-La siguiente página continúa con:
+- **11–12. Preprocesador, translation units, linkage y organización física → Errores, excepciones, contratos y comportamiento indefinido**
 
-- **11. Preprocesador, translation units, linkage y organización física**
-- **11.1. Preprocesador y directivas**
+### [C++ (7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))
 
-> **Siguiente lectura recomendada:**  
-> [11.1. Preprocesador y directivas](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6)#11-1-preprocesador-y-directivas)
+- **13. Modelo avanzado del lenguaje y C++20**
 
----
+### [C++ (8) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8))
 
-[⬆️ Volver al índice de esta página](#indice-pagina-5)  
-[⬅️ Volver a la página anterior](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4))  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- **14–15. Compiladores, CMake y estructura de proyectos → Debugging, sanitizers, análisis estático y testing**
+
+### [C++ (9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
+
+- **16–17. Eigen y consumo de bibliotecas externas → Rendimiento, coste y diseño eficiente**
+
+### [C++ (10) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
+
+- **18. Síntesis, práctica integradora y conexiones**
+
+[⬆️ Volver al índice de esta página](#indice-cpp-5)  
+[🏠 Volver al índice principal de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#indice)

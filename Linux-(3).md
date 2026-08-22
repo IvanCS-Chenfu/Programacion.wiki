@@ -2,16 +2,19 @@
 
 # Linux (3)
 
-> Continuación de la hoja **Linux**. Esta página desarrolla los apartados **6 a 8**.
+> Continuación de la hoja **Linux**. Esta página reúne los apartados **6–8** del temario general.
 
 ## ⬅️ Páginas anteriores
 
 - [Volver a Linux](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux)
 - [Volver a Linux (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
 - [Ir a Linux (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4))
+- [Ir a Linux (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5))
+- [Ir a Linux (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6))
+- [Ir a Linux (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7))
 
 ---
 
@@ -19,21 +22,21 @@
 
 ## 📑 Índice de esta página
 
-6. **Procesos, trabajos y señales**
+6. [Procesos, trabajos y señales](#6-procesos-trabajos-y-senales)
    - [6.1. Proceso, PID, PPID y árbol de procesos](#6-1-proceso-pid-ppid-y-arbol-de-procesos)
    - [6.2. Inspeccionar procesos con ps, top y htop](#6-2-inspeccionar-procesos-con-ps-top-y-htop)
    - [6.3. Foreground, background, jobs, fg y bg](#6-3-foreground-background-jobs-fg-y-bg)
    - [6.4. Señales: kill, pkill y Ctrl+C](#6-4-senales-kill-pkill-y-ctrlc)
    - [6.5. nohup, disown y sesiones persistentes](#6-5-nohup-disown-y-sesiones-persistentes)
    - [6.6. Prioridad: nice y renice](#6-6-prioridad-nice-y-renice)
-7. **Información del sistema, almacenamiento, paquetes y compresión**
+7. [Información del sistema, almacenamiento, paquetes y compresión](#7-informacion-del-sistema-almacenamiento-paquetes-y-compresion)
    - [7.1. Identificar sistema y recursos](#7-1-identificar-sistema-y-recursos)
    - [7.2. Espacio, discos y montajes: df, du, lsblk y findmnt](#7-2-espacio-discos-y-montajes-df-du-lsblk-y-findmnt)
    - [7.3. tar, gzip, xz y zip](#7-3-tar-gzip-xz-y-zip)
    - [7.4. APT: update, install, remove, search y upgrade](#7-4-apt-update-install-remove-search-y-upgrade)
    - [7.5. dpkg y paquetes .deb](#7-5-dpkg-y-paquetes-deb)
    - [7.6. Snap y otros formatos de distribución](#7-6-snap-y-otros-formatos-de-distribucion)
-8. **Red, diagnóstico y acceso remoto**
+8. [Red, diagnóstico y acceso remoto](#8-red-diagnostico-y-acceso-remoto)
    - [8.1. Direcciones, rutas, DNS y conectividad básica](#8-1-direcciones-rutas-dns-y-conectividad-basica)
    - [8.2. Puertos y sockets con ss](#8-2-puertos-y-sockets-con-ss)
    - [8.3. SSH: iniciar una sesión remota](#8-3-ssh-iniciar-una-sesion-remota)
@@ -44,51 +47,36 @@
 
 ---
 
-
 <a id="6-procesos-trabajos-y-senales"></a>
 
 # 6. Procesos, trabajos y señales
 
 Cada programa en ejecución es un proceso con identificador, propietario, recursos y relaciones con otros procesos. La shell además gestiona “trabajos” en primer y segundo plano. Entender esta capa permite detener un programa colgado, dejar tareas largas ejecutándose, interpretar consumo de CPU/memoria y comprender qué ocurre realmente al pulsar `Ctrl+C`.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [procps-ng documentation](https://gitlab.com/procps-ng/procps) — Proyecto que proporciona herramientas como `ps`, `top`, `free` y `uptime`.
 - [signal(7) — Linux manual page](https://man7.org/linux/man-pages/man7/signal.7.html) — Referencia de señales Linux como SIGINT, SIGTERM y SIGKILL.
 - [GNU Bash — Job Control](https://www.gnu.org/software/bash/manual/html_node/Job-Control.html) — Documentación oficial sobre trabajos foreground/background en Bash.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 6
 
 ```mermaid
 flowchart LR
-    L([Linux])
-    SEC6["6. Procesos, trabajos y señales"]
-    L --> SEC6
-    SEC6 --> A6_1["6.1. Proceso, PID, PPID y árbol de procesos"]
-    SEC6 --> A6_2["6.2. Inspeccionar procesos con ps, top y htop"]
-    SEC6 --> A6_3["6.3. Foreground, background, jobs, fg y bg"]
-    SEC6 --> A6_4["6.4. Señales: kill, pkill y Ctrl+C"]
-    SEC6 --> A6_5["6.5. nohup, disown y sesiones persistentes"]
-    SEC6 --> A6_6["6.6. Prioridad: nice y renice"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class L root;
-    class SEC6 section;
-    class A6_1 item;
-    class A6_2 item;
-    class A6_3 item;
-    class A6_4 item;
-    class A6_5 item;
-    class A6_6 item;
-    click L "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#linux" "Ir a Linux"
-    click SEC6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-procesos-trabajos-y-senales" "Ir al apartado 6"
+    SEC["6. Procesos, trabajos y señales"]
+    SEC --> A6_1["6.1. Proceso, PID, PPID y árbol de procesos"]
     click A6_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-1-proceso-pid-ppid-y-arbol-de-procesos" "Ir a 6.1"
+    SEC --> A6_2["6.2. Inspeccionar procesos con ps, top y htop"]
     click A6_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-2-inspeccionar-procesos-con-ps-top-y-htop" "Ir a 6.2"
+    SEC --> A6_3["6.3. Foreground, background, jobs, fg y bg"]
     click A6_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-3-foreground-background-jobs-fg-y-bg" "Ir a 6.3"
+    SEC --> A6_4["6.4. Señales: kill, pkill y Ctrl+C"]
     click A6_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-4-senales-kill-pkill-y-ctrlc" "Ir a 6.4"
+    SEC --> A6_5["6.5. nohup, disown y sesiones persistentes"]
     click A6_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-5-nohup-disown-y-sesiones-persistentes" "Ir a 6.5"
+    SEC --> A6_6["6.6. Prioridad: nice y renice"]
     click A6_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-6-prioridad-nice-y-renice" "Ir a 6.6"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-procesos-trabajos-y-senales" "Ir al apartado 6"
 ```
 
 <a id="6-1-proceso-pid-ppid-y-arbol-de-procesos"></a>
@@ -220,45 +208,31 @@ Los permisos para aumentar prioridad son más restrictivos que para reducirla.
 
 Administrar un entorno de desarrollo exige saber qué sistema se está usando, cuánto espacio queda, qué discos existen y cómo se instala software. En Ubuntu, APT es la herramienta principal para paquetes `.deb`; otras tecnologías pueden coexistir, pero conviene entender primero el modelo de repositorios de la distribución.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [Ubuntu Server — Package management](https://ubuntu.com/server/docs/package-management/) — Guía oficial para actualizar índices e instalar, actualizar y eliminar paquetes con APT.
 - [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/) — Referencia para `df`, `du`, `uname` y utilidades básicas de sistema.
 - [lsblk(8) — Linux manual page](https://man7.org/linux/man-pages/man8/lsblk.8.html) — Referencia de `lsblk` para enumerar dispositivos de bloques.
 - [GNU Tar Manual](https://www.gnu.org/software/tar/manual/) — Documentación oficial de `tar` para archivos y compresión combinada.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 7
 
 ```mermaid
 flowchart LR
-    L([Linux])
-    SEC7["7. Información del sistema, almacenamiento, paquetes y compresión"]
-    L --> SEC7
-    SEC7 --> A7_1["7.1. Identificar sistema y recursos"]
-    SEC7 --> A7_2["7.2. Espacio, discos y montajes:<br/>df, du, lsblk y findmnt"]
-    SEC7 --> A7_3["7.3. tar, gzip, xz y zip"]
-    SEC7 --> A7_4["7.4. APT: update, install,<br/>remove, search y upgrade"]
-    SEC7 --> A7_5["7.5. dpkg y paquetes .deb"]
-    SEC7 --> A7_6["7.6. Snap y otros formatos de distribución"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class L root;
-    class SEC7 section;
-    class A7_1 item;
-    class A7_2 item;
-    class A7_3 item;
-    class A7_4 item;
-    class A7_5 item;
-    class A7_6 item;
-    click L "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#linux" "Ir a Linux"
-    click SEC7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-informacion-del-sistema-almacenamiento-paquetes-y-compresion" "Ir al apartado 7"
+    SEC["7. Información del sistema, almacenamiento, paquetes y compresión"]
+    SEC --> A7_1["7.1. Identificar sistema y recursos"]
     click A7_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-1-identificar-sistema-y-recursos" "Ir a 7.1"
+    SEC --> A7_2["7.2. Espacio, discos y montajes: df, du, lsblk y findmnt"]
     click A7_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-2-espacio-discos-y-montajes-df-du-lsblk-y-findmnt" "Ir a 7.2"
+    SEC --> A7_3["7.3. tar, gzip, xz y zip"]
     click A7_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-3-tar-gzip-xz-y-zip" "Ir a 7.3"
+    SEC --> A7_4["7.4. APT: update, install, remove, search y upgrade"]
     click A7_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-4-apt-update-install-remove-search-y-upgrade" "Ir a 7.4"
+    SEC --> A7_5["7.5. dpkg y paquetes .deb"]
     click A7_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-5-dpkg-y-paquetes-deb" "Ir a 7.5"
+    SEC --> A7_6["7.6. Snap y otros formatos de distribución"]
     click A7_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-6-snap-y-otros-formatos-de-distribucion" "Ir a 7.6"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-informacion-del-sistema-almacenamiento-paquetes-y-compresion" "Ir al apartado 7"
 ```
 
 <a id="7-1-identificar-sistema-y-recursos"></a>
@@ -395,48 +369,33 @@ La wiki no profundiza en todas las tecnologías de empaquetado. Lo importante es
 
 La terminal es una herramienta esencial para diagnosticar conectividad y trabajar con equipos remotos. Este apartado cubre direcciones, rutas, DNS, puertos y protocolos básicos, y luego desarrolla SSH, claves, copia de archivos y `rsync`. No pretende sustituir a una hoja completa de redes; se centra en lo necesario para operar y depurar desde Linux.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [ip(8) — Linux manual page](https://man7.org/linux/man-pages/man8/ip.8.html) — Referencia de `ip` para direcciones, enlaces y rutas.
 - [OpenSSH manual pages](https://man.openbsd.org/ssh) — Documentación oficial del cliente SSH y sus opciones.
 - [rsync manual](https://download.samba.org/pub/rsync/rsync.1) — Referencia completa de sincronización con `rsync`.
 - [curl documentation](https://curl.se/docs/) — Documentación oficial de `curl` para transferencias y pruebas HTTP/otros protocolos.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 8
 
 ```mermaid
 flowchart LR
-    L([Linux])
-    SEC8["8. Red, diagnóstico y acceso remoto"]
-    L --> SEC8
-    SEC8 --> A8_1["8.1. Direcciones, rutas, DNS y conectividad básica"]
-    SEC8 --> A8_2["8.2. Puertos y sockets con ss"]
-    SEC8 --> A8_3["8.3. SSH: iniciar una sesión remota"]
-    SEC8 --> A8_4["8.4. Claves SSH y ssh-agent"]
-    SEC8 --> A8_5["8.5. Copiar y sincronizar: scp, sftp y rsync"]
-    SEC8 --> A8_6["8.6. Ejecutar órdenes remotas y túneles SSH"]
-    SEC8 --> A8_7["8.7. Firewall básico con UFW"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class L root;
-    class SEC8 section;
-    class A8_1 item;
-    class A8_2 item;
-    class A8_3 item;
-    class A8_4 item;
-    class A8_5 item;
-    class A8_6 item;
-    class A8_7 item;
-    click L "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#linux" "Ir a Linux"
-    click SEC8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-red-diagnostico-y-acceso-remoto" "Ir al apartado 8"
+    SEC["8. Red, diagnóstico y acceso remoto"]
+    SEC --> A8_1["8.1. Direcciones, rutas, DNS y conectividad básica"]
     click A8_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-1-direcciones-rutas-dns-y-conectividad-basica" "Ir a 8.1"
+    SEC --> A8_2["8.2. Puertos y sockets con ss"]
     click A8_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-2-puertos-y-sockets-con-ss" "Ir a 8.2"
+    SEC --> A8_3["8.3. SSH: iniciar una sesión remota"]
     click A8_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-3-ssh-iniciar-una-sesion-remota" "Ir a 8.3"
+    SEC --> A8_4["8.4. Claves SSH y ssh-agent"]
     click A8_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-4-claves-ssh-y-ssh-agent" "Ir a 8.4"
+    SEC --> A8_5["8.5. Copiar y sincronizar: scp, sftp y rsync"]
     click A8_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-5-copiar-y-sincronizar-scp-sftp-y-rsync" "Ir a 8.5"
+    SEC --> A8_6["8.6. Ejecutar órdenes remotas y túneles SSH"]
     click A8_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-6-ejecutar-ordenes-remotas-y-tuneles-ssh" "Ir a 8.6"
+    SEC --> A8_7["8.7. Firewall básico con UFW"]
     click A8_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-7-firewall-basico-con-ufw" "Ir a 8.7"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-red-diagnostico-y-acceso-remoto" "Ir al apartado 8"
 ```
 
 <a id="8-1-direcciones-rutas-dns-y-conectividad-basica"></a>
@@ -584,14 +543,25 @@ La configuración de firewall avanzada y seguridad de red merece documentación 
 
 <a id="continuacion"></a>
 
+---
+
 ## ➡️ Continuación de la hoja
 
 ### [Linux (4) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4))
 
-La siguiente página comienza con:
+- **9–10. Servicios, systemd y logs → Variables de entorno, PATH, .bashrc y archivos de inicio**
 
-- **9. Servicios, systemd y logs**
-- [9.1. Qué es systemd y qué es una unidad](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#9-1-que-es-systemd-y-que-es-una-unidad)
+### [Linux (5) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5))
+
+- **11–12. Bash scripting: fundamentos → Bash robusto y automatización**
+
+### [Linux (6) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6))
+
+- **13. Herramientas de desarrollo en Linux**
+
+### [Linux (7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7))
+
+- **14–15. Ejercicios y práctica integradora de Linux → Resumen, recursos previstos y conexiones**
 
 [⬆️ Volver al índice de esta página](#indice-linux-3)  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux)
+[🏠 Volver al índice principal de Linux](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#indice)

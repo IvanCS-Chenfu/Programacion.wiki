@@ -2,24 +2,30 @@
 
 # C++ (8)
 
-> Continuación de la hoja **C++**. Esta página contiene los apartados **14 a 15**.
+> Continuación de la hoja **C++**. Esta página reúne los apartados **14–15** del temario general.
 
 ## ⬅️ Páginas anteriores
 
-- [Volver a la página 1 de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+- [Volver a C++ (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(2))
+- [Volver a C++ (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(3))
+- [Volver a C++ (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(4))
+- [Volver a C++ (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(5))
+- [Volver a C++ (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(6))
 - [Volver a C++ (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
 - [Ir a C++ (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
+- [Ir a C++ (10)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
 
 ---
 
-<a id="indice-pagina-8"></a>
+<a id="indice-cpp-8"></a>
 
 ## 📑 Índice de esta página
 
-14. **[Compiladores, CMake y estructura de proyectos](#14-compiladores-cmake-y-estructura-de-proyectos)**
+14. [Compiladores, CMake y estructura de proyectos](#14-compiladores-cmake-y-estructura-de-proyectos)
    - [14.1. Opciones de compilación útiles](#14-1-opciones-de-compilacion-utiles)
    - [14.2. Estructura src/include/tests](#14-2-estructura-src-include-tests)
    - [14.3. CMake mínimo y targets](#14-3-cmake-minimo-y-targets)
@@ -28,7 +34,7 @@
    - [14.6. Configure, build y generators](#14-6-configure-build-y-generators)
    - [14.7. Dependencias externas](#14-7-dependencias-externas)
    - [14.8. Instalación, export y paquetes](#14-8-instalacion-export-y-paquetes)
-15. **[Debugging, sanitizers, análisis estático y testing](#15-debugging-sanitizers-analisis-estatico-y-testing)**
+15. [Debugging, sanitizers, análisis estático y testing](#15-debugging-sanitizers-analisis-estatico-y-testing)
    - [15.1. Warnings como primera línea de defensa](#15-1-warnings-como-primera-linea-de-defensa)
    - [15.2. GDB: breakpoints, step, backtrace y variables](#15-2-gdb-breakpoints-step-backtrace-y-variables)
    - [15.3. AddressSanitizer y UBSan](#15-3-addresssanitizer-y-ubsan)
@@ -44,7 +50,8 @@
 
 # 14. Compiladores, CMake y estructura de proyectos
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Compiladores, CMake y estructura de proyectos**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -52,42 +59,39 @@
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
 - [CMake — Tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/) — Documentación oficial de CMake para targets, dependencias y construcción reproducible de proyectos C++.
+
+Un proyecto real necesita una construcción reproducible. Aquí se pasa de un único g++ manual a targets de CMake, bibliotecas, opciones por target y configuraciones de build.
+Este bloque agrupa los conceptos **14.1–14.8**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
+
+## 🧠 Mapa del apartado 14
+
+```mermaid
+flowchart LR
+    SEC["14. Compiladores, CMake y estructura de proyectos"]
+    SEC --> A14_1["14.1. Opciones de compilación útiles"]
+    click A14_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-1-opciones-de-compilacion-utiles" "Ir a 14.1"
+    SEC --> A14_2["14.2. Estructura src/include/tests"]
+    click A14_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-2-estructura-src-include-tests" "Ir a 14.2"
+    SEC --> A14_3["14.3. CMake mínimo y targets"]
+    click A14_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-3-cmake-minimo-y-targets" "Ir a 14.3"
+    SEC --> A14_4["14.4. Bibliotecas con add_library"]
+    click A14_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-4-bibliotecas-con-add-library" "Ir a 14.4"
+    SEC --> A14_5["14.5. PUBLIC, PRIVATE e INTERFACE"]
+    click A14_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-5-public-private-e-interface" "Ir a 14.5"
+    SEC --> A14_6["14.6. Configure, build y generators"]
+    click A14_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-6-configure-build-y-generators" "Ir a 14.6"
+    SEC --> A14_7["14.7. Dependencias externas"]
+    click A14_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-7-dependencias-externas" "Ir a 14.7"
+    SEC --> A14_8["14.8. Instalación, export y paquetes"]
+    click A14_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-8-instalacion-export-y-paquetes" "Ir a 14.8"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-compiladores-cmake-y-estructura-de-proyectos" "Ir al apartado 14"
+```
+
+### 📎 Recursos complementarios
+
 - [CMake — target_link_libraries](https://cmake.org/cmake/help/latest/command/target_link_libraries.html) — Documentación oficial de CMake para targets, dependencias y construcción reproducible de proyectos C++.
 - [GCC — C++ dialect options](https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html) — Documentación del compilador principal utilizado en esta wiki sobre estándares, opciones, diagnóstico y construcción.
 
-Un proyecto real necesita una construcción reproducible. Aquí se pasa de un único g++ manual a targets de CMake, bibliotecas, opciones por target y configuraciones de build.
-
-Este bloque agrupa los conceptos **14.1–14.8**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
-
-## Mapa del apartado
-
-```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
-flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["14. Compiladores, CMake y estructura de proyectos"]
-    MAIN --> T1["14.1. Opciones de compilación útiles"]
-    MAIN --> T2["14.2. Estructura src/include/tests"]
-    MAIN --> T3["14.3. CMake mínimo y targets"]
-    MAIN --> T4["14.4. Bibliotecas con add_library"]
-    MAIN --> T5["14.5. PUBLIC, PRIVATE e INTERFACE"]
-    MAIN --> T6["14.6. Configure, build y generators"]
-    MAIN --> T7["14.7. Dependencias externas"]
-    MAIN --> T8["14.8. Instalación, export y paquetes"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-compiladores-cmake-y-estructura-de-proyectos" "Ir al apartado 14"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-1-opciones-de-compilacion-utiles" "Ir a 14.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-2-estructura-src-include-tests" "Ir a 14.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-3-cmake-minimo-y-targets" "Ir a 14.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-4-bibliotecas-con-add-library" "Ir a 14.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-5-public-private-e-interface" "Ir a 14.5"
-    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-6-configure-build-y-generators" "Ir a 14.6"
-    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-7-dependencias-externas" "Ir a 14.7"
-    click T8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#14-8-instalacion-export-y-paquetes" "Ir a 14.8"
-```
 
 <a id="14-1-opciones-de-compilacion-utiles"></a>
 
@@ -138,8 +142,7 @@ g++ -std=c++20 -Wall -Wextra -Wpedantic -g main.cpp -o app
 
 ### 14.1.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/14_compiladores_cmake_y_estructura_de_proyectos/01_opciones_de_compilacion_utiles.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Opciones de compilación útiles** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -204,7 +207,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Separar headers públicos, fuentes y tests hace visible la arquitectura. No existe una única estructura obligatoria, pero la elegida debe corresponder a targets reales.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -268,8 +271,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 14.2.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/14_compiladores_cmake_y_estructura_de_proyectos/02_estructura_src_include_tests.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Estructura src/include/tests** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -280,8 +282,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Árbol de directorios de un proyecto de biblioteca + ejecutable.
 
-**Ruta prevista:** `C++/assets/14_compiladores_cmake_y_estructura_de_proyectos/02_estructura_src_include_tests.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="14-2-6-buenas-practicas"></a>
@@ -345,7 +346,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 CMake describe targets y sus propiedades; no debe tratarse como una lista global de flags. Un ejecutable o biblioteca es la unidad sobre la que se adjuntan fuentes, includes, features y dependencias.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -420,8 +421,7 @@ target_compile_features(demo PRIVATE cxx_std_20)
 
 ### 14.3.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/14_compiladores_cmake_y_estructura_de_proyectos/03_cmake_minimo_y_targets.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **CMake mínimo y targets** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -531,8 +531,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 14.4.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/14_compiladores_cmake_y_estructura_de_proyectos/04_bibliotecas_con_add_library.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Bibliotecas con add_library** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -598,7 +597,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Estas palabras modelan requirements de uso. Una dependencia PRIVATE afecta al target; PUBLIC también a consumidores; INTERFACE solo a consumidores.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -675,8 +674,7 @@ target_link_libraries(app PRIVATE robot::core)
 
 ### 14.5.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/14_compiladores_cmake_y_estructura_de_proyectos/05_public_private_e_interface.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **PUBLIC, PRIVATE e INTERFACE** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -687,8 +685,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Diagrama de propagación de usage requirements.
 
-**Ruta prevista:** `C++/assets/14_compiladores_cmake_y_estructura_de_proyectos/05_public_private_e_interface.png`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 La imagen deberá mostrar el estado, flujo o relación entre elementos que no resulte igual de clara mediante texto o salida de terminal.
 
 <a id="14-5-7-buenas-practicas"></a>
@@ -752,7 +749,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 La construcción out-of-source mantiene artefactos fuera del código. -S/-B configura y cmake --build invoca el build tool generado; Ninja es una opción habitual en Linux.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -829,8 +826,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 14.6.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/14_compiladores_cmake_y_estructura_de_proyectos/06_configure_build_y_generators.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Configure, build y generators** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -841,8 +837,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Vídeo propio creando build/, compilando, modificando una fuente y recompilando incrementalmente.
 
-**Ruta prevista:** `C++/assets/14_compiladores_cmake_y_estructura_de_proyectos/06_configure_build_y_generators.mp4`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El vídeo será corto y demostrativo: deberá mostrar la ejecución o evolución temporal que una captura estática no puede representar adecuadamente.
 
 <a id="14-6-7-buenas-practicas"></a>
@@ -939,8 +934,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 14.7.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/14_compiladores_cmake_y_estructura_de_proyectos/07_dependencias_externas.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Dependencias externas** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1039,8 +1033,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 14.8.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/14_compiladores_cmake_y_estructura_de_proyectos/08_instalacion_export_y_paquetes.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Instalación, export y paquetes** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1095,16 +1088,16 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 14
+## 📝 Mini resumen del apartado 14
 
-- [ ] Puedo explicar **14.1. Opciones de compilación útiles** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **14.2. Estructura src/include/tests** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **14.3. CMake mínimo y targets** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **14.4. Bibliotecas con add_library** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **14.5. PUBLIC, PRIVATE e INTERFACE** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **14.6. Configure, build y generators** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **14.7. Dependencias externas** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **14.8. Instalación, export y paquetes** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **14.1. Opciones de compilación útiles** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **14.2. Estructura src/include/tests** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **14.3. CMake mínimo y targets** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **14.4. Bibliotecas con add_library** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **14.5. PUBLIC, PRIVATE e INTERFACE** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **14.6. Configure, build y generators** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **14.7. Dependencias externas** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **14.8. Instalación, export y paquetes** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#14-compiladores-cmake-y-estructura-de-proyectos)
 
@@ -1114,7 +1107,8 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 # 15. Debugging, sanitizers, análisis estático y testing
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
+
 
 - [cppreference — referencia de C++](https://en.cppreference.com/w/cpp/) — Referencia técnica para consultar las reglas, sintaxis y biblioteca estándar relacionadas con **Debugging, sanitizers, análisis estático y testing**.
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — Guía de buenas prácticas de C++ moderno, especialmente útil para diseño, interfaces, recursos, seguridad y mantenibilidad.
@@ -1122,44 +1116,41 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 - [Bjarne Stroustrup — Programming: Principles and Practice Using C++](https://www.stroustrup.com/programming.html) — Libro orientado al aprendizaje progresivo de programación y C++, adecuado para reforzar fundamentos y metodología.
 - [Bjarne Stroustrup — publicaciones y A Tour of C++](https://www.stroustrup.com/papers.html) — Material de Bjarne Stroustrup para contexto, diseño del lenguaje y evolución de C++.
 - [Clang — AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html) — Documentación de Clang/LLVM para sanitizers, análisis, diagnóstico y herramientas del ecosistema C++.
+
+La calidad no depende de leer el código y confiar. Se combinan warnings, debugger, sanitizers, análisis estático, formateo y tests automáticos.
+Este bloque agrupa los conceptos **15.1–15.8**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
+
+## 🧠 Mapa del apartado 15
+
+```mermaid
+flowchart LR
+    SEC["15. Debugging, sanitizers, análisis estático y testing"]
+    SEC --> A15_1["15.1. Warnings como primera línea de defensa"]
+    click A15_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-1-warnings-como-primera-linea-de-defensa" "Ir a 15.1"
+    SEC --> A15_2["15.2. GDB: breakpoints, step, backtrace y variables"]
+    click A15_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-2-gdb-breakpoints-step-backtrace-y-variables" "Ir a 15.2"
+    SEC --> A15_3["15.3. AddressSanitizer y UBSan"]
+    click A15_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-3-addresssanitizer-y-ubsan" "Ir a 15.3"
+    SEC --> A15_4["15.4. Valgrind como herramienta complementaria"]
+    click A15_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-4-valgrind-como-herramienta-complementaria" "Ir a 15.4"
+    SEC --> A15_5["15.5. clang-format y clang-tidy"]
+    click A15_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-5-clang-format-y-clang-tidy" "Ir a 15.5"
+    SEC --> A15_6["15.6. GoogleTest: unidades y fixtures"]
+    click A15_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-6-googletest-unidades-y-fixtures" "Ir a 15.6"
+    SEC --> A15_7["15.7. CTest e integración con CMake"]
+    click A15_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-7-ctest-e-integracion-con-cmake" "Ir a 15.7"
+    SEC --> A15_8["15.8. Diseño para testabilidad"]
+    click A15_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-8-diseno-para-testabilidad" "Ir a 15.8"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-debugging-sanitizers-analisis-estatico-y-testing" "Ir al apartado 15"
+```
+
+### 📎 Recursos complementarios
+
 - [Clang — UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html) — Documentación de Clang/LLVM para sanitizers, análisis, diagnóstico y herramientas del ecosistema C++.
 - [Clang documentation](https://clang.llvm.org/docs/) — Documentación de Clang/LLVM para sanitizers, análisis, diagnóstico y herramientas del ecosistema C++.
 - [GoogleTest — User Guide](https://google.github.io/googletest/) — Documentación oficial de GoogleTest para pruebas unitarias, fixtures e integración con CMake.
 - [GoogleTest — CMake quickstart](https://google.github.io/googletest/quickstart-cmake.html) — Documentación oficial de CMake para targets, dependencias y construcción reproducible de proyectos C++.
 
-La calidad no depende de leer el código y confiar. Se combinan warnings, debugger, sanitizers, análisis estático, formateo y tests automáticos.
-
-Este bloque agrupa los conceptos **15.1–15.8**. La lectura recomendada sigue la numeración, porque cada subapartado prepara vocabulario o reglas que reaparecen en los siguientes.
-
-## Mapa del apartado
-
-```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
-flowchart LR
-    CPP(["C++"])
-    CPP --> MAIN["15. Debugging, sanitizers, análisis estático y testing"]
-    MAIN --> T1["15.1. Warnings como primera línea de defensa"]
-    MAIN --> T2["15.2. GDB: breakpoints, step, backtrace y variables"]
-    MAIN --> T3["15.3. AddressSanitizer y UBSan"]
-    MAIN --> T4["15.4. Valgrind como herramienta complementaria"]
-    MAIN --> T5["15.5. clang-format y clang-tidy"]
-    MAIN --> T6["15.6. GoogleTest: unidades y fixtures"]
-    MAIN --> T7["15.7. CTest e integración con CMake"]
-    MAIN --> T8["15.8. Diseño para testabilidad"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef main fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    class CPP root;
-    class MAIN main;
-    click MAIN "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-debugging-sanitizers-analisis-estatico-y-testing" "Ir al apartado 15"
-    click T1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-1-warnings-como-primera-linea-de-defensa" "Ir a 15.1"
-    click T2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-2-gdb-breakpoints-step-backtrace-y-variables" "Ir a 15.2"
-    click T3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-3-addresssanitizer-y-ubsan" "Ir a 15.3"
-    click T4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-4-valgrind-como-herramienta-complementaria" "Ir a 15.4"
-    click T5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-5-clang-format-y-clang-tidy" "Ir a 15.5"
-    click T6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-6-googletest-unidades-y-fixtures" "Ir a 15.6"
-    click T7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-7-ctest-e-integracion-con-cmake" "Ir a 15.7"
-    click T8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(8)#15-8-diseno-para-testabilidad" "Ir a 15.8"
-```
 
 <a id="15-1-warnings-como-primera-linea-de-defensa"></a>
 
@@ -1201,8 +1192,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 15.1.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/15_debugging_sanitizers_analisis_estatico_y_testing/01_warnings_como_primera_linea_de_defensa.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Warnings como primera línea de defensa** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1266,7 +1256,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 GDB permite detener el proceso y observar estado real. Compilar con -g preserva información útil para relacionar instrucciones con el código fuente.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1343,8 +1333,7 @@ gdb ./demo
 
 ### 15.2.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/15_debugging_sanitizers_analisis_estatico_y_testing/02_gdb_breakpoints_step_backtrace_y_variables.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **GDB: breakpoints, step, backtrace y variables** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1355,8 +1344,7 @@ Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al cód
 
 Vídeo propio con un bug lógico sencillo, breakpoint, inspección y corrección.
 
-**Ruta prevista:** `C++/assets/15_debugging_sanitizers_analisis_estatico_y_testing/02_gdb_breakpoints_step_backtrace_y_variables.mp4`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El vídeo será corto y demostrativo: deberá mostrar la ejecución o evolución temporal que una captura estática no puede representar adecuadamente.
 
 <a id="15-2-7-buenas-practicas"></a>
@@ -1420,7 +1408,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ASan instrumenta accesos de memoria; UBSan añade comprobaciones de varias formas de comportamiento indefinido. Son herramientas de test, no características que deban quedar activas en un binario de producción sin evaluar el contexto.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1492,8 +1480,7 @@ g++ -std=c++20 -O1 -g -fsanitize=address,undefined demo.cpp -o demo
 
 ### 15.3.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/15_debugging_sanitizers_analisis_estatico_y_testing/03_addresssanitizer_y_ubsan.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **AddressSanitizer y UBSan** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1591,8 +1578,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 15.4.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/15_debugging_sanitizers_analisis_estatico_y_testing/04_valgrind_como_herramienta_complementaria.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Valgrind como herramienta complementaria** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1690,8 +1676,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 15.5.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/15_debugging_sanitizers_analisis_estatico_y_testing/05_clang_format_y_clang_tidy.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **clang-format y clang-tidy** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1757,7 +1742,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 Un test unitario verifica una unidad pequeña con entradas controladas. GoogleTest proporciona TEST, TEST_F y familias de EXPECT/ASSERT.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1836,8 +1821,7 @@ El fragmento es deliberadamente corto: el programa completo se almacenará en el
 
 ### 15.6.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/15_debugging_sanitizers_analisis_estatico_y_testing/06_googletest_unidades_y_fixtures.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **GoogleTest: unidades y fixtures** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -1903,7 +1887,7 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 enable_testing y gtest_discover_tests permiten que el build system descubra y ejecute tests desde ctest, evitando scripts ad hoc.
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
@@ -1976,8 +1960,7 @@ ctest --test-dir build --output-on-failure
 
 ### 15.7.5. Código ejemplo previsto
 
-**Ruta prevista:** `C++/15_debugging_sanitizers_analisis_estatico_y_testing/07_ctest_e_integracion_con_cmake.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **CTest e integración con CMake** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2076,8 +2059,7 @@ Para analizar código de este tema conviene responder, en este orden:
 
 ### 15.8.4. Código ejemplo previsto
 
-**Ruta prevista:** `C++/15_debugging_sanitizers_analisis_estatico_y_testing/08_diseno_para_testabilidad.cpp`
-
+> **TODO:** definir la ruta de este recurso cuando exista en el repositorio.
 El código completo deberá aislar **Diseño para testabilidad** en un ejemplo ejecutable y pequeño. Mostrará el caso correcto y, cuando aporte valor didáctico, un caso alternativo o un error controlado para comparar comportamientos.
 
 Cuando el archivo exista, esta ruta se sustituirá por un enlace directo al código del repositorio.
@@ -2132,36 +2114,33 @@ Quedarse en la sintaxis e ignorar precondiciones, conversiones, tiempo de vida o
 
 ---
 
-## 🧠 Qué deberías saber después del apartado 15
+## 📝 Mini resumen del apartado 15
 
-- [ ] Puedo explicar **15.1. Warnings como primera línea de defensa** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **15.2. GDB: breakpoints, step, backtrace y variables** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **15.3. AddressSanitizer y UBSan** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **15.4. Valgrind como herramienta complementaria** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **15.5. clang-format y clang-tidy** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **15.6. GoogleTest: unidades y fixtures** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **15.7. CTest e integración con CMake** y reconocer un ejemplo correcto de uso.
-- [ ] Puedo explicar **15.8. Diseño para testabilidad** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **15.1. Warnings como primera línea de defensa** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **15.2. GDB: breakpoints, step, backtrace y variables** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **15.3. AddressSanitizer y UBSan** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **15.4. Valgrind como herramienta complementaria** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **15.5. clang-format y clang-tidy** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **15.6. GoogleTest: unidades y fixtures** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **15.7. CTest e integración con CMake** y reconocer un ejemplo correcto de uso.
+- Puedo explicar **15.8. Diseño para testabilidad** y reconocer un ejemplo correcto de uso.
 
 [⬆️ Volver al mapa del apartado](#15-debugging-sanitizers-analisis-estatico-y-testing)
 ---
 
 <a id="continuacion"></a>
 
+---
+
 ## ➡️ Continuación de la hoja
 
 ### [C++ (9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9))
 
-La siguiente página continúa con:
+- **16–17. Eigen y consumo de bibliotecas externas → Rendimiento, coste y diseño eficiente**
 
-- **16. Eigen y consumo de bibliotecas externas**
-- **16.1. Qué aporta una biblioteca externa**
+### [C++ (10) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(10))
 
-> **Siguiente lectura recomendada:**  
-> [16.1. Qué aporta una biblioteca externa](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(9)#16-1-que-aporta-una-biblioteca-externa)
+- **18. Síntesis, práctica integradora y conexiones**
 
----
-
-[⬆️ Volver al índice de esta página](#indice-pagina-8)  
-[⬅️ Volver a la página anterior](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-(7))  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
+[⬆️ Volver al índice de esta página](#indice-cpp-8)  
+[🏠 Volver al índice principal de C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp#indice)

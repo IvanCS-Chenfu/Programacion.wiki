@@ -2,15 +2,21 @@
 
 # Python (2)
 
-> Continuación de la hoja **Python**. Esta página contiene los apartados **4 a 5** del temario general.
+> Continuación de la hoja **Python**. Esta página reúne los apartados **4–5** del temario general.
 
 ## ⬅️ Páginas anteriores
 
 - [Volver a Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
-- [Ir a Python-(3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
+- [Ir a Python (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
+- [Ir a Python (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
+- [Ir a Python (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
+- [Ir a Python (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
+- [Ir a Python (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
+- [Ir a Python (8)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
+- [Ir a Python (9)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
 
 ---
 
@@ -18,7 +24,7 @@
 
 ## 📑 Índice de esta página
 
-4. **Colecciones y estructuras de datos fundamentales**
+4. [Colecciones y estructuras de datos fundamentales](#4-colecciones-y-estructuras-de-datos-fundamentales)
    - [4.1. Listas: creación, acceso y métodos](#4-1-listas-creacion-acceso-y-metodos)
    - [4.2. Tuplas y registros inmutables simples](#4-2-tuplas-y-registros-inmutables-simples)
    - [4.3. Diccionarios: claves, valores y acceso seguro](#4-3-diccionarios-claves-valores-y-acceso-seguro)
@@ -28,7 +34,7 @@
    - [4.7. Comprehensions de listas, conjuntos y diccionarios](#4-7-comprehensions-de-listas-conjuntos-y-diccionarios)
    - [4.8. collections: deque, Counter, defaultdict y namedtuple](#4-8-collections-deque-counter-defaultdict-y-namedtuple)
    - [4.9. Elegir estructura y razonar sobre complejidad](#4-9-elegir-estructura-y-razonar-sobre-complejidad)
-5. **Funciones, ámbito y programación funcional**
+5. [Funciones, ámbito y programación funcional](#5-funciones-ambito-y-programacion-funcional)
    - [5.1. Definir funciones, parámetros y return](#5-1-definir-funciones-parametros-y-return)
    - [5.2. Parámetros posicionales, nombrados, posicional-only y keyword-only](#5-2-parametros-posicionales-nombrados-posicional-only-y-keyword-only)
    - [5.3. Valores por defecto y trampa de los mutables](#5-3-valores-por-defecto-y-trampa-de-los-mutables)
@@ -47,7 +53,7 @@
 
 Las colecciones de Python forman el núcleo práctico del lenguaje. Este bloque estudia listas, tuplas, diccionarios y conjuntos no solo desde su sintaxis, sino desde su **semántica**, complejidad aproximada, mutabilidad y elección según el problema. También se desarrollan slicing, unpacking y comprehensions.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [Data Structures](https://docs.python.org/3.14/tutorial/datastructures.html)
 - [Built-in types](https://docs.python.org/3.14/library/stdtypes.html)
@@ -55,48 +61,30 @@ Las colecciones de Python forman el núcleo práctico del lenguaje. Este bloque 
 
 > Estas fuentes sirven como referencia técnica del apartado. La explicación de la wiki se organiza pedagógicamente y no pretende copiar la estructura de la documentación oficial.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 4
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    P([Python])
-    S["4. Colecciones y estructuras de datos<br/>fundamentales"]
-    P --> S
-    S --> A1["4.1. Listas: creación, acceso y<br/>métodos"]
-    S --> A2["4.2. Tuplas y registros inmutables<br/>simples"]
-    S --> A3["4.3. Diccionarios: claves, valores y<br/>acceso seguro"]
-    S --> A4["4.4. Conjuntos y frozenset"]
-    S --> A5["4.5. Indexación y slicing"]
-    S --> A6["4.6. Packing, unpacking y operador<br/>estrella"]
-    S --> A7["4.7. Comprehensions de listas,<br/>conjuntos y diccionarios"]
-    S --> A8["4.8. collections: deque, Counter,<br/>defaultdict y namedtuple"]
-    S --> A9["4.9. Elegir estructura y razonar sobre<br/>complejidad"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class P root;
-    class S section;
-    class A1 item;
-    class A2 item;
-    class A3 item;
-    class A4 item;
-    class A5 item;
-    class A6 item;
-    class A7 item;
-    class A8 item;
-    class A9 item;
-    click P "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#inicio" "Ir a Python"
-    click S "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-colecciones-y-estructuras-de-datos-fundamentales" "Ir al apartado 4"
-    click A1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-1-listas-creacion-acceso-y-metodos" "Ir a 4.1"
-    click A2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-2-tuplas-y-registros-inmutables-simples" "Ir a 4.2"
-    click A3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-3-diccionarios-claves-valores-y-acceso-seguro" "Ir a 4.3"
-    click A4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-4-conjuntos-y-frozenset" "Ir a 4.4"
-    click A5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-5-indexacion-y-slicing" "Ir a 4.5"
-    click A6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-6-packing-unpacking-y-operador-estrella" "Ir a 4.6"
-    click A7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-7-comprehensions-de-listas-conjuntos-y-diccionarios" "Ir a 4.7"
-    click A8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-8-collections-deque-counter-defaultdict-y-namedtuple" "Ir a 4.8"
-    click A9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-9-elegir-estructura-y-razonar-sobre-complejidad" "Ir a 4.9"
+    SEC["4. Colecciones y estructuras de datos fundamentales"]
+    SEC --> A4_1["4.1. Listas: creación, acceso y métodos"]
+    click A4_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-1-listas-creacion-acceso-y-metodos" "Ir a 4.1"
+    SEC --> A4_2["4.2. Tuplas y registros inmutables simples"]
+    click A4_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-2-tuplas-y-registros-inmutables-simples" "Ir a 4.2"
+    SEC --> A4_3["4.3. Diccionarios: claves, valores y acceso seguro"]
+    click A4_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-3-diccionarios-claves-valores-y-acceso-seguro" "Ir a 4.3"
+    SEC --> A4_4["4.4. Conjuntos y frozenset"]
+    click A4_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-4-conjuntos-y-frozenset" "Ir a 4.4"
+    SEC --> A4_5["4.5. Indexación y slicing"]
+    click A4_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-5-indexacion-y-slicing" "Ir a 4.5"
+    SEC --> A4_6["4.6. Packing, unpacking y operador estrella"]
+    click A4_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-6-packing-unpacking-y-operador-estrella" "Ir a 4.6"
+    SEC --> A4_7["4.7. Comprehensions de listas, conjuntos y diccionarios"]
+    click A4_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-7-comprehensions-de-listas-conjuntos-y-diccionarios" "Ir a 4.7"
+    SEC --> A4_8["4.8. collections: deque, Counter, defaultdict y namedtuple"]
+    click A4_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-8-collections-deque-counter-defaultdict-y-namedtuple" "Ir a 4.8"
+    SEC --> A4_9["4.9. Elegir estructura y razonar sobre complejidad"]
+    click A4_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-9-elegir-estructura-y-razonar-sobre-complejidad" "Ir a 4.9"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#4-colecciones-y-estructuras-de-datos-fundamentales" "Ir al apartado 4"
 ```
 
 ---
@@ -109,7 +97,7 @@ flowchart LR
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -205,7 +193,7 @@ Una lista es una secuencia mutable y ordenada, adecuada cuando la colección cam
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -296,7 +284,7 @@ Una tupla es una secuencia inmutable que expresa una agrupación fija de valores
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -397,7 +385,7 @@ Un diccionario asocia claves hashables con valores y preserva el orden de inserc
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -493,7 +481,7 @@ Un conjunto representa elementos únicos y facilita pertenencia, unión, interse
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -584,7 +572,7 @@ El slicing permite seleccionar subsecuencias mediante `inicio:fin:paso` y funcio
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -678,7 +666,7 @@ El desempaquetado asigna estructuras completas de forma declarativa y el operado
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -771,7 +759,7 @@ Las comprehensions combinan transformación y filtrado en una construcción comp
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -865,7 +853,7 @@ La biblioteca estándar ofrece estructuras especializadas que evitan reinventar 
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -953,7 +941,7 @@ La elección entre list, dict y set depende de operaciones dominantes, semántic
 
 Las funciones permiten crear unidades reutilizables con una interfaz clara. Este bloque cubre parámetros modernos, `*args`/`**kwargs`, reglas LEGB, closures, `lambda`, funciones como objetos y recursividad. También se introduce el error clásico de los argumentos mutables por defecto.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [Defining Functions](https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions)
 - [More on Defining Functions](https://docs.python.org/3.14/tutorial/controlflow.html#more-on-defining-functions)
@@ -962,48 +950,30 @@ Las funciones permiten crear unidades reutilizables con una interfaz clara. Este
 
 > Estas fuentes sirven como referencia técnica del apartado. La explicación de la wiki se organiza pedagógicamente y no pretende copiar la estructura de la documentación oficial.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 5
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": true, "htmlLabels": true, "curve": "basis"}, "theme": "default"}}%%
 flowchart LR
-    P([Python])
-    S["5. Funciones, ámbito y programación<br/>funcional"]
-    P --> S
-    S --> A1["5.1. Definir funciones, parámetros y<br/>return"]
-    S --> A2["5.2. Parámetros posicionales,<br/>nombrados, posicional-only y<br/>keyword-only"]
-    S --> A3["5.3. Valores por defecto y trampa de<br/>los mutables"]
-    S --> A4["5.4. *args, **kwargs y desempaquetado<br/>en llamadas"]
-    S --> A5["5.5. Ámbito LEGB, global y nonlocal"]
-    S --> A6["5.6. Funciones como objetos, lambda y<br/>orden superior"]
-    S --> A7["5.7. Closures y factorías de funciones"]
-    S --> A8["5.8. Recursividad y sus límites<br/>prácticos"]
-    S --> A9["5.9. Docstrings y anotaciones como<br/>contrato legible"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class P root;
-    class S section;
-    class A1 item;
-    class A2 item;
-    class A3 item;
-    class A4 item;
-    class A5 item;
-    class A6 item;
-    class A7 item;
-    class A8 item;
-    class A9 item;
-    click P "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#inicio" "Ir a Python"
-    click S "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-funciones-ambito-y-programacion-funcional" "Ir al apartado 5"
-    click A1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-1-definir-funciones-parametros-y-return" "Ir a 5.1"
-    click A2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-2-parametros-posicionales-nombrados-posicional-only-y-keyword-only" "Ir a 5.2"
-    click A3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-3-valores-por-defecto-y-trampa-de-los-mutables" "Ir a 5.3"
-    click A4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-4-starargs-starstarkwargs-y-desempaquetado-en-llamadas" "Ir a 5.4"
-    click A5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-5-ambito-legb-global-y-nonlocal" "Ir a 5.5"
-    click A6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-6-funciones-como-objetos-lambda-y-orden-superior" "Ir a 5.6"
-    click A7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-7-closures-y-factorias-de-funciones" "Ir a 5.7"
-    click A8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-8-recursividad-y-sus-limites-practicos" "Ir a 5.8"
-    click A9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-9-docstrings-y-anotaciones-como-contrato-legible" "Ir a 5.9"
+    SEC["5. Funciones, ámbito y programación funcional"]
+    SEC --> A5_1["5.1. Definir funciones, parámetros y return"]
+    click A5_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-1-definir-funciones-parametros-y-return" "Ir a 5.1"
+    SEC --> A5_2["5.2. Parámetros posicionales, nombrados, posicional-only y keyword-only"]
+    click A5_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-2-parametros-posicionales-nombrados-posicional-only-y-keyword-only" "Ir a 5.2"
+    SEC --> A5_3["5.3. Valores por defecto y trampa de los mutables"]
+    click A5_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-3-valores-por-defecto-y-trampa-de-los-mutables" "Ir a 5.3"
+    SEC --> A5_4["5.4. *args, **kwargs y desempaquetado en llamadas"]
+    click A5_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-4-starargs-starstarkwargs-y-desempaquetado-en-llamadas" "Ir a 5.4"
+    SEC --> A5_5["5.5. Ámbito LEGB, global y nonlocal"]
+    click A5_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-5-ambito-legb-global-y-nonlocal" "Ir a 5.5"
+    SEC --> A5_6["5.6. Funciones como objetos, lambda y orden superior"]
+    click A5_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-6-funciones-como-objetos-lambda-y-orden-superior" "Ir a 5.6"
+    SEC --> A5_7["5.7. Closures y factorías de funciones"]
+    click A5_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-7-closures-y-factorias-de-funciones" "Ir a 5.7"
+    SEC --> A5_8["5.8. Recursividad y sus límites prácticos"]
+    click A5_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-8-recursividad-y-sus-limites-practicos" "Ir a 5.8"
+    SEC --> A5_9["5.9. Docstrings y anotaciones como contrato legible"]
+    click A5_9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-9-docstrings-y-anotaciones-como-contrato-legible" "Ir a 5.9"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(2)#5-funciones-ambito-y-programacion-funcional" "Ir al apartado 5"
 ```
 
 ---
@@ -1016,7 +986,7 @@ flowchart LR
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1112,7 +1082,7 @@ Una función encapsula una operación y define un contrato entre entradas, compo
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1205,7 +1175,7 @@ Python permite diseñar con precisión cómo debe llamarse una función. Convien
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1298,7 +1268,7 @@ Los valores por defecto se evalúan cuando se define la función, no en cada lla
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1388,7 +1358,7 @@ Crea un wrapper que registre el nombre de una función y reenvíe todos sus argu
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1487,7 +1457,7 @@ La resolución de nombres sigue aproximadamente Local → Enclosing → Global �
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1590,7 +1560,7 @@ Las funciones pueden almacenarse, pasarse como argumentos y devolverse. Conviene
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1682,7 +1652,7 @@ Una closure conserva acceso a variables del entorno léxico donde fue creada. Co
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1775,7 +1745,7 @@ Una función recursiva se llama a sí misma; en Python no siempre es la estrateg
 
 ---
 
-### Mapa del subapartado
+### 🧠 Mapa del subapartado
 
 ```mermaid
 flowchart LR
@@ -1860,15 +1830,37 @@ Una buena función explica qué recibe, qué devuelve y qué errores puede produ
 
 <a id="continuacion"></a>
 
-## ➡️ Continuación de la hoja
-
-### [Python-(3) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
-
-La siguiente página continúa con **6. Módulos, paquetes y biblioteca estándar**.
-
-> **Siguiente lectura recomendada:** [6.1. Módulos, import y espacio de nombres](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3)#6-1-modulos-import-y-espacio-de-nombres)
-
 ---
 
+## ➡️ Continuación de la hoja
+
+### [Python (3) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(3))
+
+- **6–7. Módulos, paquetes y biblioteca estándar → Errores, excepciones, archivos y diagnóstico**
+
+### [Python (4) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(4))
+
+- **8. Programación orientada a objetos en Python**
+
+### [Python (5) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(5))
+
+- **9. Iteración, generadores, decoradores y patrones Pythonic**
+
+### [Python (6) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(6))
+
+- **10–11. Typing, testing, calidad y herramientas de proyecto → Programación asíncrona con async, await y asyncio**
+
+### [Python (7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(7))
+
+- **12. NumPy: cálculo numérico y arrays multidimensionales**
+
+### [Python (8) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(8))
+
+- **13. Matplotlib: visualización y representación de resultados**
+
+### [Python (9) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python-(9))
+
+- **14–15. Modelo de ejecución avanzado, memoria y rendimiento → Resumen, códigos y conexiones**
+
 [⬆️ Volver al índice de esta página](#indice-python-2)  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
+[🏠 Volver al índice principal de Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python#indice)

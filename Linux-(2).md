@@ -2,15 +2,19 @@
 
 # Linux (2)
 
-> Continuación de la hoja **Linux**. Esta página desarrolla los apartados **4 a 5**.
+> Continuación de la hoja **Linux**. Esta página reúne los apartados **4–5** del temario general.
 
 ## ⬅️ Páginas anteriores
 
 - [Volver a Linux](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux)
 
-## ➡️ Página siguiente
+## ➡️ Páginas siguientes
 
 - [Ir a Linux (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3))
+- [Ir a Linux (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4))
+- [Ir a Linux (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5))
+- [Ir a Linux (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6))
+- [Ir a Linux (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7))
 
 ---
 
@@ -18,7 +22,7 @@
 
 ## 📑 Índice de esta página
 
-4. **Entrada/salida, redirecciones, búsqueda y procesamiento de texto**
+4. [Entrada/salida, redirecciones, búsqueda y procesamiento de texto](#4-entrada-salida-redirecciones-busqueda-y-procesamiento-de-texto)
    - [4.1. stdin, stdout y stderr](#4-1-stdin-stdout-y-stderr)
    - [4.2. Redirecciones: >, >>, <, 2> y &>](#4-2-redirecciones-2-y-y)
    - [4.3. Pipelines con | y tee](#4-3-pipelines-con-y-tee)
@@ -26,7 +30,7 @@
    - [4.5. Buscar archivos: find, locate, which, type y whereis](#4-5-buscar-archivos-find-locate-which-type-y-whereis)
    - [4.6. Ordenar y transformar: sort, uniq, cut, tr, paste y column](#4-6-ordenar-y-transformar-sort-uniq-cut-tr-paste-y-column)
    - [4.7. xargs y nombres de archivo seguros](#4-7-xargs-y-nombres-de-archivo-seguros)
-5. **Usuarios, grupos, permisos y sudo**
+5. [Usuarios, grupos, permisos y sudo](#5-usuarios-grupos-permisos-y-sudo)
    - [5.1. Usuarios, grupos e identidad](#5-1-usuarios-grupos-e-identidad)
    - [5.2. Modelo rwx para usuario, grupo y otros](#5-2-modelo-rwx-para-usuario-grupo-y-otros)
    - [5.3. chmod: forma simbólica y octal](#5-3-chmod-forma-simbolica-y-octal)
@@ -38,55 +42,39 @@
 
 ---
 
-
 <a id="4-entrada-salida-redirecciones-busqueda-y-procesamiento-de-texto"></a>
 
 # 4. Entrada/salida, redirecciones, búsqueda y procesamiento de texto
 
 La terminal se vuelve realmente potente cuando los programas dejan de verse como órdenes aisladas y pasan a conectarse entre sí. Linux utiliza flujos estándar para entrada, salida y errores; Bash permite redirigir esos flujos y construir pipelines. Sobre esa base se combinan `grep`, `find`, `sort`, `cut`, `tee` y otras herramientas pequeñas para resolver tareas complejas sin escribir un programa grande.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [GNU Bash — Redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html) — Referencia oficial sobre `>`, `>>`, `<`, descriptores y redirecciones de Bash.
 - [GNU Grep Manual](https://www.gnu.org/software/grep/manual/) — Documentación oficial de `grep` y expresiones regulares.
 - [GNU Findutils Manual](https://www.gnu.org/software/findutils/manual/) — Referencia para `find`, `locate` y `xargs`.
 - [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/) — Documentación de `sort`, `uniq`, `cut`, `tr`, `tee`, `head`, `tail` y otras herramientas de texto.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 4
 
 ```mermaid
 flowchart LR
-    L([Linux])
-    SEC4["4. Entrada/salida, redirecciones, búsqueda y procesamiento de texto"]
-    L --> SEC4
-    SEC4 --> A4_1["4.1. stdin, stdout y stderr"]
-    SEC4 --> A4_2["4.2. Redirecciones: >, >>, <, 2> y &>"]
-    SEC4 --> A4_3["4.3. Pipelines con | y tee"]
-    SEC4 --> A4_4["4.4. Buscar dentro de texto<br/>con grep y expresiones regulares"]
-    SEC4 --> A4_5["4.5. Buscar archivos: find,<br/>locate, which, type y whereis"]
-    SEC4 --> A4_6["4.6. Ordenar y transformar: sort,<br/>uniq, cut, tr, paste y column"]
-    SEC4 --> A4_7["4.7. xargs y nombres de archivo seguros"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class L root;
-    class SEC4 section;
-    class A4_1 item;
-    class A4_2 item;
-    class A4_3 item;
-    class A4_4 item;
-    class A4_5 item;
-    class A4_6 item;
-    class A4_7 item;
-    click L "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#linux" "Ir a Linux"
-    click SEC4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-entrada-salida-redirecciones-busqueda-y-procesamiento-de-texto" "Ir al apartado 4"
+    SEC["4. Entrada/salida, redirecciones, búsqueda y procesamiento de texto"]
+    SEC --> A4_1["4.1. stdin, stdout y stderr"]
     click A4_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-1-stdin-stdout-y-stderr" "Ir a 4.1"
+    SEC --> A4_2["4.2. Redirecciones: >, >>, <, 2> y &>"]
     click A4_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-2-redirecciones-2-y-y" "Ir a 4.2"
+    SEC --> A4_3["4.3. Pipelines con | y tee"]
     click A4_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-3-pipelines-con-y-tee" "Ir a 4.3"
+    SEC --> A4_4["4.4. Buscar dentro de texto con grep y expresiones regulares"]
     click A4_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-4-buscar-dentro-de-texto-con-grep-y-expresiones-regulares" "Ir a 4.4"
+    SEC --> A4_5["4.5. Buscar archivos: find, locate, which, type y whereis"]
     click A4_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-5-buscar-archivos-find-locate-which-type-y-whereis" "Ir a 4.5"
+    SEC --> A4_6["4.6. Ordenar y transformar: sort, uniq, cut, tr, paste y column"]
     click A4_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-6-ordenar-y-transformar-sort-uniq-cut-tr-paste-y-column" "Ir a 4.6"
+    SEC --> A4_7["4.7. xargs y nombres de archivo seguros"]
     click A4_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-7-xargs-y-nombres-de-archivo-seguros" "Ir a 4.7"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-entrada-salida-redirecciones-busqueda-y-procesamiento-de-texto" "Ir al apartado 4"
 ```
 
 <a id="4-1-stdin-stdout-y-stderr"></a>
@@ -255,50 +243,34 @@ El objetivo no es memorizar una “receta mágica”, sino entender cómo se tra
 
 Linux es multiusuario y aplica permisos sobre archivos, directorios y procesos. Comprender `rwx`, propietarios, grupos y `sudo` evita dos extremos: trabajar sin permisos suficientes o resolver cualquier problema ejecutándolo todo como root. Este apartado desarrolla el modelo normal y deja ACLs como ampliación para casos donde los permisos tradicionales no bastan.
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [GNU Coreutils — File permissions](https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html) — Referencia oficial de permisos y utilidades como `chmod`, `chown` y `chgrp`.
 - [Ubuntu Server — User management](https://ubuntu.com/server/docs/how-to/security/user-management/) — Guía de Ubuntu para usuarios, grupos y administración básica.
 - [sudo manual](https://www.sudo.ws/docs/man/sudo.man/) — Documentación oficial de `sudo`, su ejecución y opciones.
 
-## Mapa del apartado
+## 🧠 Mapa del apartado 5
 
 ```mermaid
 flowchart LR
-    L([Linux])
-    SEC5["5. Usuarios, grupos, permisos y sudo"]
-    L --> SEC5
-    SEC5 --> A5_1["5.1. Usuarios, grupos e identidad"]
-    SEC5 --> A5_2["5.2. Modelo rwx para usuario, grupo y otros"]
-    SEC5 --> A5_3["5.3. chmod: forma simbólica y octal"]
-    SEC5 --> A5_4["5.4. chown y chgrp"]
-    SEC5 --> A5_5["5.5. sudo y el usuario root"]
-    SEC5 --> A5_6["5.6. umask y permisos por defecto"]
-    SEC5 --> A5_7["5.7. Permisos en directorios"]
-    SEC5 --> A5_8["5.8. ACLs: permisos adicionales<br/>cuando rwx no basta"]
-    classDef root fill:#f3f0ff,stroke:#6f42c1,stroke-width:2px;
-    classDef section fill:#eef6ff,stroke:#0969da,stroke-width:1.5px;
-    classDef item fill:#ffffff,stroke:#8c959f,stroke-width:1px;
-    class L root;
-    class SEC5 section;
-    class A5_1 item;
-    class A5_2 item;
-    class A5_3 item;
-    class A5_4 item;
-    class A5_5 item;
-    class A5_6 item;
-    class A5_7 item;
-    class A5_8 item;
-    click L "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#linux" "Ir a Linux"
-    click SEC5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-usuarios-grupos-permisos-y-sudo" "Ir al apartado 5"
+    SEC["5. Usuarios, grupos, permisos y sudo"]
+    SEC --> A5_1["5.1. Usuarios, grupos e identidad"]
     click A5_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-1-usuarios-grupos-e-identidad" "Ir a 5.1"
+    SEC --> A5_2["5.2. Modelo rwx para usuario, grupo y otros"]
     click A5_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-2-modelo-rwx-para-usuario-grupo-y-otros" "Ir a 5.2"
+    SEC --> A5_3["5.3. chmod: forma simbólica y octal"]
     click A5_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-3-chmod-forma-simbolica-y-octal" "Ir a 5.3"
+    SEC --> A5_4["5.4. chown y chgrp"]
     click A5_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-4-chown-y-chgrp" "Ir a 5.4"
+    SEC --> A5_5["5.5. sudo y el usuario root"]
     click A5_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-5-sudo-y-el-usuario-root" "Ir a 5.5"
+    SEC --> A5_6["5.6. umask y permisos por defecto"]
     click A5_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-6-umask-y-permisos-por-defecto" "Ir a 5.6"
+    SEC --> A5_7["5.7. Permisos en directorios"]
     click A5_7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-7-permisos-en-directorios" "Ir a 5.7"
+    SEC --> A5_8["5.8. ACLs: permisos adicionales cuando rwx no basta"]
     click A5_8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-8-acls-permisos-adicionales-cuando-rwx-no-basta" "Ir a 5.8"
+    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-usuarios-grupos-permisos-y-sudo" "Ir al apartado 5"
 ```
 
 <a id="5-1-usuarios-grupos-e-identidad"></a>
@@ -460,14 +432,29 @@ No son la primera herramienta que debe aprender un principiante, pero conviene s
 
 <a id="continuacion"></a>
 
+---
+
 ## ➡️ Continuación de la hoja
 
 ### [Linux (3) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3))
 
-La siguiente página comienza con:
+- **6–8. Procesos, trabajos y señales → Red, diagnóstico y acceso remoto**
 
-- **6. Procesos, trabajos y señales**
-- [6.1. Proceso, PID, PPID y árbol de procesos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-1-proceso-pid-ppid-y-arbol-de-procesos)
+### [Linux (4) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4))
+
+- **9–10. Servicios, systemd y logs → Variables de entorno, PATH, .bashrc y archivos de inicio**
+
+### [Linux (5) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5))
+
+- **11–12. Bash scripting: fundamentos → Bash robusto y automatización**
+
+### [Linux (6) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6))
+
+- **13. Herramientas de desarrollo en Linux**
+
+### [Linux (7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7))
+
+- **14–15. Ejercicios y práctica integradora de Linux → Resumen, recursos previstos y conexiones**
 
 [⬆️ Volver al índice de esta página](#indice-linux-2)  
-[🏠 Volver a la primera página](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux)
+[🏠 Volver al índice principal de Linux](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#indice)
