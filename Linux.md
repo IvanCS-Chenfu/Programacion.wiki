@@ -1,796 +1,151 @@
-<a id="inicio"></a>
-<a id="linux"></a>
+# Linux en Ubuntu 24.04
 
-# Linux
+Este tema comienza sin experiencia previa y avanza hasta tareas habituales de administración y automatización. Linux es el kernel; Ubuntu es una distribución que integra el kernel con utilidades, servicios y gestión de paquetes. La terminal muestra una interfaz de texto y Bash interpreta los comandos introducidos en ella. El recorrido distingue conceptos generales de Linux de procedimientos concretos de Ubuntu 24.04.
 
-> Hoja explicativa de la wiki **Programación** dedicada al uso práctico de Ubuntu/Linux desde terminal, Bash/Shell scripting, administración básica, herramientas de desarrollo, Git y GitHub.
->
-> **Estado de la hoja:** borrador estructural avanzado. Los ejemplos breves necesarios para entender los conceptos están incluidos; los códigos grandes, imágenes y vídeos se crearán posteriormente y aparecen como `TODO`.
+<a name="indice-del-tema"></a>
 
----
+## Índice del tema
 
-## 📌 Ficha rápida
+1. [Linux, terminal y comandos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#1-linux-terminal-y-comandos)
+2. [Sistema de archivos y operaciones con archivos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-sistema-de-archivos-y-operaciones-con-archivos)
+3. [Flujos de datos y procesamiento de texto](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-flujos-de-datos-y-procesamiento-de-texto)
+4. [Usuarios, permisos y software](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#4-usuarios-permisos-y-software)
+5. [Procesos y diagnóstico del sistema](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#5-procesos-y-diagnostico-del-sistema)
+6. [Red y acceso remoto](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#6-red-y-acceso-remoto)
+7. [Servicios, entorno y configuración de shell](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#7-servicios-entorno-y-configuracion-de-shell)
+8. [Bash y automatización](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#8-bash-y-automatizacion)
+9. [Arranque, almacenamiento y mantenimiento](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#9-arranque-almacenamiento-y-mantenimiento)
+10. [Seguridad y operación cotidiana](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#10-seguridad-y-operacion-cotidiana)
+11. [Trabajo Final](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Trabajo-Final#11-trabajo-final)
 
-| Campo | Información |
-|---|---|
-| Disciplina | Programación / herramientas de desarrollo |
-| Hoja | Linux |
-| Entorno principal | Ubuntu/Linux |
-| Shell principal | Bash |
-| Nivel | Básico → Intermedio → Avanzado práctico |
-| Requisitos | Manejo básico de ordenador; programación no obligatoria para empezar |
-| Herramientas | Terminal, Bash, GNU Coreutils, systemd, OpenSSH, Git, GitHub |
-| Aplicaciones | Desarrollo, automatización, servidores, diagnóstico, administración y colaboración |
-| Código grande | TODO |
-| Imágenes/GIF | TODO |
-| Vídeos | TODO |
-
----
-
-## 🧭 Antes de leer esta página
-
-No es necesario dominar C++ o Python para comenzar. Cuando Linux interactúe con esos lenguajes se enlazará a sus hojas para evitar repetir teoría:
-
-- [C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp)
-- [Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python)
-
-Esta hoja **no explica ROS2 como tema propio**. Puede aparecer alguna referencia contextual cuando sea útil, pero ROS2 pertenece a su repositorio específico. Tampoco desarrolla programación POSIX/kernel en C/C++; esa materia queda fuera del alcance de esta wiki.
-
----
-
-<a id="indice"></a>
-
-## 📑 Índice general
-
-1. [Linux, terminal y shell](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#1-linux-terminal-y-shell)
-   - [1.1. Linux, distribución, terminal y shell](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#1-1-linux-distribucion-terminal-y-shell)
-   - [1.2. Abrir una terminal y leer el prompt](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#1-2-abrir-una-terminal-y-leer-el-prompt)
-   - [1.3. Anatomía de un comando: orden, opciones y argumentos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#1-3-anatomia-de-un-comando-orden-opciones-y-argumentos)
-   - [1.4. Ayuda integrada: man, --help, info, apropos y whatis](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#1-4-ayuda-integrada-man-help-info-apropos-y-whatis)
-   - [1.5. Historial, autocompletado y atajos de terminal](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#1-5-historial-autocompletado-y-atajos-de-terminal)
-2. [Sistema de archivos y navegación](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-sistema-de-archivos-y-navegacion)
-   - [2.1. El árbol de directorios de Linux](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-1-el-arbol-de-directorios-de-linux)
-   - [2.2. pwd, ls, cd y tree](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-2-pwd-ls-cd-y-tree)
-   - [2.3. Rutas absolutas, relativas, ., .. y ~](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-3-rutas-absolutas-relativas-y)
-   - [2.4. Archivos ocultos y nombres en Linux](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-4-archivos-ocultos-y-nombres-en-linux)
-   - [2.5. Montajes y la idea de “todo bajo /”](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-5-montajes-y-la-idea-de-todo-bajo)
-3. [Archivos, directorios y contenido de texto](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-archivos-directorios-y-contenido-de-texto)
-   - [3.1. Crear, copiar, mover y eliminar](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-1-crear-copiar-mover-y-eliminar)
-   - [3.2. Leer archivos: cat, less, head, tail, nl y wc](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-2-leer-archivos-cat-less-head-tail-nl-y-wc)
-   - [3.3. Editar desde terminal: nano y nociones de Vim](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-3-editar-desde-terminal-nano-y-nociones-de-vim)
-   - [3.4. Enlaces simbólicos y enlaces duros](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-4-enlaces-simbolicos-y-enlaces-duros)
-   - [3.5. Identificar archivos con file y stat](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-5-identificar-archivos-con-file-y-stat)
-   - [3.6. Comodines y expansiones de nombres](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-6-comodines-y-expansiones-de-nombres)
-4. [Entrada/salida, redirecciones, búsqueda y procesamiento de texto](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-entrada-salida-redirecciones-busqueda-y-procesamiento-de-texto)
-   - [4.1. stdin, stdout y stderr](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-1-stdin-stdout-y-stderr)
-   - [4.2. Redirecciones: >, >>, <, 2> y &>](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-2-redirecciones-2-y-y)
-   - [4.3. Pipelines con | y tee](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-3-pipelines-con-y-tee)
-   - [4.4. Buscar dentro de texto con grep y expresiones regulares](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-4-buscar-dentro-de-texto-con-grep-y-expresiones-regulares)
-   - [4.5. Buscar archivos: find, locate, which, type y whereis](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-5-buscar-archivos-find-locate-which-type-y-whereis)
-   - [4.6. Ordenar y transformar: sort, uniq, cut, tr, paste y column](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-6-ordenar-y-transformar-sort-uniq-cut-tr-paste-y-column)
-   - [4.7. xargs y nombres de archivo seguros](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-7-xargs-y-nombres-de-archivo-seguros)
-5. [Usuarios, grupos, permisos y sudo](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-usuarios-grupos-permisos-y-sudo)
-   - [5.1. Usuarios, grupos e identidad](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-1-usuarios-grupos-e-identidad)
-   - [5.2. Modelo rwx para usuario, grupo y otros](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-2-modelo-rwx-para-usuario-grupo-y-otros)
-   - [5.3. chmod: forma simbólica y octal](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-3-chmod-forma-simbolica-y-octal)
-   - [5.4. chown y chgrp](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-4-chown-y-chgrp)
-   - [5.5. sudo y el usuario root](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-5-sudo-y-el-usuario-root)
-   - [5.6. umask y permisos por defecto](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-6-umask-y-permisos-por-defecto)
-   - [5.7. Permisos en directorios](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-7-permisos-en-directorios)
-   - [5.8. ACLs: permisos adicionales cuando rwx no basta](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-8-acls-permisos-adicionales-cuando-rwx-no-basta)
-6. [Procesos, trabajos y señales](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-procesos-trabajos-y-senales)
-   - [6.1. Proceso, PID, PPID y árbol de procesos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-1-proceso-pid-ppid-y-arbol-de-procesos)
-   - [6.2. Inspeccionar procesos con ps, top y htop](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-2-inspeccionar-procesos-con-ps-top-y-htop)
-   - [6.3. Foreground, background, jobs, fg y bg](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-3-foreground-background-jobs-fg-y-bg)
-   - [6.4. Señales: kill, pkill y Ctrl+C](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-4-senales-kill-pkill-y-ctrlc)
-   - [6.5. nohup, disown y sesiones persistentes](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-5-nohup-disown-y-sesiones-persistentes)
-   - [6.6. Prioridad: nice y renice](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-6-prioridad-nice-y-renice)
-7. [Información del sistema, almacenamiento, paquetes y compresión](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-informacion-del-sistema-almacenamiento-paquetes-y-compresion)
-   - [7.1. Identificar sistema y recursos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-1-identificar-sistema-y-recursos)
-   - [7.2. Espacio, discos y montajes: df, du, lsblk y findmnt](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-2-espacio-discos-y-montajes-df-du-lsblk-y-findmnt)
-   - [7.3. tar, gzip, xz y zip](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-3-tar-gzip-xz-y-zip)
-   - [7.4. APT: update, install, remove, search y upgrade](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-4-apt-update-install-remove-search-y-upgrade)
-   - [7.5. dpkg y paquetes .deb](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-5-dpkg-y-paquetes-deb)
-   - [7.6. Snap y otros formatos de distribución](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-6-snap-y-otros-formatos-de-distribucion)
-8. [Red, diagnóstico y acceso remoto](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-red-diagnostico-y-acceso-remoto)
-   - [8.1. Direcciones, rutas, DNS y conectividad básica](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-1-direcciones-rutas-dns-y-conectividad-basica)
-   - [8.2. Puertos y sockets con ss](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-2-puertos-y-sockets-con-ss)
-   - [8.3. SSH: iniciar una sesión remota](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-3-ssh-iniciar-una-sesion-remota)
-   - [8.4. Claves SSH y ssh-agent](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-4-claves-ssh-y-ssh-agent)
-   - [8.5. Copiar y sincronizar: scp, sftp y rsync](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-5-copiar-y-sincronizar-scp-sftp-y-rsync)
-   - [8.6. Ejecutar órdenes remotas y túneles SSH](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-6-ejecutar-ordenes-remotas-y-tuneles-ssh)
-   - [8.7. Firewall básico con UFW](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-7-firewall-basico-con-ufw)
-9. [Servicios, systemd y logs](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#9-servicios-systemd-y-logs)
-   - [9.1. Qué es systemd y qué es una unidad](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#9-1-que-es-systemd-y-que-es-una-unidad)
-   - [9.2. start, stop, restart, reload, enable y disable](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#9-2-start-stop-restart-reload-enable-y-disable)
-   - [9.3. Leer el estado de un servicio](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#9-3-leer-el-estado-de-un-servicio)
-   - [9.4. journalctl: filtrar logs de systemd](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#9-4-journalctl-filtrar-logs-de-systemd)
-   - [9.5. /var/log, dmesg y estrategia de diagnóstico](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#9-5-var-log-dmesg-y-estrategia-de-diagnostico)
-   - [9.6. Crear un servicio propio: visión general](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#9-6-crear-un-servicio-propio-vision-general)
-10. [Variables de entorno, PATH, .bashrc y archivos de inicio](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#10-variables-de-entorno-path-bashrc-y-archivos-de-inicio)
-   - [10.1. Variables de shell y variables de entorno](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#10-1-variables-de-shell-y-variables-de-entorno)
-   - [10.2. PATH y resolución de comandos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#10-2-path-y-resolucion-de-comandos)
-   - [10.3. Shell interactiva, login shell y archivos de inicio](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#10-3-shell-interactiva-login-shell-y-archivos-de-inicio)
-   - [10.4. Qué poner en ~/.bashrc](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#10-4-que-poner-en-bashrc)
-   - [10.5. Aliases y funciones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#10-5-aliases-y-funciones)
-   - [10.6. Personalizar el prompt PS1](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#10-6-personalizar-el-prompt-ps1)
-   - [10.7. source y recargar configuración](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#10-7-source-y-recargar-configuracion)
-   - [10.8. Scripts personales en ~/.local/bin](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#10-8-scripts-personales-en-local-bin)
-   - [10.9. Buenas prácticas de configuración](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#10-9-buenas-practicas-de-configuracion)
-11. [Bash scripting: fundamentos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-bash-scripting-fundamentos)
-   - [11.1. Shebang, permisos y formas de ejecutar un script](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-1-shebang-permisos-y-formas-de-ejecutar-un-script)
-   - [11.2. Variables, comillas y expansiones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-2-variables-comillas-y-expansiones)
-   - [11.3. Parámetros posicionales: $0, $1, $#, $@ y $?](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-3-parametros-posicionales-0-1-y)
-   - [11.4. Leer entrada con read](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-4-leer-entrada-con-read)
-   - [11.5. Tests, [[ ]], comparaciones y aritmética](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-5-tests-comparaciones-y-aritmetica)
-   - [11.6. if, elif, else y case](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-6-if-elif-else-y-case)
-   - [11.7. Bucles for, while y lectura línea a línea](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-7-bucles-for-while-y-lectura-linea-a-linea)
-   - [11.8. Funciones, local y valores de retorno](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-8-funciones-local-y-valores-de-retorno)
-   - [11.9. Arrays indexados y asociativos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-9-arrays-indexados-y-asociativos)
-   - [11.10. Sustitución de comandos y sustitución de procesos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-10-sustitucion-de-comandos-y-sustitucion-de-procesos)
-12. [Bash robusto y automatización](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-bash-robusto-y-automatizacion)
-   - [12.1. Estados de salida, &&, ||, ; y agrupación](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-1-estados-de-salida-yy-y-agrupacion)
-   - [12.2. set -euo pipefail: utilidad y límites](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-2-set-euo-pipefail-utilidad-y-limites)
-   - [12.3. trap y limpieza al salir](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-3-trap-y-limpieza-al-salir)
-   - [12.4. Archivos temporales con mktemp](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-4-archivos-temporales-con-mktemp)
-   - [12.5. Opciones de línea de comandos con getopts](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-5-opciones-de-linea-de-comandos-con-getopts)
-   - [12.6. Logs, depuración y ShellCheck](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-6-logs-depuracion-y-shellcheck)
-   - [12.7. Automatización con cron](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-7-automatizacion-con-cron)
-   - [12.8. Timers de systemd](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-8-timers-de-systemd)
-   - [12.9. Patrón de un script mantenible](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-9-patron-de-un-script-mantenible)
-13. [Herramientas de desarrollo en Linux](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6)#13-herramientas-de-desarrollo-en-linux)
-   - [13.1. Paquetes de desarrollo y build-essential](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6)#13-1-paquetes-de-desarrollo-y-build-essential)
-   - [13.2. Compilar desde terminal con gcc y g++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6)#13-2-compilar-desde-terminal-con-gcc-y-g)
-   - [13.3. GNU Make](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6)#13-3-gnu-make)
-   - [13.4. CMake desde la terminal](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6)#13-4-cmake-desde-la-terminal)
-   - [13.5. Ejecutar Python desde Linux](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6)#13-5-ejecutar-python-desde-linux)
-   - [13.6. Depuración con GDB](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6)#13-6-depuracion-con-gdb)
-   - [13.7. Memoria y rendimiento con Valgrind](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6)#13-7-memoria-y-rendimiento-con-valgrind)
-   - [13.8. strace, ltrace y lsof](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6)#13-8-strace-ltrace-y-lsof)
-   - [13.9. tmux y sesiones de trabajo persistentes](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6)#13-9-tmux-y-sesiones-de-trabajo-persistentes)
-14. [Ejercicios y práctica integradora de Linux](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)#14-ejercicios-y-practica-integradora-de-linux)
-   - [14.1. Ejercicios de terminal y archivos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)#14-1-ejercicios-de-terminal-y-archivos)
-   - [14.2. Ejercicios de Bash](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)#14-2-ejercicios-de-bash)
-   - [14.3. Ejercicios de sistema y diagnóstico](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)#14-3-ejercicios-de-sistema-y-diagnostico)
-   - [14.4. Ejercicios de Git y GitHub](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)#14-4-ejercicios-de-git-y-github)
-   - [14.5. Práctica integradora: preparar y mantener un entorno reproducible](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)#14-5-practica-integradora-preparar-y-mantener-un-entorno-reproducible)
-15. [Resumen, recursos previstos y conexiones](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)#15-resumen-recursos-previstos-y-conexiones)
-   - [15.1. Modelo mental de trabajo en Linux](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)#15-1-modelo-mental-de-trabajo-en-linux)
-   - [15.2. Referencia rápida de comandos por objetivo](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)#15-2-referencia-rapida-de-comandos-por-objetivo)
-   - [15.3. Inventario de códigos, imágenes y vídeos pendientes](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)#15-3-inventario-de-codigos-imagenes-y-videos-pendientes)
-   - [15.4. Conexiones con C++ y Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)#15-4-conexiones-con-c-y-python)
-   - [15.5. Siguientes pasos recomendados](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)#15-5-siguientes-pasos-recomendados)
-
-> **Distribución entre páginas:**  
-> - **1–3** — esta página.  
-> - **4–5** — [Linux (2)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)).  
-> - **6–8** — [Linux (3)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)).  
-> - **9–10** — [Linux (4)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)).  
-> - **11–12** — [Linux (5)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)).  
-> - **13** — [Linux (6)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6)).  
-> - **14–15** — [Linux (7)](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)).  
-
----
-
-## 🧠 Mapa mental general de la hoja
+## Mapa del tema
 
 ```mermaid
 flowchart LR
-    LIN["Linux"]
-    LIN --> S1["1. Linux, terminal y shell"]
-    click S1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#1-linux-terminal-y-shell" "Ir al apartado 1"
-    LIN --> S2["2. Sistema de archivos y navegación"]
-    click S2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-sistema-de-archivos-y-navegacion" "Ir al apartado 2"
-    LIN --> S3["3. Archivos, directorios y contenido de texto"]
-    click S3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-archivos-directorios-y-contenido-de-texto" "Ir al apartado 3"
-    LIN --> S4["4. Entrada/salida, redirecciones, búsqueda y procesamiento de texto"]
-    click S4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#4-entrada-salida-redirecciones-busqueda-y-procesamiento-de-texto" "Ir al apartado 4"
-    LIN --> S5["5. Usuarios, grupos, permisos y sudo"]
-    click S5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2)#5-usuarios-grupos-permisos-y-sudo" "Ir al apartado 5"
-    LIN --> S6["6. Procesos, trabajos y señales"]
-    click S6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#6-procesos-trabajos-y-senales" "Ir al apartado 6"
-    LIN --> S7["7. Información del sistema, almacenamiento, paquetes y compresión"]
-    click S7 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#7-informacion-del-sistema-almacenamiento-paquetes-y-compresion" "Ir al apartado 7"
-    LIN --> S8["8. Red, diagnóstico y acceso remoto"]
-    click S8 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3)#8-red-diagnostico-y-acceso-remoto" "Ir al apartado 8"
-    LIN --> S9["9. Servicios, systemd y logs"]
-    click S9 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#9-servicios-systemd-y-logs" "Ir al apartado 9"
-    LIN --> S10["10. Variables de entorno, PATH, .bashrc y archivos de inicio"]
-    click S10 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4)#10-variables-de-entorno-path-bashrc-y-archivos-de-inicio" "Ir al apartado 10"
-    LIN --> S11["11. Bash scripting: fundamentos"]
-    click S11 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#11-bash-scripting-fundamentos" "Ir al apartado 11"
-    LIN --> S12["12. Bash robusto y automatización"]
-    click S12 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5)#12-bash-robusto-y-automatizacion" "Ir al apartado 12"
-    LIN --> S13["13. Herramientas de desarrollo en Linux"]
-    click S13 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6)#13-herramientas-de-desarrollo-en-linux" "Ir al apartado 13"
-    LIN --> S14["14. Ejercicios y práctica integradora de Linux"]
-    click S14 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)#14-ejercicios-y-practica-integradora-de-linux" "Ir al apartado 14"
-    LIN --> S15["15. Resumen, recursos previstos y conexiones"]
-    click S15 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7)#15-resumen-recursos-previstos-y-conexiones" "Ir al apartado 15"
+    A[Terminal y archivos] --> B[Flujos y texto]
+    B --> C[Permisos y procesos]
+    C --> D[Red y servicios]
+    D --> E[Bash y automatización]
+    E --> F[Mantenimiento y seguridad]
+    F --> G[Trabajo Final]
 ```
 
----
+Cada bloque usa lo aprendido antes. El mapa muestra dependencias; los enlaces del índice permiten navegar.
 
-## Convención de la hoja
+<a name="1-linux-terminal-y-comandos"></a>
 
-- La numeración representa conceptos reales del temario.
-- Los apartados principales del índice no son enlaces; sus subapartados sí.
-- Cada apartado principal comienza con contexto, bibliografía comentada y un mapa Mermaid de sus subapartados.
-- Los ejemplos pequeños se incluyen dentro de la explicación.
-- Los códigos grandes, imágenes y vídeos quedan como `TODO` hasta que existan realmente en el repositorio.
-- Las referencias a C++ y Python son conexiones internas, **no bibliografía**.
-- Los comandos con privilegios o capacidad destructiva se acompañan de contexto y precauciones.
+## 1. Linux, terminal y comandos
 
----
+### 1.1. Sistema, distribución, terminal y shell
 
-<a id="1-linux-terminal-y-shell"></a>
+Una distribución reúne software para hacer utilizable el sistema; Ubuntu 24.04 es la referencia de este tema. Una ventana de terminal no interpreta por sí sola `cd` o `printf`: entrega la entrada a una shell, aquí Bash. El prompt indica que la shell espera una orden, pero su aspecto puede cambiar según la configuración.
 
-# 1. Linux, terminal y shell
+El kernel media entre procesos y hardware; la distribución decide qué gestor de paquetes, servicios y herramientas de usuario se entregan por defecto. Por ello un concepto como «proceso» es general, mientras que una instrucción de APT pertenece a Ubuntu y otras distribuciones relacionadas.
 
-Linux es el entorno sobre el que se apoyan muchas herramientas de desarrollo, servidores y sistemas embebidos. En esta hoja se usará **Ubuntu/Linux** como entorno principal y **Bash** como shell de referencia. El objetivo no es estudiar el kernel ni programación POSIX en C/C++, sino aprender a trabajar con soltura desde la terminal, comprender qué hace cada comando y construir automatizaciones mantenibles.
+> **Ejemplo previsto:** se hará en el futuro.
 
-Antes de memorizar órdenes conviene separar cuatro ideas: **Linux** es el núcleo del sistema, **Ubuntu** es una distribución que integra ese núcleo con paquetes y herramientas, una **terminal** es la interfaz donde escribimos texto y una **shell** como Bash interpreta lo que escribimos. Esta distinción evita muchos errores conceptuales posteriores.
+`/etc/os-release` identifica la distribución. `$SHELL` suele indicar la shell configurada para la cuenta; `$BASH_VERSION` confirma que la sesión actual usa Bash. **Error frecuente:** inferir la distribución por la apariencia del escritorio. **En resumen:** terminal, shell, distribución y kernel son piezas distintas. **Relacionado:** [configuración de Bash](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#7-servicios-entorno-y-configuracion-de-shell). [Fuentes: especificación de `os-release`](https://www.freedesktop.org/software/systemd/man/latest/os-release.html), [manual de Bash](https://www.gnu.org/software/bash/manual/bash.html).
 
-## 📚 Bibliografía y enlaces de interés
+### 1.2. Forma de un comando y ayuda
 
-- [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/) — Referencia oficial de Bash: sintaxis, expansión, variables, redirecciones, control de trabajos y scripts.
-- [Ubuntu — The Linux command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners) — Introducción práctica a la terminal en Ubuntu y a los comandos más comunes.
-- [Linux man-pages](https://www.kernel.org/doc/man-pages/) — Colección de páginas de manual del proyecto Linux man-pages, útil para consultar llamadas, formatos y utilidades.
+Una orden suele tener un nombre, opciones y argumentos. La shell separa las palabras y aplica expansiones antes de ejecutar el programa; por eso las comillas importan. Antes de copiar una orden desconocida, conviene consultar su ayuda.
 
-## 🧠 Mapa del apartado 1
+Hay comandos internos de Bash, ejecutables externos, funciones y aliases. Pueden compartir nombre y tener comportamientos distintos. Las opciones cortas suelen comenzar por un guion y las largas por dos, pero esta convención depende del programa.
 
-```mermaid
-flowchart LR
-    SEC["1. Linux, terminal y shell"]
-    SEC --> A1_1["1.1. Linux, distribución, terminal y shell"]
-    click A1_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#1-1-linux-distribucion-terminal-y-shell" "Ir a 1.1"
-    SEC --> A1_2["1.2. Abrir una terminal y leer el prompt"]
-    click A1_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#1-2-abrir-una-terminal-y-leer-el-prompt" "Ir a 1.2"
-    SEC --> A1_3["1.3. Anatomía de un comando: orden, opciones y argumentos"]
-    click A1_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#1-3-anatomia-de-un-comando-orden-opciones-y-argumentos" "Ir a 1.3"
-    SEC --> A1_4["1.4. Ayuda integrada: man, --help, info, apropos y whatis"]
-    click A1_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#1-4-ayuda-integrada-man-help-info-apropos-y-whatis" "Ir a 1.4"
-    SEC --> A1_5["1.5. Historial, autocompletado y atajos de terminal"]
-    click A1_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#1-5-historial-autocompletado-y-atajos-de-terminal" "Ir a 1.5"
-    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#1-linux-terminal-y-shell" "Ir al apartado 1"
-```
+> **Ejemplo previsto:** se hará en el futuro.
 
-<a id="1-1-linux-distribucion-terminal-y-shell"></a>
+`type` revela si un nombre es un builtin, alias o programa. `man` muestra documentación local cuando está instalada; `--help` es habitual, pero no universal. **Error frecuente:** suponer que todas las órdenes aceptan las mismas opciones. **En resumen:** identifica qué se ejecutará y lee la ayuda de esa herramienta. **Relacionado:** [rutas y archivos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-sistema-de-archivos-y-operaciones-con-archivos). [Fuentes: manual de Bash](https://www.gnu.org/software/bash/manual/bash.html), [manual de GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html).
 
-## 1.1. Linux, distribución, terminal y shell
+### 1.3. Historial y práctica segura
 
-Una forma útil de visualizar el entorno es:
+Las flechas recuperan comandos previos y Tab puede completar nombres. Antes de pulsar Intro, revisa ruta, comodines y opciones, sobre todo si hay `sudo`, redirecciones o borrado. Para practicar en el futuro se usará una carpeta separada de los datos personales.
 
-```text
-Usuario
-  ↓ escribe órdenes
-Terminal
-  ↓ entrega texto
-Shell (Bash)
-  ↓ ejecuta programas y builtins
-Sistema Ubuntu/Linux
-  ↓
-Kernel + hardware
-```
+La finalización con Tab reduce errores de escritura, pero no confirma que el destino sea correcto. Un historial tampoco es una auditoría fiable: puede omitir comandos y depende de la configuración de la sesión.
 
-La terminal no “entiende” `cd`, `grep` o `git`: presenta entrada y salida. Quien interpreta la línea es la shell. Algunos nombres, como `cd`, son **builtins** de Bash; otros, como `/usr/bin/grep`, son ejecutables externos. Puedes comprobarlo con `type`:
+> **Ejemplo previsto:** se hará en el futuro.
 
-```bash
-type cd
-type grep
-```
+El directorio actual se debe comprobar antes de actuar. El historial puede contener datos sensibles si se escribieron en la línea de comandos; evita poner contraseñas allí. **Error frecuente:** repetir desde el historial una orden que apuntaba a otra carpeta. **En resumen:** inspecciona contexto y efectos antes de ejecutar. **Relacionado:** [seguridad cotidiana](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#10-seguridad-y-operacion-cotidiana). [Fuente: manual de Bash, historial](https://www.gnu.org/software/bash/manual/bash.html).
 
-Esta diferencia será importante al estudiar variables, procesos y scripts. También explica por qué cambiar de shell puede modificar detalles de sintaxis o comportamiento aunque sigas usando el mismo Linux.
+### Ejemplo integrado del apartado
 
----
+Se hará en el futuro.
 
-<a id="1-2-abrir-una-terminal-y-leer-el-prompt"></a>
+<a name="2-sistema-de-archivos-y-operaciones-con-archivos"></a>
 
-## 1.2. Abrir una terminal y leer el prompt
+## 2. Sistema de archivos y operaciones con archivos
 
-En Ubuntu, una terminal suele mostrar un prompt parecido a:
+### 2.1. Árbol y rutas
 
-```text
-ivan@equipo:~/proyecto$
-```
+Linux presenta los archivos bajo `/`. Una ruta absoluta empieza en `/`; una relativa se interpreta desde el directorio actual. `.` representa el directorio actual y `..` su padre. `~` se expande al directorio personal en el contexto adecuado de la shell..
 
-Normalmente aparecen el usuario, el nombre de la máquina y el directorio actual. El símbolo `$` suele representar una shell de usuario normal; `#` se asocia habitualmente a una shell con privilegios de `root`. **No debe interpretarse como una invitación a trabajar siempre como root.**
+El árbol visible puede reunir varios sistemas de archivos: un volumen montado aparece bajo un directorio sin crear una segunda raíz. `/etc` suele contener configuración, `/var` datos variables y `/home` directorios personales; estas convenciones orientan, pero una instalación puede añadir otros montajes.
 
-Los comandos se ejecutan pulsando `Enter`. La salida normal aparece en la misma terminal y el prompt vuelve cuando el proceso termina o queda en segundo plano.
+> **Ejemplo previsto:** se hará en el futuro.
 
-Comandos iniciales útiles:
+`/etc` suele alojar configuración del sistema; el directorio personal contiene los archivos del usuario. **Error frecuente:** creer que `cd ..` siempre conduce al directorio personal. **En resumen:** una ruta relativa depende del punto de partida. **Relacionado:** [montajes](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#9-arranque-almacenamiento-y-mantenimiento). [Fuentes: tutorial de terminal de Ubuntu](https://ubuntu.com/server/docs/tutorial/welcome-to-the-terminal/), [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html).
 
-```bash
-whoami
-hostname
-pwd
-echo "$SHELL"
-```
+### 2.2. Crear, leer, mover y borrar
 
-El objetivo es que el lector pueda identificar quién está ejecutando la orden, en qué máquina, desde qué ruta y con qué shell.
+Al trabajar con archivos conviene usar una carpeta de práctica. `mkdir` crea directorios; `cp` copia, `mv` mueve o renombra y `rm` elimina sin papelera. `cat`, `head`, `tail` y `less` ayudan a leer archivos de distinto tamaño.
 
----
+Copiar crea otro archivo con contenido propio; mover dentro de un mismo sistema de archivos puede renombrar una entrada sin copiar datos. Eliminar un nombre no siempre libera el espacio de inmediato: un proceso puede mantener abierto el archivo.
 
-<a id="1-3-anatomia-de-un-comando-orden-opciones-y-argumentos"></a>
+> **Ejemplo previsto:** se hará en el futuro.
 
-## 1.3. Anatomía de un comando: orden, opciones y argumentos
+`--` separa opciones de nombres que puedan empezar por guion. Después de cada cambio conviene comprobar el resultado. **Error frecuente:** usar `rm -r` sin verificar la ruta expandida. **En resumen:** confirma destino y resultado de cada operación. **Relacionado:** [copias de seguridad](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#9-arranque-almacenamiento-y-mantenimiento). [Fuente: GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html).
 
-La forma habitual de una orden es:
+### 2.3. Patrones, enlaces y metadatos
 
-```text
-comando [opciones] [argumentos]
-```
+La shell expande `*.txt` a nombres coincidentes antes de invocar un programa. Los nombres que empiezan por punto suelen ocultarse en una lista normal; `ls -a` los muestra. Un enlace simbólico guarda una ruta hacia otro archivo; un enlace duro es otra entrada para el mismo objeto dentro de un sistema de archivos compatible.
 
-Por ejemplo:
+Los comodines se aplican a nombres, no al contenido. Si un patrón no encuentra coincidencias, Bash puede dejarlo literal según su configuración; conviene inspeccionar su expansión antes de una operación destructiva. Los enlaces simbólicos pueden cruzar sistemas de archivos y apuntar a destinos inexistentes.
 
-```bash
-ls -lah /etc
-```
+> **Ejemplo previsto:** se hará en el futuro.
 
-- `ls` es el comando.
-- `-l`, `-a` y `-h` son opciones agrupadas.
-- `/etc` es el argumento sobre el que trabaja.
+`stat` informa de tamaño, permisos y marcas de tiempo. **Error frecuente:** confundir un enlace simbólico con una copia: si desaparece su destino, el enlace puede quedar roto. **En resumen:** nombre, contenido, enlace y metadatos no son lo mismo. **Relacionado:** [permisos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#4-usuarios-permisos-y-software). [Fuente: GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html).
 
-No todos los programas usan exactamente la misma convención. Muchas herramientas GNU admiten formas cortas (`-a`) y largas (`--all`). Por eso conviene consultar la ayuda en lugar de asumir que una opción significa lo mismo en programas distintos.
+### Ejemplo integrado del apartado
 
-Los espacios separan palabras para la shell. Si un argumento contiene espacios debe protegerse, normalmente con comillas:
+Se hará en el futuro.
 
-```bash
-mkdir "Proyecto de prueba"
-```
+<a name="3-flujos-de-datos-y-procesamiento-de-texto"></a>
 
-Las reglas de comillas se desarrollan con detalle en Bash scripting porque determinan cuándo se expanden variables, comodines y sustituciones.
+## 3. Flujos de datos y procesamiento de texto
 
----
+### 3.1. Tres flujos y redirecciones
 
-<a id="1-4-ayuda-integrada-man-help-info-apropos-y-whatis"></a>
+Un proceso suele recibir datos por la entrada estándar (descriptor 0) y escribir por la salida estándar (1) o de error (2). `>` crea o **trunca** un archivo de salida; `>>` agrega; `2>` redirige errores. El orden de las redirecciones importa.
 
-## 1.4. Ayuda integrada: man, --help, info, apropos y whatis
+Las redirecciones las prepara la shell antes de iniciar el comando. Una salida enviada a archivo puede dejar de aparecer en pantalla, y un proceso puede fallar aunque haya producido datos parciales. Separar salida normal y diagnósticos facilita analizar cada flujo.
 
-Linux está diseñado para poder consultarse desde la propia terminal. Las herramientas básicas son:
+> **Ejemplo previsto:** se hará en el futuro.
 
-```bash
-man ls
-ls --help
-info coreutils
-apropos "copy files"
-whatis chmod
-```
+**Error frecuente:** usar `>` sobre un archivo que se quería conservar. **En resumen:** decide por separado dónde irán datos y diagnósticos. **Relacionado:** [códigos de salida en Bash](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#8-bash-y-automatizacion). [Fuente: manual de Bash, redirecciones](https://www.gnu.org/software/bash/manual/html_node/Redirections.html).
 
-`man` abre la página de manual; `--help` suele dar una referencia compacta; `info` puede ofrecer documentación GNU más extensa; `apropos` busca por descripción; `whatis` muestra una explicación breve.
+### 3.2. Tuberías
 
-Dentro de `man`, normalmente se navega con las teclas de `less`: `/texto` busca, `n` avanza al siguiente resultado y `q` sale.
+`|` conecta la salida estándar de un comando con la entrada estándar del siguiente. El flujo de error no entra en la tubería salvo que se redirija de forma explícita. `tee` permite ver y guardar simultáneamente.
 
-Una buena costumbre es aprender **cómo descubrir una opción** en vez de memorizar cientos. Cuando una orden puede borrar datos o modificar permisos, consultar primero su manual reduce el riesgo de ejecutar algo distinto a lo esperado.
+Una tubería procesa datos sin un archivo intermedio. En Bash, el estado de la tubería suele ser el del último comando; `pipefail` cambia esa regla para permitir detectar fallos de componentes anteriores.
 
----
+> **Ejemplo previsto:** se hará en el futuro.
 
-<a id="1-5-historial-autocompletado-y-atajos-de-terminal"></a>
+`sort` agrupa líneas iguales antes de que `uniq -c` cuente las repeticiones contiguas. **Error frecuente:** usar `uniq` sobre datos sin ordenar y esperar un recuento global. **En resumen:** una tubería compone transformaciones pequeñas con un orden deliberado. **Relacionado:** [scripts Bash](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#8-bash-y-automatizacion). [Fuentes: manual de Bash](https://www.gnu.org/software/bash/manual/bash.html), [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html).
 
-## 1.5. Historial, autocompletado y atajos de terminal
+### 3.3. Búsqueda y transformación
 
-Bash mantiene un historial de comandos que permite recuperar trabajo anterior:
+`grep` selecciona líneas; `cut` extrae campos; `sort` y `uniq` ordenan y agrupan; `wc` cuenta. `find` recorre rutas. Para nombres con espacios o saltos de línea, usa terminación nula cuando encadenes `find` con herramientas que la admitan.
 
-```bash
-history
-```
+Las expresiones regulares de `grep` describen contenido; los glob de la shell describen nombres de archivo. `sort` puede variar su orden según la locale. Una transformación fiable documenta las condiciones que afectan a su resultado.
 
-Con las flechas `↑` y `↓` se recorren órdenes previas. `Ctrl+R` inicia una búsqueda inversa. `Tab` completa comandos, rutas y, dependiendo de la configuración, opciones.
+> **Ejemplo previsto:** se hará en el futuro.
 
-Atajos especialmente útiles:
+**Error frecuente:** analizar registros usando únicamente espacios como separadores sin comprobar su formato. **En resumen:** primero conoce la estructura del dato, luego elige el filtro. **Relacionado:** [diagnóstico de procesos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#5-procesos-y-diagnostico-del-sistema). [Fuentes: manual de GNU grep](https://www.gnu.org/software/grep/manual/grep.html), [manual de GNU findutils](https://www.gnu.org/software/findutils/manual/html_mono/find.html).
 
-| Atajo | Efecto habitual |
-|---|---|
-| `Ctrl+C` | envía una interrupción al proceso en primer plano |
-| `Ctrl+L` | limpia visualmente la terminal |
-| `Ctrl+A` / `Ctrl+E` | inicio / final de la línea |
-| `Ctrl+U` / `Ctrl+K` | borra hacia el inicio / final |
-| `Ctrl+W` | borra la palabra anterior |
-| `Ctrl+R` | busca en el historial |
+### Ejemplo integrado del apartado
 
-Más adelante se verá que `Ctrl+C` no “cierra la terminal”: normalmente provoca que el terminal envíe la señal `SIGINT` al proceso foreground.
+Se hará en el futuro.
 
----
+## Continuar
 
-## Recursos previstos del apartado
-
-- **Imagen/GIF:** `TODO` — Comparación visual terminal → shell → comandos → sistema.
-- **Vídeo:** `TODO` — Sesión corta abriendo terminal, usando ayuda, historial, autocompletado y atajos.
-
----
-
-
-<a id="2-sistema-de-archivos-y-navegacion"></a>
-
-# 2. Sistema de archivos y navegación
-
-En Linux casi todo se organiza a partir de un único árbol cuya raíz es `/`. No existen letras de unidad como `C:` o `D:`; distintos discos y sistemas de archivos se integran mediante puntos de montaje. Entender esta jerarquía y dominar rutas absolutas/relativas es requisito para trabajar con compiladores, scripts, Git, servicios y configuración del sistema.
-
-## 📚 Bibliografía y enlaces de interés
-
-- [Filesystem Hierarchy Standard](https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html) — Especificación de referencia sobre el propósito de los directorios principales de sistemas tipo Unix.
-- [hier(7) — Linux manual page](https://man7.org/linux/man-pages/man7/hier.7.html) — Resumen práctico de la jerarquía tradicional de directorios Linux.
-- [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/) — Documentación oficial para `pwd`, `ls`, `mkdir`, `cp`, `mv` y muchas utilidades de archivos.
-
-## 🧠 Mapa del apartado 2
-
-```mermaid
-flowchart LR
-    SEC["2. Sistema de archivos y navegación"]
-    SEC --> A2_1["2.1. El árbol de directorios de Linux"]
-    click A2_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-1-el-arbol-de-directorios-de-linux" "Ir a 2.1"
-    SEC --> A2_2["2.2. pwd, ls, cd y tree"]
-    click A2_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-2-pwd-ls-cd-y-tree" "Ir a 2.2"
-    SEC --> A2_3["2.3. Rutas absolutas, relativas, ., .. y ~"]
-    click A2_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-3-rutas-absolutas-relativas-y" "Ir a 2.3"
-    SEC --> A2_4["2.4. Archivos ocultos y nombres en Linux"]
-    click A2_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-4-archivos-ocultos-y-nombres-en-linux" "Ir a 2.4"
-    SEC --> A2_5["2.5. Montajes y la idea de “todo bajo /”"]
-    click A2_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-5-montajes-y-la-idea-de-todo-bajo" "Ir a 2.5"
-    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-sistema-de-archivos-y-navegacion" "Ir al apartado 2"
-```
-
-<a id="2-1-el-arbol-de-directorios-de-linux"></a>
-
-## 2.1. El árbol de directorios de Linux
-
-Los directorios más importantes no se memorizan como una lista aislada; conviene asociarlos con su función:
-
-| Ruta | Idea principal |
-|---|---|
-| `/` | raíz de todo el árbol |
-| `/home` | directorios personales de usuarios |
-| `/root` | home del usuario `root` |
-| `/etc` | configuración del sistema y servicios |
-| `/var` | datos variables: logs, colas, cachés, etc. |
-| `/tmp` | temporales, con políticas de limpieza propias |
-| `/usr` | programas, librerías y datos compartidos del sistema |
-| `/opt` | software adicional/autocontenido |
-| `/dev` | dispositivos representados como archivos especiales |
-| `/proc` | vista virtual de procesos y estado del kernel |
-| `/sys` | información e interfaces del kernel/dispositivos |
-| `/mnt`, `/media` | puntos de montaje habituales |
-
-No conviene editar o borrar contenido de directorios de sistema “porque parece que sobra”. Muchos archivos son gestionados por paquetes, servicios o el propio sistema.
-
----
-
-<a id="2-2-pwd-ls-cd-y-tree"></a>
-
-## 2.2. pwd, ls, cd y tree
-
-Las tres órdenes básicas de navegación son:
-
-```bash
-pwd
-ls
-cd /ruta/destino
-```
-
-`pwd` indica el directorio actual. `ls` lista contenido y admite opciones muy útiles:
-
-```bash
-ls -l
-ls -la
-ls -lh
-```
-
-`cd` cambia de directorio. Algunos destinos frecuentes:
-
-```bash
-cd ~      # home
-cd ..     # padre
-cd -      # directorio anterior
-cd /      # raíz
-```
-
-`tree`, si está instalado, muestra una estructura jerárquica y resulta excelente para explicar proyectos:
-
-```bash
-tree -L 2
-```
-
-Antes de ejecutar órdenes destructivas, `pwd` y `ls` sirven como verificación rápida de contexto.
-
----
-
-<a id="2-3-rutas-absolutas-relativas-y"></a>
-
-## 2.3. Rutas absolutas, relativas, ., .. y ~
-
-Una **ruta absoluta** comienza en `/` y no depende del directorio actual:
-
-```text
-/home/ivan/proyectos/demo/main.cpp
-```
-
-Una **ruta relativa** se interpreta desde el directorio actual:
-
-```text
-./demo/main.cpp
-../config.yaml
-```
-
-Símbolos clave:
-
-- `.`: directorio actual.
-- `..`: directorio padre.
-- `~`: home del usuario, expandido por la shell.
-- `~/scripts`: ruta cómoda a una carpeta dentro del home.
-
-Esta diferencia es crucial en scripts. Un script puede ejecutarse desde un directorio distinto al lugar donde está guardado, así que asumir que `./archivo` siempre se refiere a un archivo junto al script produce errores frecuentes.
-
----
-
-<a id="2-4-archivos-ocultos-y-nombres-en-linux"></a>
-
-## 2.4. Archivos ocultos y nombres en Linux
-
-En Linux, un nombre que empieza por `.` se considera oculto para listados normales:
-
-```text
-.bashrc
-.gitconfig
-.config/
-```
-
-No existe un atributo mágico separado: el punto forma parte del nombre. Para verlos:
-
-```bash
-ls -a
-```
-
-Las extensiones (`.txt`, `.sh`, `.cpp`) son una convención útil, pero el kernel no decide cómo ejecutar un archivo únicamente por su extensión. Un script puede llamarse `backup` sin `.sh` si tiene permisos adecuados y un shebang válido.
-
-Los nombres distinguen mayúsculas y minúsculas: `Datos.txt` y `datos.txt` son nombres distintos en sistemas de archivos Linux habituales.
-
----
-
-<a id="2-5-montajes-y-la-idea-de-todo-bajo"></a>
-
-## 2.5. Montajes y la idea de “todo bajo /”
-
-Un disco, partición, memoria USB o recurso remoto se integra en el árbol asociándolo a un directorio denominado **punto de montaje**. Por ejemplo, una partición puede aparecer bajo `/mnt/datos` y una memoria extraíble bajo `/media/usuario/...`.
-
-Esto permite que las aplicaciones trabajen con rutas normales sin tener que usar una sintaxis distinta para cada dispositivo.
-
-Comandos que se estudiarán después:
-
-```bash
-lsblk
-findmnt
-df -h
-```
-
-Para principiantes, montar y desmontar manualmente requiere cuidado: no se debe desconectar un sistema de archivos con escrituras pendientes. La explicación práctica completa se incluye en el apartado de almacenamiento.
-
----
-
-## Recursos previstos del apartado
-
-- **Imagen:** `TODO` — Árbol visual desde `/` destacando `/home`, `/etc`, `/var`, `/usr`, `/proc` y `/dev`.
-- **Vídeo:** `TODO` — Navegación por rutas absolutas/relativas y lectura de un árbol de proyecto.
-
----
-
-
-<a id="3-archivos-directorios-y-contenido-de-texto"></a>
-
-# 3. Archivos, directorios y contenido de texto
-
-Una vez entendido dónde estamos dentro del árbol, el siguiente paso es manipular archivos con seguridad. Aquí se estudian creación, copia, movimiento, borrado, inspección de contenido, enlaces y expansiones de nombres. Los comandos son sencillos, pero sus combinaciones pueden afectar muchos archivos a la vez, por lo que se insiste en comprobar rutas y comodines antes de borrar o sobrescribir.
-
-## 📚 Bibliografía y enlaces de interés
-
-- [GNU Coreutils — File utilities](https://www.gnu.org/software/coreutils/manual/html_node/Basic-operations.html) — Documentación oficial de operaciones básicas sobre archivos y directorios.
-- [GNU Coreutils — Output of entire files](https://www.gnu.org/software/coreutils/manual/html_node/Output-of-entire-files.html) — Referencia para utilidades de lectura de archivos como `cat` y relacionadas.
-- [GNU Bash — Filename Expansion](https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html) — Explica globbing y cómo Bash expande patrones como `*` y `?` antes de ejecutar un programa.
-
-## 🧠 Mapa del apartado 3
-
-```mermaid
-flowchart LR
-    SEC["3. Archivos, directorios y contenido de texto"]
-    SEC --> A3_1["3.1. Crear, copiar, mover y eliminar"]
-    click A3_1 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-1-crear-copiar-mover-y-eliminar" "Ir a 3.1"
-    SEC --> A3_2["3.2. Leer archivos: cat, less, head, tail, nl y wc"]
-    click A3_2 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-2-leer-archivos-cat-less-head-tail-nl-y-wc" "Ir a 3.2"
-    SEC --> A3_3["3.3. Editar desde terminal: nano y nociones de Vim"]
-    click A3_3 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-3-editar-desde-terminal-nano-y-nociones-de-vim" "Ir a 3.3"
-    SEC --> A3_4["3.4. Enlaces simbólicos y enlaces duros"]
-    click A3_4 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-4-enlaces-simbolicos-y-enlaces-duros" "Ir a 3.4"
-    SEC --> A3_5["3.5. Identificar archivos con file y stat"]
-    click A3_5 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-5-identificar-archivos-con-file-y-stat" "Ir a 3.5"
-    SEC --> A3_6["3.6. Comodines y expansiones de nombres"]
-    click A3_6 "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-6-comodines-y-expansiones-de-nombres" "Ir a 3.6"
-    click SEC "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#3-archivos-directorios-y-contenido-de-texto" "Ir al apartado 3"
-```
-
-<a id="3-1-crear-copiar-mover-y-eliminar"></a>
-
-## 3.1. Crear, copiar, mover y eliminar
-
-Comandos fundamentales:
-
-```bash
-mkdir proyecto
-touch proyecto/notas.txt
-cp proyecto/notas.txt copia.txt
-mv copia.txt proyecto/copia.txt
-rm proyecto/copia.txt
-```
-
-Para directorios completos se usa normalmente `cp -r`. `rm -r` borra recursivamente y merece especial precaución porque **no existe una papelera universal en la línea de comandos**.
-
-Antes de ejecutar un borrado amplio, es recomendable sustituir temporalmente `rm` por `printf '%s\n'` o `ls` para ver qué rutas está expandiendo la shell.
-
-Ejemplo seguro de comprobación:
-
-```bash
-printf '%s\n' *.log
-```
-
-Solo después de verificar el conjunto tendría sentido decidir si se elimina.
-
----
-
-<a id="3-2-leer-archivos-cat-less-head-tail-nl-y-wc"></a>
-
-## 3.2. Leer archivos: cat, less, head, tail, nl y wc
-
-No todos los archivos deben abrirse en un editor. Para inspección rápida:
-
-```bash
-cat README.md
-less archivo.log
-head -n 20 archivo.log
-tail -n 20 archivo.log
-wc -l archivo.log
-nl -ba archivo.txt
-```
-
-`less` es preferible para archivos largos porque permite navegar sin cargar una interfaz de edición. `tail -f` resulta útil para seguir un archivo que crece mientras un programa está ejecutándose:
-
-```bash
-tail -f aplicacion.log
-```
-
-`wc` cuenta líneas, palabras o bytes y puede formar parte de pipelines. Estas utilidades serán especialmente útiles al estudiar logs y depuración.
-
----
-
-<a id="3-3-editar-desde-terminal-nano-y-nociones-de-vim"></a>
-
-## 3.3. Editar desde terminal: nano y nociones de Vim
-
-La wiki no pretende convertir este apartado en un curso completo de editores, pero es importante poder modificar un archivo de configuración desde una terminal remota.
-
-`nano` ofrece una entrada sencilla:
-
-```bash
-nano ~/.bashrc
-```
-
-Los atajos aparecen en la parte inferior; `^` representa `Ctrl`.
-
-`vim`/`vi` está disponible en muchos entornos y usa modos. Para una intervención mínima conviene saber que `i` entra en inserción, `Esc` vuelve a modo normal, `:wq` guarda y sale y `:q!` sale descartando cambios.
-
-Antes de editar archivos críticos de `/etc`, conviene entender quién los gestiona y hacer una copia o usar herramientas específicas cuando existan.
-
----
-
-<a id="3-4-enlaces-simbolicos-y-enlaces-duros"></a>
-
-## 3.4. Enlaces simbólicos y enlaces duros
-
-`ln` permite crear referencias entre nombres. Un enlace simbólico guarda una ruta hacia otro archivo:
-
-```bash
-ln -s /ruta/real/config.yaml config_actual.yaml
-```
-
-Es flexible y puede apuntar a directorios o atravesar sistemas de archivos, pero queda “roto” si su destino desaparece o cambia de ubicación.
-
-Un enlace duro crea otro nombre para el mismo inode:
-
-```bash
-ln original.txt alias.txt
-```
-
-Tiene restricciones: normalmente no se usa para directorios y no cruza sistemas de archivos. Para el trabajo cotidiano, los enlaces simbólicos son los más visibles y resultan frecuentes al seleccionar versiones, compartir configuraciones o exponer herramientas en un directorio incluido en `$PATH`.
-
----
-
-<a id="3-5-identificar-archivos-con-file-y-stat"></a>
-
-## 3.5. Identificar archivos con file y stat
-
-El nombre no siempre revela qué contiene un archivo. `file` inspecciona su tipo probable:
-
-```bash
-file programa
-file imagen.png
-```
-
-`stat` muestra metadatos como tamaño, permisos, timestamps e inode:
-
-```bash
-stat archivo.txt
-```
-
-Esto ayuda a diagnosticar situaciones en las que un archivo “parece correcto” por su nombre pero en realidad es otro formato, un enlace o un ejecutable diferente.
-
----
-
-<a id="3-6-comodines-y-expansiones-de-nombres"></a>
-
-## 3.6. Comodines y expansiones de nombres
-
-Bash puede transformar patrones antes de lanzar el comando:
-
-```bash
-*.txt
-foto?.png
-archivo[0-9].log
-```
-
-Ejemplo:
-
-```bash
-ls *.md
-```
-
-`ls` no recibe literalmente `*.md` si hay coincidencias; Bash lo expande a una lista de nombres. Esto explica por qué un patrón puede convertirse en decenas de argumentos para `cp`, `mv` o `rm`.
-
-También existe expansión de llaves:
-
-```bash
-mkdir -p proyecto/{src,include,tests,docs}
-```
-
-Las comillas cambian el comportamiento: `"*.txt"` impide el globbing y entrega el asterisco literalmente al programa.
-
----
-
-## Recursos previstos del apartado
-
-- **Código breve:** `Incluido` — Ejemplos de creación, lectura, enlaces y globbing.
-- **Imagen/GIF:** `TODO` — Demostración de enlace simbólico válido y roto.
-- **Vídeo:** `TODO` — Manipulación segura de archivos mostrando primero la expansión de comodines.
-
----
-
-
----
-
-<a id="continuacion"></a>
-
----
-
-## ➡️ Continuación de la hoja
-
-### [Linux (2) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(2))
-
-- **4–5. Entrada/salida, redirecciones, búsqueda y procesamiento de texto → Usuarios, grupos, permisos y sudo**
-
-### [Linux (3) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(3))
-
-- **6–8. Procesos, trabajos y señales → Red, diagnóstico y acceso remoto**
-
-### [Linux (4) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(4))
-
-- **9–10. Servicios, systemd y logs → Variables de entorno, PATH, .bashrc y archivos de inicio**
-
-### [Linux (5) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(5))
-
-- **11–12. Bash scripting: fundamentos → Bash robusto y automatización**
-
-### [Linux (6) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(6))
-
-- **13. Herramientas de desarrollo en Linux**
-
-### [Linux (7) →](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-(7))
-
-- **14–15. Ejercicios y práctica integradora de Linux → Resumen, recursos previstos y conexiones**
-
-[⬆️ Volver al índice de esta página](#indice)
+Siguiente: [Usuarios, permisos, software y procesos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema).
