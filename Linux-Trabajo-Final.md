@@ -40,6 +40,12 @@ El Trabajo Final preparará un entorno aislado de Ubuntu 24.04 con cuentas, dato
 ```mermaid
 flowchart LR
     A["Entorno aislado"] --> B["Servicio y datos"] --> C["Observación"] --> D["Copia"] --> E["Fallo reversible"] --> F["Recuperación"]
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Trabajo-Final#subapartado-11-1" "Ir al subapartado 11.1"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Trabajo-Final#subapartado-11-2" "Ir al subapartado 11.2"
+    click C "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Trabajo-Final#subapartado-11-2" "Ir al subapartado 11.2"
+    click D "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Trabajo-Final#subapartado-11-2" "Ir al subapartado 11.2"
+    click E "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Trabajo-Final#subapartado-11-3" "Ir al subapartado 11.3"
+    click F "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Trabajo-Final#subapartado-11-3" "Ir al subapartado 11.3"
 ```
 
 <a id="subapartado-11-1"></a>

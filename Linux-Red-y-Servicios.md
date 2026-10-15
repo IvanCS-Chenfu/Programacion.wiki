@@ -38,6 +38,10 @@ Necesitarás reconocer procesos, usuarios y permisos. Una sesión remota y una u
 ```mermaid
 flowchart LR
     A["Nombre DNS"] --> B["Dirección y ruta"] --> C["Puerto y escucha"] --> D["SSH y autenticación"]
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#subapartado-6-1" "Ir al subapartado 6.1"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#subapartado-6-1" "Ir al subapartado 6.1"
+    click C "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#subapartado-6-2" "Ir al subapartado 6.2"
+    click D "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#subapartado-6-3" "Ir al subapartado 6.3"
 ```
 
 <a id="subapartado-6-1"></a>
@@ -45,15 +49,6 @@ flowchart LR
 ### 6.1. Dirección, ruta, DNS y puerto
 
 Una dirección IP identifica una interfaz en una red. La tabla de rutas indica por dónde se envían paquetes; DNS traduce nombres a direcciones; un puerto distingue servicios en un host. Para investigar conectividad, se comprueba cada capa por separado.
-
-#### 🧠 Mapa del subapartado
-
-```mermaid
-flowchart LR
-    A["Capas de una conexión"] --> B["Diagnóstico por etapas"]
-    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#subsubapartado-6-1-1" "Ir a Capas de una conexión"
-    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#subsubapartado-6-1-2" "Ir a Diagnóstico por etapas"
-```
 
 <a id="subsubapartado-6-1-1"></a>
 
@@ -205,6 +200,11 @@ Confirma destino, identidad y ruta de copia.
 flowchart LR
     A["Unidad de systemd"] --> B["Proceso y estado"] --> C["Journal"]
     D["Bash y entorno"] --> E["PATH y resolución"]
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#subapartado-7-1" "Ir al subapartado 7.1"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#subapartado-7-1" "Ir al subapartado 7.1"
+    click C "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#subapartado-7-2" "Ir al subapartado 7.2"
+    click D "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#subapartado-7-3" "Ir al subapartado 7.3"
+    click E "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#subapartado-7-3" "Ir al subapartado 7.3"
 ```
 
 <a id="subapartado-7-1"></a>

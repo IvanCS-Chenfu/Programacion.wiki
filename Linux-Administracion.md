@@ -40,6 +40,12 @@ flowchart LR
     A["Firmware y kernel"] --> B["systemd"]
     C["Dispositivo"] --> D["Sistema de archivos"] --> E["Montaje"]
     E --> F["Copia y restauración"]
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subapartado-9-1" "Ir al subapartado 9.1"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subapartado-9-1" "Ir al subapartado 9.1"
+    click C "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subapartado-9-2" "Ir al subapartado 9.2"
+    click D "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subapartado-9-2" "Ir al subapartado 9.2"
+    click E "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subapartado-9-2" "Ir al subapartado 9.2"
+    click F "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subapartado-9-3" "Ir al subapartado 9.3"
 ```
 
 <a id="subapartado-9-1"></a>
@@ -89,15 +95,6 @@ Documenta el fallo, identifica la unidad y cambia una cosa cada vez.
 ### 9.2. Dispositivo, sistema de archivos y montaje
 
 Un disco puede contener particiones; sobre una partición u otro volumen puede haber un sistema de archivos, que se incorpora al árbol de rutas mediante un punto de montaje. `lsblk` muestra dispositivos de bloques; `findmnt` muestra montajes; `df` informa del espacio disponible en sistemas montados y `du` estima el uso de una ruta. Son vistas distintas.
-
-#### 🧠 Mapa del subapartado
-
-```mermaid
-flowchart LR
-    A["Capas de almacenamiento"] --> B["Medir y montar con criterio"]
-    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subsubapartado-9-2-1" "Ir a Capas de almacenamiento"
-    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subsubapartado-9-2-2" "Ir a Medir y montar con criterio"
-```
 
 <a id="subsubapartado-9-2-1"></a>
 
@@ -208,6 +205,12 @@ Separa origen y destino y comprueba una restauración real.
 flowchart LR
     A["Cuenta y privilegios"] --> B["Servicio y dirección"] --> C["Firewall"]
     D["Estado inicial"] --> E["Cambio único"] --> F["Comprobación o reversión"]
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subapartado-10-1" "Ir al subapartado 10.1"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subapartado-10-2" "Ir al subapartado 10.2"
+    click C "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subapartado-10-2" "Ir al subapartado 10.2"
+    click D "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subapartado-10-3" "Ir al subapartado 10.3"
+    click E "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subapartado-10-3" "Ir al subapartado 10.3"
+    click F "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subapartado-10-3" "Ir al subapartado 10.3"
 ```
 
 <a id="subapartado-10-1"></a>
