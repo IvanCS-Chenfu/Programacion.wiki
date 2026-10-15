@@ -38,13 +38,64 @@ Cada bloque usa lo aprendido antes. El mapa muestra dependencias; los enlaces de
 
 ### 1.1. Sistema, distribución, terminal y shell
 
-Una distribución reúne software para hacer utilizable el sistema; Ubuntu 24.04 es la referencia de este tema. Una ventana de terminal no interpreta por sí sola `cd` o `printf`: entrega la entrada a una shell, aquí Bash. El prompt indica que la shell espera una orden, pero su aspecto puede cambiar según la configuración.
+#### Introducción
 
-El kernel media entre procesos y hardware; la distribución decide qué gestor de paquetes, servicios y herramientas de usuario se entregan por defecto. Por ello un concepto como «proceso» es general, mientras que una instrucción de APT pertenece a Ubuntu y otras distribuciones relacionadas.
+Al empezar en Linux es fácil llamar «terminal» a todo lo que aparece en pantalla. Separar el sistema, la distribución, la terminal y la shell ayuda a entender qué parte procesa una orden y por qué algunas instrucciones dependen de Ubuntu 24.04. Al terminar este subapartado podrás distinguir esas piezas e identificar el entorno que estás usando.
 
-> **Ejemplo previsto:** se hará en el futuro.
+#### Mapa del subapartado
 
-`/etc/os-release` identifica la distribución. `$SHELL` suele indicar la shell configurada para la cuenta; `$BASH_VERSION` confirma que la sesión actual usa Bash. **Error frecuente:** inferir la distribución por la apariencia del escritorio. **En resumen:** terminal, shell, distribución y kernel son piezas distintas. **Relacionado:** [configuración de Bash](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#7-servicios-entorno-y-configuracion-de-shell). [Fuentes: especificación de `os-release`](https://www.freedesktop.org/software/systemd/man/latest/os-release.html), [manual de Bash](https://www.gnu.org/software/bash/manual/bash.html).
+1. [Kernel y distribución](#1-1-kernel-y-distribucion): qué aporta cada uno.
+2. [Terminal y shell](#1-1-terminal-y-shell): cómo llega una orden al sistema.
+3. [Identificar el entorno](#1-1-identificar-el-entorno): qué datos conviene comprobar.
+
+<a name="1-1-kernel-y-distribucion"></a>
+
+#### Kernel y distribución
+
+El kernel gestiona recursos del sistema y atiende las solicitudes de los procesos. Una distribución reúne ese kernel con herramientas, servicios y un método para instalar software. Ubuntu 24.04 es la distribución de referencia de este tema.
+
+Esta distinción permite separar conceptos generales, como proceso o archivo, de procedimientos propios de una distribución. Por ejemplo, APT es el gestor de paquetes utilizado en Ubuntu; no todos los sistemas Linux ofrecen las mismas herramientas de gestión.
+
+<a name="1-1-terminal-y-shell"></a>
+
+#### Terminal y shell
+
+La terminal ofrece una interfaz de texto. La shell recibe lo que escribes, interpreta su sintaxis y ejecuta las acciones correspondientes; en este recorrido usaremos Bash. La terminal muestra los resultados, pero no interpreta por sí misma una orden como `cd`.
+
+El *prompt* indica que la shell está esperando una orden. Su aspecto depende de la configuración y no permite identificar con seguridad la distribución o la shell en uso.
+
+<a name="1-1-identificar-el-entorno"></a>
+
+#### Identificar el entorno
+
+El archivo `/etc/os-release` contiene información para identificar el sistema operativo y la distribución. La variable `$SHELL` suele indicar la shell configurada para la cuenta, pero no demuestra cuál interpreta la sesión actual. En Bash, `$BASH_VERSION` permite comprobar que la sesión está usando esa shell.
+
+Antes de seguir instrucciones específicas de Ubuntu o Bash, conviene comprobar estos datos. Así sabrás qué parte de una explicación se aplica a tu equipo y cuál depende del entorno de referencia.
+
+#### Ejemplo integrado
+
+Se hará en el futuro.
+
+#### Errores frecuentes
+
+- **Confundir la terminal con la shell:** la terminal presenta la interfaz; la shell interpreta la entrada.
+- **Deducir la distribución por el escritorio o el *prompt*:** su apariencia puede cambiar y no identifica el sistema con fiabilidad.
+- **Tomar `$SHELL` como prueba de la shell actual:** indica la configuración de la cuenta, que puede diferir de la sesión abierta.
+
+#### Resumen
+
+El kernel, la distribución, la terminal y la shell cumplen funciones distintas. Identificar Ubuntu y comprobar que la sesión usa Bash permite seguir las instrucciones de este tema con el contexto correcto.
+
+#### Contenido relacionado
+
+- [Servicios, entorno y configuración de shell](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#7-servicios-entorno-y-configuracion-de-shell): profundiza en las variables y archivos de inicio de Bash.
+
+#### Bibliografía
+
+- [Especificación de `os-release`](https://www.freedesktop.org/software/systemd/man/latest/os-release.html): identificación de sistemas operativos y distribuciones.
+- [Manual de Bash](https://www.gnu.org/software/bash/manual/bash.html): función de la shell como intérprete de órdenes.
+- [Variables de Bash](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html): significado de `$SHELL` y `$BASH_VERSION`.
+- [Gestión de paquetes en Ubuntu](https://ubuntu.com/server/docs/how-to/software/package-management/): uso de APT en la distribución de referencia.
 
 ### 1.2. Forma de un comando y ayuda
 
