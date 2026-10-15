@@ -61,9 +61,11 @@ El proceso incluye firmware, gestor de arranque, kernel y servicios de usuario, 
 > [!NOTE]
 > **TODO — Práctica con comandos:** observar tiempos y unidades fallidas en una máquina virtual sin modificar el arranque real. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Desactivar una unidad fallida sin averiguar si otra depende de ella.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Desactivar una unidad fallida sin averiguar si otra depende de ella | Consulta dependencias, estado y registros antes de desactivar la unidad. |
 
 #### 💡 Resumen
 
@@ -71,17 +73,33 @@ Documenta el fallo, identifica la unidad y cambia una cosa cada vez.
 
 #### 🔗 Contenido relacionado
 
-- [servicios y journal](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#apartado-7)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [servicios y journal](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#apartado-7) | El estado y el journal ayudan a ubicar fallos tras iniciar systemd. |
 
 #### 📚 Fuentes
 
-- [manual de `systemd-analyze`](https://www.freedesktop.org/software/systemd/man/255/systemd-analyze.html), [manual de `systemctl`](https://www.freedesktop.org/software/systemd/man/255/systemctl.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de `systemd-analyze`](https://www.freedesktop.org/software/systemd/man/255/systemd-analyze.html) | Observación de tiempos de arranque. |
+| [manual de `systemctl`](https://www.freedesktop.org/software/systemd/man/255/systemctl.html) | Estado y dependencias de unidades. |
 
 <a id="subapartado-9-2"></a>
 
 ### 9.2. Dispositivo, sistema de archivos y montaje
 
 Un disco puede contener particiones; sobre una partición u otro volumen puede haber un sistema de archivos, que se incorpora al árbol de rutas mediante un punto de montaje. `lsblk` muestra dispositivos de bloques; `findmnt` muestra montajes; `df` informa del espacio disponible en sistemas montados y `du` estima el uso de una ruta. Son vistas distintas.
+
+#### 🧠 Mapa del subapartado
+
+```mermaid
+flowchart LR
+    A["Capas de almacenamiento"] --> B["Medir y montar con criterio"]
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subsubapartado-9-2-1" "Ir a Capas de almacenamiento"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#subsubapartado-9-2-2" "Ir a Medir y montar con criterio"
+```
+
+<a id="subsubapartado-9-2-1"></a>
 
 #### 9.2.1. Capas de almacenamiento
 
@@ -93,6 +111,8 @@ Un punto de montaje es una ruta existente cuyo contenido visible pasa a represen
 | Sistema de archivos | ¿Cómo se organizan archivos y metadatos? |
 | Punto de montaje | ¿En qué ruta aparece ese sistema de archivos? |
 
+<a id="subsubapartado-9-2-2"></a>
+
 #### 9.2.2. Medir y montar con criterio
 
 Los ejemplos futuros de particionado o formateo deberán realizarse únicamente en un disco virtual desechable.
@@ -102,9 +122,11 @@ Los ejemplos futuros de particionado o formateo deberán realizarse únicamente 
 > [!NOTE]
 > **TODO — Práctica con comandos:** comparar dispositivo, sistema de archivos y montaje en un volumen virtual desechable. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Comparar directamente `du` y `df` sin considerar archivos borrados aún abiertos, reservas y metadatos.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Comparar directamente `du` y `df` sin considerar archivos borrados aún abiertos, reservas y metadatos | Identifica qué mide cada herramienta y considera archivos abiertos y metadatos. |
 
 #### 💡 Resumen
 
@@ -112,11 +134,16 @@ Identifica primero el dispositivo y el montaje, luego mide el espacio desde la v
 
 #### 🔗 Contenido relacionado
 
-- [árbol de archivos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#apartado-2)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [árbol de archivos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#apartado-2) | Un montaje cambia qué sistema de archivos aparece en una ruta. |
 
 #### 📚 Fuentes
 
-- [manual de GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html), [manual de `findmnt`](https://man7.org/linux/man-pages/man8/findmnt.8.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html) | Mediciones de espacio en sistemas de archivos. |
+| [manual de `findmnt`](https://man7.org/linux/man-pages/man8/findmnt.8.html) | Consulta de montajes con `findmnt`. |
 
 <a id="subapartado-9-3"></a>
 
@@ -137,9 +164,11 @@ Las actualizaciones de Ubuntu se consultan con `apt update` y `apt list --upgrad
 > [!NOTE]
 > **TODO — Práctica con comandos:** crear y restaurar una copia de archivos de prueba y comparar el resultado con el origen. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Mantener la copia en el mismo disco y considerarla protección frente a un fallo físico.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Mantener la copia en el mismo disco y considerarla protección frente a un fallo físico | Guarda una copia separada del origen y ensaya su restauración. |
 
 #### 💡 Resumen
 
@@ -147,11 +176,16 @@ Separa origen y destino y comprueba una restauración real.
 
 #### 🔗 Contenido relacionado
 
-- [APT](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-4)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [APT](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-4) | APT gestiona las actualizaciones de paquetes en Ubuntu. |
 
 #### 📚 Fuentes
 
-- [Ubuntu, copias con scripts](https://ubuntu.com/server/docs/reference/backups/), [Ubuntu, paquetes](https://ubuntu.com/server/docs/how-to/software/package-management/)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [Ubuntu, copias con scripts](https://ubuntu.com/server/docs/reference/backups/) | Planificación y restauración de copias. |
+| [Ubuntu, paquetes](https://ubuntu.com/server/docs/how-to/software/package-management/) | Consulta y aplicación de actualizaciones APT. |
 
 ### 🛠️ Recursos previstos para el apartado
 
@@ -195,9 +229,11 @@ La lista de paquetes actualizables depende de un índice local reciente.
 > [!NOTE]
 > **TODO — Práctica con comandos:** inspeccionar cuentas, permisos y paquetes pendientes sin aplicar cambios automáticos. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Juzgar la seguridad solo por la versión principal de un programa, sin revisar la revisión del paquete distribuido por Ubuntu.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Juzgar la seguridad solo por la versión principal de un programa, sin revisar la revisión del paquete distribuido por Ubuntu | Consulta la revisión del paquete y los avisos de seguridad de Ubuntu. |
 
 #### 💡 Resumen
 
@@ -205,11 +241,17 @@ Limita permisos y examina el estado real del sistema.
 
 #### 🔗 Contenido relacionado
 
-- [usuarios y permisos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-4)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [usuarios y permisos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-4) | Las cuentas y permisos concretan los mínimos privilegios. |
 
 #### 📚 Fuentes
 
-- [Ubuntu, usuarios](https://ubuntu.com/server/docs/security-users/), [Ubuntu, gestión de paquetes](https://ubuntu.com/server/docs/how-to/software/package-management/), [Ubuntu, versiones y parches](https://documentation.ubuntu.com/security/security-features/network/version-banners/)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [Ubuntu, usuarios](https://ubuntu.com/server/docs/security-users/) | Mínimos privilegios en cuentas de Ubuntu. |
+| [Ubuntu, gestión de paquetes](https://ubuntu.com/server/docs/how-to/software/package-management/) | Gestión de paquetes actualizables. |
+| [Ubuntu, versiones y parches](https://documentation.ubuntu.com/security/security-features/network/version-banners/) | Parches de seguridad y versiones visibles. |
 
 <a id="subapartado-10-2"></a>
 
@@ -237,9 +279,11 @@ En una máquina virtual, planifica una regla y comprueba su efecto con un segund
 > [!NOTE]
 > **TODO — Práctica con comandos:** inspeccionar un servicio de prueba y comprobar desde otra máquina el efecto de una regla reversible. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Creer que cerrar un puerto en el firewall detiene el proceso que escucha, o que un servicio escuchando siempre es accesible desde fuera.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Creer que cerrar un puerto en el firewall detiene el proceso que escucha, o que un servicio escuchando siempre es accesible desde fuera | Comprueba proceso, dirección de escucha, reglas y acceso desde otro host. |
 
 #### 💡 Resumen
 
@@ -247,11 +291,16 @@ Revisa servicio, dirección, firewall y prueba externa.
 
 #### 🔗 Contenido relacionado
 
-- [red y puertos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#apartado-6)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [red y puertos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#apartado-6) | Dirección y puerto determinan dónde escucha el servicio. |
 
 #### 📚 Fuentes
 
-- [Ubuntu, firewall](https://documentation.ubuntu.com/server/how-to/security/firewalls/index.html), [Ubuntu, puertos abiertos](https://documentation.ubuntu.com/security/security-features/network/open-ports/)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [Ubuntu, firewall](https://documentation.ubuntu.com/server/how-to/security/firewalls/index.html) | Reglas de firewall con UFW. |
+| [Ubuntu, puertos abiertos](https://documentation.ubuntu.com/security/security-features/network/open-ports/) | Identificación de servicios y puertos expuestos. |
 
 <a id="subapartado-10-3"></a>
 
@@ -272,9 +321,11 @@ Una nota breve de incidente puede contener: hora, síntoma, comandos de inspecci
 > [!NOTE]
 > **TODO — Práctica con comandos:** documentar un incidente simulado con síntoma, hipótesis, cambio y prueba de recuperación. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Modificar simultáneamente permisos, firewall y configuración del servicio; después no se sabe qué resolvió el fallo.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Modificar simultáneamente permisos, firewall y configuración del servicio; después no se sabe qué resolvió el fallo | Aplica un cambio por vez y compara el resultado con el estado anterior. |
 
 #### 💡 Resumen
 
@@ -282,11 +333,16 @@ Cada cambio necesita una prueba observable y un plan de recuperación.
 
 #### 🔗 Contenido relacionado
 
-- [diagnóstico del sistema](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-5)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [diagnóstico del sistema](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-5) | Usa síntomas, medidas e hipótesis antes de cambiar el sistema. |
 
 #### 📚 Fuentes
 
-- [manual de `journalctl`](https://www.freedesktop.org/software/systemd/man/255/journalctl.html), [Ubuntu, firewall](https://documentation.ubuntu.com/server/how-to/security/firewalls/index.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de `journalctl`](https://www.freedesktop.org/software/systemd/man/255/journalctl.html) | Registros útiles para investigar cambios. |
+| [Ubuntu, firewall](https://documentation.ubuntu.com/server/how-to/security/firewalls/index.html) | Verificación de reglas de firewall. |
 
 ### 🛠️ Recursos previstos para el apartado
 

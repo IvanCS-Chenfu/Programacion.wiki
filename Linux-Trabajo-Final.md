@@ -57,9 +57,11 @@ El laboratorio debe limitar las modificaciones a una máquina o volumen de prueb
 > [!NOTE]
 > **TODO — Práctica con comandos:** preparar una máquina virtual y registrar las cuentas, rutas y servicios que pertenecerán al ejercicio. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Comenzar con cambios globales sin poder identificar qué datos y servicios pertenecen al ejercicio.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Comenzar con cambios globales sin poder identificar qué datos y servicios pertenecen al ejercicio | Delimita el laboratorio y registra los cambios para poder retirarlos. |
 
 #### 💡 Resumen
 
@@ -67,11 +69,16 @@ Define alcance, permisos y forma de restaurar el estado inicial.
 
 #### 🔗 Contenido relacionado
 
-- [usuarios y permisos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-4)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [usuarios y permisos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-4) | Define identidades y accesos del laboratorio. |
 
 #### 📚 Fuentes
 
-- [Ubuntu, usuarios](https://ubuntu.com/server/docs/security-users/), [Ubuntu, introducción a la terminal](https://ubuntu.com/server/docs/tutorial/welcome-to-the-terminal/)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [Ubuntu, usuarios](https://ubuntu.com/server/docs/security-users/) | Cuentas y privilegios del laboratorio. |
+| [Ubuntu, introducción a la terminal](https://ubuntu.com/server/docs/tutorial/welcome-to-the-terminal/) | Trabajo en terminal y rutas de prueba. |
 
 <a id="subapartado-11-2"></a>
 
@@ -88,9 +95,11 @@ La comprobación del servicio tendrá una evidencia observable: estado, registro
 > [!NOTE]
 > **TODO — Práctica con comandos:** comprobar un servicio local y automatizar una copia con estado y registros verificables. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Considerar suficiente que el script termine sin mensaje de error; también se comprobará el archivo producido y su restauración.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Considerar suficiente que el script termine sin mensaje de error; también se comprobará el archivo producido y su restauración | Verifica el archivo producido, sus datos y una restauración de prueba. |
 
 #### 💡 Resumen
 
@@ -98,11 +107,17 @@ Automatizar implica verificar resultados, no solo lanzar comandos.
 
 #### 🔗 Contenido relacionado
 
-- [Bash y automatización](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#apartado-8), [copias y mantenimiento](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-9)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [Bash y automatización](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#apartado-8) | Bash organiza la comprobación. |
+| [copias y mantenimiento](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-9) | La restauración valida la copia. |
 
 #### 📚 Fuentes
 
-- [manual de Bash](https://www.gnu.org/software/bash/manual/bash.html), [Ubuntu, copias con scripts](https://ubuntu.com/server/docs/reference/backups/)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de Bash](https://www.gnu.org/software/bash/manual/bash.html) | Automatización y estados de salida de Bash. |
+| [Ubuntu, copias con scripts](https://ubuntu.com/server/docs/reference/backups/) | Diseño y restauración de copias. |
 
 <a id="subapartado-11-3"></a>
 
@@ -119,9 +134,11 @@ El fallo elegido debe poder reproducirse y deshacerse dentro del laboratorio. El
 > [!NOTE]
 > **TODO — Práctica con comandos:** introducir un fallo controlado, reunir pruebas y demostrar la restauración de servicio y datos. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Corregir un síntoma por ensayo y error sin guardar el estado anterior.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Corregir un síntoma por ensayo y error sin guardar el estado anterior | Registra estado, hipótesis y pruebas antes de corregir y volver a comprobar. |
 
 #### 💡 Resumen
 
@@ -129,11 +146,17 @@ La recuperación forma parte del trabajo, igual que su configuración inicial.
 
 #### 🔗 Contenido relacionado
 
-- [procesos y diagnóstico](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-5), [seguridad y operación](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-10)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [procesos y diagnóstico](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-5) | Investiga el proceso y sus registros. |
+| [seguridad y operación](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-10) | Documenta el cambio y su reversión. |
 
 #### 📚 Fuentes
 
-- [manual de `systemctl`](https://www.freedesktop.org/software/systemd/man/255/systemctl.html), [manual de `journalctl`](https://www.freedesktop.org/software/systemd/man/255/journalctl.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de `systemctl`](https://www.freedesktop.org/software/systemd/man/255/systemctl.html) | Estado del servicio de prueba. |
+| [manual de `journalctl`](https://www.freedesktop.org/software/systemd/man/255/journalctl.html) | Registros que documentan el fallo y la recuperación. |
 
 ### 🛠️ Recursos previstos para el apartado
 
