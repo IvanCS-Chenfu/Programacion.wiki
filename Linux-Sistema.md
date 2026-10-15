@@ -62,9 +62,11 @@ La identidad que importa para el acceso no siempre coincide con el nombre visibl
 > [!NOTE]
 > **TODO — Práctica con comandos:** inspeccionar identidad y grupos en una máquina virtual antes de una operación administrativa reversible. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Usar `sudo` para resolver un problema que solo requiere trabajar en una carpeta propia.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Usar `sudo` para resolver un problema que solo requiere trabajar en una carpeta propia | Averigua qué permiso falta y usa una cuenta ordinaria para tareas propias. |
 
 #### 💡 Resumen
 
@@ -72,11 +74,15 @@ Averigua quién ejecuta una orden y qué privilegios necesita.
 
 #### 🔗 Contenido relacionado
 
-- [seguridad cotidiana](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-10)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [seguridad cotidiana](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-10) | Aplica el principio de mínimos privilegios a cuentas y procesos. |
 
 #### 📚 Fuentes
 
-- [Ubuntu, gestión de usuarios](https://ubuntu.com/server/docs/security-users/)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [Ubuntu, gestión de usuarios](https://ubuntu.com/server/docs/security-users/) | Cuentas, grupos y uso de `sudo` en Ubuntu. |
 
 <a id="subapartado-4-2"></a>
 
@@ -103,9 +109,11 @@ En un archivo, `r` permite leer contenido, `w` modificarlo y `x` ejecutarlo cuan
 > [!NOTE]
 > **TODO — Práctica con comandos:** diagnosticar un acceso denegado a un archivo y a un directorio sin recurrir a permisos globales. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Aplicar `chmod 777` para evitar investigar quién necesita acceso.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Aplicar `chmod 777` para evitar investigar quién necesita acceso | Identifica al usuario o grupo que necesita acceso y concede solo los permisos necesarios. |
 
 #### 💡 Resumen
 
@@ -113,11 +121,16 @@ Concede el permiso mínimo al sujeto correcto.
 
 #### 🔗 Contenido relacionado
 
-- [archivos y enlaces](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#apartado-2)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [archivos y enlaces](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#apartado-2) | Sitúa los permisos en el árbol de archivos y sus enlaces. |
 
 #### 📚 Fuentes
 
-- [GNU Coreutils, permisos](https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html), [Ubuntu, usuarios](https://ubuntu.com/server/docs/security-users/)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [GNU Coreutils, permisos](https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html) | Permisos de archivo y directorio. |
+| [Ubuntu, usuarios](https://ubuntu.com/server/docs/security-users/) | Gestión de usuarios en Ubuntu. |
 
 <a id="subapartado-4-3"></a>
 
@@ -138,9 +151,11 @@ Un archivo `tar` agrupa entradas; la compresión puede reducir su tamaño. Consu
 > [!NOTE]
 > **TODO — Práctica con comandos:** consultar procedencia de un paquete e instalarlo y retirarlo en un entorno aislado; inspeccionar un archivo comprimido. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Confundir actualizar el índice (`update`) con instalar actualizaciones (`upgrade`).
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Confundir actualizar el índice (`update`) con instalar actualizaciones (`upgrade`) | `update` renueva el índice local; `upgrade` aplica actualizaciones a paquetes. |
 
 #### 💡 Resumen
 
@@ -148,11 +163,16 @@ Consulta antes de instalar y verifica que una copia pueda leerse.
 
 #### 🔗 Contenido relacionado
 
-- [copias y mantenimiento](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-9)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [copias y mantenimiento](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-9) | Una copia requiere archivado y prueba de restauración. |
 
 #### 📚 Fuentes
 
-- [Ubuntu, paquetes](https://ubuntu.com/server/docs/how-to/software/package-management/), [Ubuntu, copias con scripts](https://ubuntu.com/server/docs/reference/backups/)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [Ubuntu, paquetes](https://ubuntu.com/server/docs/how-to/software/package-management/) | Diferencia entre `apt update` y `apt upgrade`. |
+| [Ubuntu, copias con scripts](https://ubuntu.com/server/docs/reference/backups/) | Archivado y restauración de copias. |
 
 ### 🛠️ Recursos previstos para el apartado
 
@@ -195,9 +215,11 @@ Un trabajo es la forma en que una shell controla una o varias órdenes; un proce
 > [!NOTE]
 > **TODO — Práctica con comandos:** iniciar un proceso controlado, localizar su PID y solicitar su terminación normal. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Lanzar `kill -9` como primera respuesta sin investigar ni permitir limpieza.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Lanzar `kill -9` como primera respuesta sin investigar ni permitir limpieza | Identifica el PID y solicita primero una terminación que permita limpieza normal. |
 
 #### 💡 Resumen
 
@@ -205,11 +227,16 @@ Identifica el proceso y empieza por la señal menos brusca.
 
 #### 🔗 Contenido relacionado
 
-- [servicios](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#apartado-7)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [servicios](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#apartado-7) | Los servicios ejecutan procesos y gestionan su ciclo de vida. |
 
 #### 📚 Fuentes
 
-- [manual de Bash, control de trabajos](https://www.gnu.org/software/bash/manual/bash.html), [manual de Linux, señales](https://man7.org/linux/man-pages/man7/signal.7.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de Bash, control de trabajos](https://www.gnu.org/software/bash/manual/bash.html) | Control de trabajos de Bash. |
+| [manual de Linux, señales](https://man7.org/linux/man-pages/man7/signal.7.html) | Significado de las señales de proceso. |
 
 <a id="subapartado-5-2"></a>
 
@@ -237,9 +264,11 @@ Un proceso puede consumir CPU, esperar E/S o estar bloqueado; compara observacio
 > [!NOTE]
 > **TODO — Práctica con comandos:** observar CPU, memoria y espacio durante un proceso de prueba sin atribuir una causa a un solo indicador. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Interpretar toda memoria usada como pérdida de memoria sin tener en cuenta cachés.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Interpretar toda memoria usada como pérdida de memoria sin tener en cuenta cachés | Compara memoria disponible, cachés y evolución temporal antes de concluir. |
 
 #### 💡 Resumen
 
@@ -247,11 +276,16 @@ Reúne varias señales antes de concluir.
 
 #### 🔗 Contenido relacionado
 
-- [almacenamiento](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-9)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [almacenamiento](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-9) | Relaciona medidas de espacio con dispositivos y montajes. |
 
 #### 📚 Fuentes
 
-- [Linux `proc`](https://man7.org/linux/man-pages/man5/proc.5.html), [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [Linux `proc`](https://man7.org/linux/man-pages/man5/proc.5.html) | Datos de procesos expuestos por `/proc`. |
+| [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html) | Mediciones de espacio con `df` y `du`. |
 
 <a id="subapartado-5-3"></a>
 
@@ -272,9 +306,11 @@ El acceso a algunos registros depende de los permisos. `journalctl -b` limita la
 > [!NOTE]
 > **TODO — Práctica con comandos:** investigar un fallo reproducible registrando hora, estado, hipótesis y comprobación. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Cambiar varias configuraciones a la vez sin conservar el síntoma original.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Cambiar varias configuraciones a la vez sin conservar el síntoma original | Conserva el síntoma inicial, formula una hipótesis y modifica una variable cada vez. |
 
 #### 💡 Resumen
 
@@ -282,11 +318,15 @@ Registra hipótesis, comprobación y resultado antes de modificar el sistema.
 
 #### 🔗 Contenido relacionado
 
-- [servicios y registros](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#apartado-7)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [servicios y registros](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#apartado-7) | El estado y los registros de una unidad aportan evidencia del fallo. |
 
 #### 📚 Fuentes
 
-- [manual de `journalctl`](https://www.freedesktop.org/software/systemd/man/255/journalctl.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de `journalctl`](https://www.freedesktop.org/software/systemd/man/255/journalctl.html) | Filtrado temporal y por unidad del journal. |
 
 ### 🛠️ Recursos previstos para el apartado
 

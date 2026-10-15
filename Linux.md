@@ -19,17 +19,51 @@ Una máquina virtual o un equipo de prueba permitirá practicar más adelante si
 
 ## 📑 Índice maestro del tema
 
-1. [Linux, terminal y comandos](Linux#apartado-1)
-2. [Sistema de archivos y operaciones con archivos](Linux#apartado-2)
-3. [Flujos de datos y procesamiento de texto](Linux#apartado-3)
-4. [Usuarios, permisos y software](Linux-Sistema#apartado-4)
-5. [Procesos y diagnóstico del sistema](Linux-Sistema#apartado-5)
-6. [Red y acceso remoto](Linux-Red-y-Servicios#apartado-6)
-7. [Servicios, entorno y configuración de shell](Linux-Red-y-Servicios#apartado-7)
-8. [Bash y automatización](Linux-Bash#apartado-8)
-9. [Arranque, almacenamiento y mantenimiento](Linux-Administracion#apartado-9)
-10. [Seguridad y operación cotidiana](Linux-Administracion#apartado-10)
-11. [Trabajo Final](Linux-Trabajo-Final#apartado-11)
+- [1. Linux, terminal y comandos](Linux#apartado-1)
+  - [1.1. Sistema, distribución, terminal y shell](Linux#subapartado-1-1)
+  - [1.2. Forma de un comando y ayuda](Linux#subapartado-1-2)
+  - [1.3. Historial y práctica segura](Linux#subapartado-1-3)
+- [2. Sistema de archivos y operaciones con archivos](Linux#apartado-2)
+  - [2.1. Árbol y rutas](Linux#subapartado-2-1)
+  - [2.2. Crear, leer, mover y borrar](Linux#subapartado-2-2)
+  - [2.3. Patrones, enlaces y metadatos](Linux#subapartado-2-3)
+- [3. Flujos de datos y procesamiento de texto](Linux#apartado-3)
+  - [3.1. Tres flujos y redirecciones](Linux#subapartado-3-1)
+  - [3.2. Tuberías](Linux#subapartado-3-2)
+  - [3.3. Búsqueda y transformación](Linux#subapartado-3-3)
+- [4. Usuarios, permisos y software](Linux-Sistema#apartado-4)
+  - [4.1. Identidad, grupos y privilegios](Linux-Sistema#subapartado-4-1)
+  - [4.2. Permisos de archivos y directorios](Linux-Sistema#subapartado-4-2)
+  - [4.3. Paquetes y archivos comprimidos](Linux-Sistema#subapartado-4-3)
+- [5. Procesos y diagnóstico del sistema](Linux-Sistema#apartado-5)
+  - [5.1. Procesos, trabajos y señales](Linux-Sistema#subapartado-5-1)
+  - [5.2. Recursos y dispositivos](Linux-Sistema#subapartado-5-2)
+  - [5.3. Diagnóstico basado en evidencia](Linux-Sistema#subapartado-5-3)
+- [6. Red y acceso remoto](Linux-Red-y-Servicios#apartado-6)
+  - [6.1. Dirección, ruta, DNS y puerto](Linux-Red-y-Servicios#subapartado-6-1)
+  - [6.2. Conexiones y puertos locales](Linux-Red-y-Servicios#subapartado-6-2)
+  - [6.3. SSH y transferencia](Linux-Red-y-Servicios#subapartado-6-3)
+- [7. Servicios, entorno y configuración de shell](Linux-Red-y-Servicios#apartado-7)
+  - [7.1. Unidades y estado de servicios](Linux-Red-y-Servicios#subapartado-7-1)
+  - [7.2. Registros con `journalctl`](Linux-Red-y-Servicios#subapartado-7-2)
+  - [7.3. Variables, `PATH` y archivos de inicio](Linux-Red-y-Servicios#subapartado-7-3)
+- [8. Bash y automatización](Linux-Bash#apartado-8)
+  - [8.1. Scripts, argumentos y comillas](Linux-Bash#subapartado-8-1)
+  - [8.2. Condiciones, bucles y funciones](Linux-Bash#subapartado-8-2)
+  - [8.3. Errores, limpieza y depuración](Linux-Bash#subapartado-8-3)
+  - [8.4. Ejecución programada](Linux-Bash#subapartado-8-4)
+- [9. Arranque, almacenamiento y mantenimiento](Linux-Administracion#apartado-9)
+  - [9.1. Arranque y recuperación inicial](Linux-Administracion#subapartado-9-1)
+  - [9.2. Dispositivo, sistema de archivos y montaje](Linux-Administracion#subapartado-9-2)
+  - [9.3. Copias, restauración y actualizaciones](Linux-Administracion#subapartado-9-3)
+- [10. Seguridad y operación cotidiana](Linux-Administracion#apartado-10)
+  - [10.1. Mínimos privilegios y mantenimiento](Linux-Administracion#subapartado-10-1)
+  - [10.2. Servicios expuestos y firewall](Linux-Administracion#subapartado-10-2)
+  - [10.3. Cambios y recuperación](Linux-Administracion#subapartado-10-3)
+- [11. Trabajo Final](Linux-Trabajo-Final#apartado-11)
+  - [11.1. Entorno y límites](Linux-Trabajo-Final#subapartado-11-1)
+  - [11.2. Observación y automatización](Linux-Trabajo-Final#subapartado-11-2)
+  - [11.3. Fallo controlado y recuperación](Linux-Trabajo-Final#subapartado-11-3)
 
 ## 🧠 Mapa del tema
 
@@ -69,7 +103,14 @@ flowchart LR
 
 La palabra «Linux» puede referirse al kernel o, en conversación cotidiana, a un sistema completo. Aquí separaremos las piezas para saber qué hace cada una y qué hay que comprobar antes de seguir instrucciones de Ubuntu 24.04.
 
-**Mapa del subapartado:** sistema → distribución → terminal → shell → orden. La terminal presenta la sesión; Bash interpreta la línea introducida y solicita al sistema las operaciones necesarias.
+#### 🧠 Mapa del subapartado
+
+```mermaid
+flowchart LR
+    A["Kernel y distribución"] --> B["Terminal, shell y sesión"]
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subsubapartado-1-1-1" "Ir a Kernel y distribución"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subsubapartado-1-1-2" "Ir a Terminal, shell y sesión"
+```
 
 | Pieza | Función en esta ruta |
 |---|---|
@@ -78,9 +119,13 @@ La palabra «Linux» puede referirse al kernel o, en conversación cotidiana, a 
 | Terminal | Presenta la sesión de texto |
 | Bash | Interpreta la línea y organiza la ejecución |
 
+<a id="subsubapartado-1-1-1"></a>
+
 #### 1.1.1. Kernel y distribución
 
 El kernel gestiona recursos y ofrece servicios a los procesos. Una distribución reúne el kernel con herramientas, servicios y un método de instalación de software. Ubuntu 24.04 es la referencia de este recorrido; APT es su gestor de paquetes, pero no forma parte de todos los sistemas Linux.
+
+<a id="subsubapartado-1-1-2"></a>
 
 #### 1.1.2. Terminal, shell y sesión
 
@@ -93,9 +138,11 @@ La terminal ofrece una interfaz de texto. La shell lee e interpreta órdenes; aq
 
 #### ⚠️ Errores frecuentes
 
-- Confundir la terminal con Bash: la primera muestra la interfaz y el segundo interpreta órdenes.
-- Deducir el sistema por el escritorio o el *prompt*: ambos pueden personalizarse.
-- Interpretar `$SHELL` como prueba de la sesión actual: puede nombrar otra shell configurada para la cuenta.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Confundir la terminal con Bash | La terminal muestra la sesión; Bash interpreta las órdenes. |
+| Identificar el sistema por el escritorio o el *prompt* | Comprueba la distribución en `/etc/os-release`; la apariencia se puede personalizar. |
+| Usar `$SHELL` como prueba de la sesión actual | Comprueba el intérprete activo; `$SHELL` puede reflejar la configuración de la cuenta. |
 
 #### 💡 Resumen
 
@@ -103,13 +150,17 @@ Identifica distribución e intérprete antes de aplicar instrucciones que depend
 
 #### 🔗 Contenido relacionado
 
-- [Variables y archivos de inicio](Linux-Red-y-Servicios#subapartado-7-3) — amplía el alcance de la sesión y del entorno.
+| Contenido | Relación con este subapartado |
+|---|---|
+| [Variables y archivos de inicio](Linux-Red-y-Servicios#subapartado-7-3) | Amplía el alcance de la sesión y del entorno. |
 
 #### 📚 Fuentes
 
-- [Especificación de `os-release`](https://www.freedesktop.org/software/systemd/man/latest/os-release.html) — identificación de la distribución.
-- [Manual de Bash](https://www.gnu.org/software/bash/manual/bash.html) — función de la shell y variables de Bash.
-- [Gestión de paquetes de Ubuntu](https://ubuntu.com/server/docs/how-to/software/package-management/) — APT en Ubuntu.
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [Especificación de `os-release`](https://www.freedesktop.org/software/systemd/man/latest/os-release.html) | Identificación de distribuciones mediante `os-release`. |
+| [Manual de Bash](https://www.gnu.org/software/bash/manual/bash.html) | Papel de Bash y sus variables de sesión. |
+| [Gestión de paquetes de Ubuntu](https://ubuntu.com/server/docs/how-to/software/package-management/) | APT como gestor de paquetes de Ubuntu. |
 
 <a id="subapartado-1-2"></a>
 
@@ -130,9 +181,11 @@ Hay comandos internos de Bash, ejecutables externos, funciones y aliases. Pueden
 > [!NOTE]
 > **TODO — Práctica con comandos:** consultar la ayuda de un builtin y de un ejecutable, y verificar qué implementación resolverá Bash. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Suponer que todas las órdenes aceptan las mismas opciones.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Suponer que todas las órdenes aceptan las mismas opciones | Consulta la ayuda de la implementación que Bash resolverá para ese nombre. |
 
 #### 💡 Resumen
 
@@ -140,11 +193,16 @@ Identifica qué se ejecutará y lee la ayuda de esa herramienta.
 
 #### 🔗 Contenido relacionado
 
-- [rutas y archivos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#apartado-2)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [rutas y archivos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#apartado-2) | Las rutas suelen ser argumentos de las órdenes. |
 
 #### 📚 Fuentes
 
-- [manual de Bash](https://www.gnu.org/software/bash/manual/bash.html), [manual de GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de Bash](https://www.gnu.org/software/bash/manual/bash.html) | Tipos de órdenes y resolución en Bash. |
+| [manual de GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html) | Convenciones y ayuda de utilidades GNU. |
 
 <a id="subapartado-1-3"></a>
 
@@ -165,9 +223,11 @@ El directorio actual se debe comprobar antes de actuar. El historial puede conte
 > [!NOTE]
 > **TODO — Práctica con comandos:** navegar por el historial en un directorio desechable y revisar el efecto de una orden completada. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Repetir desde el historial una orden que apuntaba a otra carpeta.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Repetir desde el historial una orden que apuntaba a otra carpeta | Revisa el directorio actual y el destino de la orden recuperada antes de pulsar Intro. |
 
 #### 💡 Resumen
 
@@ -175,11 +235,15 @@ Inspecciona contexto y efectos antes de ejecutar.
 
 #### 🔗 Contenido relacionado
 
-- [seguridad cotidiana](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-10)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [seguridad cotidiana](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-10) | La revisión de órdenes es una medida básica de operación segura. |
 
 #### 📚 Fuentes
 
-- [manual de Bash, historial](https://www.gnu.org/software/bash/manual/bash.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de Bash, historial](https://www.gnu.org/software/bash/manual/bash.html) | Historial y comportamiento de la sesión interactiva. |
 
 ### 🛠️ Recursos previstos para el apartado
 
@@ -228,9 +292,11 @@ El árbol visible puede reunir varios sistemas de archivos: un volumen montado a
 > [!NOTE]
 > **TODO — Práctica con comandos:** comparar una ruta absoluta y otra relativa desde dos directorios de trabajo. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Creer que `cd ..` siempre conduce al directorio personal.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Creer que `cd ..` siempre conduce al directorio personal | Recuerda que `..` señala el padre del directorio actual, no el directorio personal. |
 
 #### 💡 Resumen
 
@@ -238,11 +304,16 @@ Una ruta relativa depende del punto de partida.
 
 #### 🔗 Contenido relacionado
 
-- [montajes](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-9)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [montajes](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-9) | Los montajes incorporan sistemas de archivos al árbol de rutas. |
 
 #### 📚 Fuentes
 
-- [tutorial de terminal de Ubuntu](https://ubuntu.com/server/docs/tutorial/welcome-to-the-terminal/), [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [tutorial de terminal de Ubuntu](https://ubuntu.com/server/docs/tutorial/welcome-to-the-terminal/) | Primeros pasos con rutas en Ubuntu. |
+| [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html) | Operaciones y nombres de archivos. |
 
 <a id="subapartado-2-2"></a>
 
@@ -263,9 +334,11 @@ Copiar crea otro archivo con contenido propio; mover dentro de un mismo sistema 
 > [!NOTE]
 > **TODO — Práctica con comandos:** crear, copiar, mover y borrar archivos desechables, comprobando cada destino. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Usar `rm -r` sin verificar la ruta expandida.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Usar `rm -r` sin verificar la ruta expandida | Comprueba la ruta y los patrones expandidos antes de una eliminación recursiva. |
 
 #### 💡 Resumen
 
@@ -273,11 +346,15 @@ Confirma destino y resultado de cada operación.
 
 #### 🔗 Contenido relacionado
 
-- [copias de seguridad](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-9)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [copias de seguridad](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-9) | Una copia verificable permite recuperar datos tras una operación errónea. |
 
 #### 📚 Fuentes
 
-- [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html) | Comportamiento de `cp`, `mv`, `rm` y utilidades de lectura. |
 
 <a id="subapartado-2-3"></a>
 
@@ -298,9 +375,11 @@ Los comodines se aplican a nombres, no al contenido. Si un patrón no encuentra 
 > [!NOTE]
 > **TODO — Práctica con comandos:** comparar un patrón, un enlace simbólico y uno duro en un árbol de prueba. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Confundir un enlace simbólico con una copia: si desaparece su destino, el enlace puede quedar roto.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Confundir un enlace simbólico con una copia: si desaparece su destino, el enlace puede quedar roto | Inspecciona el destino del enlace; un enlace simbólico no conserva una copia del contenido. |
 
 #### 💡 Resumen
 
@@ -308,11 +387,15 @@ Nombre, contenido, enlace y metadatos no son lo mismo.
 
 #### 🔗 Contenido relacionado
 
-- [permisos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-4)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [permisos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-4) | Los permisos afectan al acceso a archivos y directorios enlazados. |
 
 #### 📚 Fuentes
 
-- [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html) | Enlaces, patrones y metadatos de archivos. |
 
 ### 🛠️ Recursos previstos para el apartado
 
@@ -359,9 +442,11 @@ Las redirecciones las prepara la shell antes de iniciar el comando. Una salida e
 > [!NOTE]
 > **TODO — Práctica con comandos:** separar datos y diagnósticos en dos archivos de prueba y observar el efecto de sobrescribir o añadir. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Usar `>` sobre un archivo que se quería conservar.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Usar `>` sobre un archivo que se quería conservar | Elige entre sobrescribir y añadir; verifica el destino antes de redirigir datos. |
 
 #### 💡 Resumen
 
@@ -369,11 +454,15 @@ Decide por separado dónde irán datos y diagnósticos.
 
 #### 🔗 Contenido relacionado
 
-- [códigos de salida en Bash](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#apartado-8)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [códigos de salida en Bash](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#apartado-8) | Un script usa salidas y estados para comunicar resultados y fallos. |
 
 #### 📚 Fuentes
 
-- [manual de Bash, redirecciones](https://www.gnu.org/software/bash/manual/html_node/Redirections.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de Bash, redirecciones](https://www.gnu.org/software/bash/manual/html_node/Redirections.html) | Descriptores y orden de las redirecciones en Bash. |
 
 <a id="subapartado-3-2"></a>
 
@@ -381,9 +470,22 @@ Decide por separado dónde irán datos y diagnósticos.
 
 `|` conecta la salida estándar de un comando con la entrada estándar del siguiente. El flujo de error no entra en la tubería salvo que se redirija de forma explícita. `tee` permite ver y guardar simultáneamente.
 
+#### 🧠 Mapa del subapartado
+
+```mermaid
+flowchart LR
+    A["Conexión de procesos"] --> B["Estado y orden de filtros"]
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subsubapartado-3-2-1" "Ir a Conexión de procesos"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subsubapartado-3-2-2" "Ir a Estado y orden de filtros"
+```
+
+<a id="subsubapartado-3-2-1"></a>
+
 #### 3.2.1. Conexión de procesos
 
 Una tubería procesa datos sin un archivo intermedio. En Bash, el estado de la tubería suele ser el del último comando; `pipefail` cambia esa regla para permitir detectar fallos de componentes anteriores.
+
+<a id="subsubapartado-3-2-2"></a>
 
 #### 3.2.2. Estado y orden de filtros
 
@@ -394,9 +496,11 @@ Una tubería procesa datos sin un archivo intermedio. En Bash, el estado de la t
 > [!NOTE]
 > **TODO — Práctica con comandos:** encadenar filtros sobre un registro de ejemplo y detectar un fallo en una etapa anterior. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Usar `uniq` sobre datos sin ordenar y esperar un recuento global.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Usar `uniq` sobre datos sin ordenar y esperar un recuento global | Ordena los datos si quieres que `uniq` agrupe todas las líneas iguales. |
 
 #### 💡 Resumen
 
@@ -404,11 +508,16 @@ Una tubería compone transformaciones pequeñas con un orden deliberado.
 
 #### 🔗 Contenido relacionado
 
-- [scripts Bash](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#apartado-8)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [scripts Bash](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#apartado-8) | Los pipelines permiten construir tareas automatizadas. |
 
 #### 📚 Fuentes
 
-- [manual de Bash](https://www.gnu.org/software/bash/manual/bash.html), [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de Bash](https://www.gnu.org/software/bash/manual/bash.html) | Conexión de procesos y estado de un pipeline. |
+| [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html) | Ordenación, recuento y salida con `tee`. |
 
 <a id="subapartado-3-3"></a>
 
@@ -425,9 +534,11 @@ Las expresiones regulares de `grep` describen contenido; los glob de la shell de
 > [!NOTE]
 > **TODO — Práctica con comandos:** filtrar un registro de ejemplo y comparar búsqueda de contenido con búsqueda de nombres. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Analizar registros usando únicamente espacios como separadores sin comprobar su formato.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Analizar registros usando únicamente espacios como separadores sin comprobar su formato | Comprueba delimitadores y estructura del registro antes de elegir un filtro. |
 
 #### 💡 Resumen
 
@@ -435,11 +546,16 @@ Primero conoce la estructura del dato, luego elige el filtro.
 
 #### 🔗 Contenido relacionado
 
-- [diagnóstico de procesos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-5)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [diagnóstico de procesos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-5) | Los filtros ayudan a examinar registros durante el diagnóstico. |
 
 #### 📚 Fuentes
 
-- [manual de GNU grep](https://www.gnu.org/software/grep/manual/grep.html), [manual de GNU findutils](https://www.gnu.org/software/findutils/manual/html_mono/find.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de GNU grep](https://www.gnu.org/software/grep/manual/grep.html) | Búsqueda de contenido con `grep`. |
+| [manual de GNU findutils](https://www.gnu.org/software/findutils/manual/html_mono/find.html) | Búsqueda de rutas con `find`. |
 
 ### 🛠️ Recursos previstos para el apartado
 

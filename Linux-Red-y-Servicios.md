@@ -46,6 +46,17 @@ flowchart LR
 
 Una dirección IP identifica una interfaz en una red. La tabla de rutas indica por dónde se envían paquetes; DNS traduce nombres a direcciones; un puerto distingue servicios en un host. Para investigar conectividad, se comprueba cada capa por separado.
 
+#### 🧠 Mapa del subapartado
+
+```mermaid
+flowchart LR
+    A["Capas de una conexión"] --> B["Diagnóstico por etapas"]
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#subsubapartado-6-1-1" "Ir a Capas de una conexión"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#subsubapartado-6-1-2" "Ir a Diagnóstico por etapas"
+```
+
+<a id="subsubapartado-6-1-1"></a>
+
 #### 6.1.1. Capas de una conexión
 
 Una conexión puede fallar aunque DNS resuelva: quizá no exista ruta hacia el destino, el servicio no escuche o una regla filtre el tráfico. También puede ocurrir lo contrario: una dirección IP responde mientras falla la resolución del nombre. Separar esas observaciones acota el problema.
@@ -56,6 +67,8 @@ Una conexión puede fallar aunque DNS resuelva: quizá no exista ruta hacia el d
 | Dirección → destino | Ruta y conectividad |
 | Destino → servicio | Puerto, escucha y filtrado |
 
+<a id="subsubapartado-6-1-2"></a>
+
 #### 6.1.2. Diagnóstico por etapas
 
 La configuración de red de Ubuntu puede estar gestionada por componentes distintos según la instalación. No edites archivos de red ni reinicies servicios a ciegas en una sesión remota.
@@ -65,9 +78,11 @@ La configuración de red de Ubuntu puede estar gestionada por componentes distin
 > [!NOTE]
 > **TODO — Práctica con comandos:** distinguir en un servicio de prueba un fallo de DNS, de ruta y de puerto. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Atribuir a DNS cualquier fallo de conexión sin probar primero dirección, ruta y servicio.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Atribuir a DNS cualquier fallo de conexión sin probar primero dirección, ruta y servicio | Comprueba por separado resolución de nombre, ruta y disponibilidad del servicio. |
 
 #### 💡 Resumen
 
@@ -75,11 +90,16 @@ Separa resolución de nombres, llegada al host y disponibilidad del puerto.
 
 #### 🔗 Contenido relacionado
 
-- [servicios](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#apartado-7)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [servicios](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#apartado-7) | Un puerto solo tiene sentido junto al servicio que escucha. |
 
 #### 📚 Fuentes
 
-- [Ubuntu, introducción a la terminal](https://ubuntu.com/server/docs/tutorial/welcome-to-the-terminal/), [manual de `ip`](https://man7.org/linux/man-pages/man8/ip.8.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [Ubuntu, conceptos de red](https://ubuntu.com/server/docs/explanation/networking/networking-key-concepts/) | Relación entre dirección IP, DNS, ruta y servicio. |
+| [manual de `ip`](https://man7.org/linux/man-pages/man8/ip.8.html) | Inspección de direcciones y rutas IP. |
 
 <a id="subapartado-6-2"></a>
 
@@ -100,9 +120,11 @@ TCP establece una conexión; UDP no sigue el mismo modelo de conexión. Una apli
 > [!NOTE]
 > **TODO — Práctica con comandos:** comparar la escucha en loopback con la escucha en una interfaz de red. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Asumir que un servicio accesible en `127.0.0.1` también lo es desde otra máquina.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Asumir que un servicio accesible en `127.0.0.1` también lo es desde otra máquina | Comprueba dirección de escucha y acceso desde otro equipo de prueba. |
 
 #### 💡 Resumen
 
@@ -110,11 +132,16 @@ Dirección de escucha y reglas de red son comprobaciones distintas.
 
 #### 🔗 Contenido relacionado
 
-- [seguridad de servicios](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-10)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [seguridad de servicios](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-10) | Relaciona sockets visibles con la exposición de servicios. |
 
 #### 📚 Fuentes
 
-- [Ubuntu, puertos abiertos](https://documentation.ubuntu.com/security/security-features/network/open-ports/), [manual de `ss`](https://man7.org/linux/man-pages/man8/ss.8.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [Ubuntu, puertos abiertos](https://documentation.ubuntu.com/security/security-features/network/open-ports/) | Identificación de puertos abiertos en Ubuntu. |
+| [manual de `ss`](https://man7.org/linux/man-pages/man8/ss.8.html) | Inspección de sockets con `ss`. |
 
 <a id="subapartado-6-3"></a>
 
@@ -135,9 +162,11 @@ Una conexión real requiere identificar correctamente usuario y servidor. La aut
 > [!NOTE]
 > **TODO — Práctica con comandos:** conectar dos máquinas de prueba, verificar la clave de host y copiar un archivo comprobando el destino. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Desactivar la comprobación de claves de host para silenciar una advertencia sin investigar su causa.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Desactivar la comprobación de claves de host para silenciar una advertencia sin investigar su causa | Verifica la identidad del servidor antes de aceptar o reemplazar su clave de host. |
 
 #### 💡 Resumen
 
@@ -145,11 +174,15 @@ Confirma destino, identidad y ruta de copia.
 
 #### 🔗 Contenido relacionado
 
-- [permisos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-4)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [permisos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-4) | La sesión y la copia remotas dependen también de permisos. |
 
 #### 📚 Fuentes
 
-- [Ubuntu, servidor OpenSSH](https://ubuntu.com/server/docs/openssh-server/)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [Ubuntu, servidor OpenSSH](https://ubuntu.com/server/docs/openssh-server/) | Cliente, servidor y transferencia con OpenSSH. |
 
 ### 🛠️ Recursos previstos para el apartado
 
@@ -199,9 +232,11 @@ En un contenedor o subsistema sin `systemd` como PID 1, `systemctl` puede no fun
 > [!NOTE]
 > **TODO — Práctica con comandos:** consultar una unidad de prueba y contrastar estado actual con habilitación al arranque. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Interpretar `enabled` como prueba de que el servicio está funcionando.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Interpretar `enabled` como prueba de que el servicio está funcionando | Consulta el estado actual y la habilitación de arranque por separado. |
 
 #### 💡 Resumen
 
@@ -209,11 +244,15 @@ Distingue configuración de arranque, estado actual y resultado observado.
 
 #### 🔗 Contenido relacionado
 
-- [arranque](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-9)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [arranque](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-9) | La habilitación determina parte del comportamiento al arrancar. |
 
 #### 📚 Fuentes
 
-- [manual de `systemctl`](https://www.freedesktop.org/software/systemd/man/255/systemctl.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de `systemctl`](https://www.freedesktop.org/software/systemd/man/255/systemctl.html) | Diferencia entre estado, inicio y habilitación de unidades. |
 
 <a id="subapartado-7-2"></a>
 
@@ -234,9 +273,11 @@ Si el journal informa de un error, conserva su hora y contexto y compáralos con
 > [!NOTE]
 > **TODO — Práctica con comandos:** filtrar los mensajes de una unidad y relacionarlos con el arranque y la hora del fallo. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Reiniciar un servicio antes de leer el error y perder el contexto inmediato.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Reiniciar un servicio antes de leer el error y perder el contexto inmediato | Lee y conserva los mensajes de la ventana temporal del fallo antes de reiniciar. |
 
 #### 💡 Resumen
 
@@ -244,11 +285,15 @@ Une síntoma, estado y registro en la misma ventana temporal.
 
 #### 🔗 Contenido relacionado
 
-- [diagnóstico](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-5)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [diagnóstico](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-5) | Los registros permiten comprobar hipótesis de diagnóstico. |
 
 #### 📚 Fuentes
 
-- [manual de `journalctl`](https://www.freedesktop.org/software/systemd/man/255/journalctl.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de `journalctl`](https://www.freedesktop.org/software/systemd/man/255/journalctl.html) | Consulta y filtrado de registros del journal. |
 
 <a id="subapartado-7-3"></a>
 
@@ -269,9 +314,11 @@ En Bash interactivo se suele usar `~/.bashrc` para aliases y funciones personale
 > [!NOTE]
 > **TODO — Práctica con comandos:** crear una función temporal y comprobar qué entorno y ruta de búsqueda recibe un proceso hijo. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-#### ⚠️ Error frecuente
+#### ⚠️ Errores frecuentes
 
-- Añadir `.` a `PATH` o anteponer rutas no confiables, permitiendo ejecutar archivos inesperados.
+| Error frecuente | Cómo reconocerlo o corregirlo |
+|---|---|
+| Añadir `.` a `PATH` o anteponer rutas no confiables, permitiendo ejecutar archivos inesperados | Mantén en `PATH` directorios confiables y comprueba qué ejecutable se resolverá. |
 
 #### 💡 Resumen
 
@@ -279,11 +326,15 @@ Identifica el alcance de una variable y la ruta real del comando.
 
 #### 🔗 Contenido relacionado
 
-- [scripts](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#apartado-8)
+| Contenido | Relación con este subapartado |
+|---|---|
+| [scripts](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#apartado-8) | Los scripts reciben un entorno que puede diferir del interactivo. |
 
 #### 📚 Fuentes
 
-- [manual de Bash, entorno y archivos de inicio](https://www.gnu.org/software/bash/manual/bash.html)
+| Fuente utilizada | Qué respalda |
+|---|---|
+| [manual de Bash, entorno y archivos de inicio](https://www.gnu.org/software/bash/manual/bash.html) | Entorno, búsqueda en `PATH` y archivos de inicio de Bash. |
 
 ### 🛠️ Recursos previstos para el apartado
 
