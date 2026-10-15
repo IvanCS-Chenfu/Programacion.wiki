@@ -95,6 +95,10 @@ La ruta empieza por entender qué interpreta una orden y cómo se representan lo
 ```mermaid
 flowchart LR
     A["Sistema y distribución"] --> B["Terminal y Bash"] --> C["Orden y ayuda"] --> D["Historial revisado"]
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subapartado-1-1" "Ir al subapartado 1.1"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subapartado-1-1" "Ir al subapartado 1.1"
+    click C "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subapartado-1-2" "Ir al subapartado 1.2"
+    click D "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subapartado-1-3" "Ir al subapartado 1.3"
 ```
 
 <a id="subapartado-1-1"></a>
@@ -103,14 +107,6 @@ flowchart LR
 
 La palabra «Linux» puede referirse al kernel o, en conversación cotidiana, a un sistema completo. Aquí separaremos las piezas para saber qué hace cada una y qué hay que comprobar antes de seguir instrucciones de Ubuntu 24.04.
 
-#### 🧠 Mapa del subapartado
-
-```mermaid
-flowchart LR
-    A["Kernel y distribución"] --> B["Terminal, shell y sesión"]
-    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subsubapartado-1-1-1" "Ir a Kernel y distribución"
-    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subsubapartado-1-1-2" "Ir a Terminal, shell y sesión"
-```
 
 | Pieza | Función en esta ruta |
 |---|---|
@@ -265,6 +261,10 @@ Inspecciona contexto y efectos antes de ejecutar.
 ```mermaid
 flowchart LR
     A["Directorio actual"] --> B["Ruta"] --> C["Archivo o enlace"] --> D["Operación y verificación"]
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subapartado-2-1" "Ir al subapartado 2.1"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subapartado-2-1" "Ir al subapartado 2.1"
+    click C "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subapartado-2-3" "Ir al subapartado 2.3"
+    click D "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subapartado-2-2" "Ir al subapartado 2.2"
 ```
 
 <a id="subapartado-2-1"></a>
@@ -418,7 +418,13 @@ Nombre, contenido, enlace y metadatos no son lo mismo.
 flowchart LR
     A["Entrada"] --> B["Proceso"] --> C["Salida normal"]
     B --> D["Errores"]
-    C --> E["Filtro siguiente"]
+    C --> E["Tubería"] --> F["Búsqueda y transformación"]
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subapartado-3-1" "Ir al subapartado 3.1"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subapartado-3-1" "Ir al subapartado 3.1"
+    click C "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subapartado-3-1" "Ir al subapartado 3.1"
+    click D "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subapartado-3-1" "Ir al subapartado 3.1"
+    click E "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subapartado-3-2" "Ir al subapartado 3.2"
+    click F "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subapartado-3-3" "Ir al subapartado 3.3"
 ```
 
 <a id="subapartado-3-1"></a>
@@ -469,15 +475,6 @@ Decide por separado dónde irán datos y diagnósticos.
 ### 3.2. Tuberías
 
 `|` conecta la salida estándar de un comando con la entrada estándar del siguiente. El flujo de error no entra en la tubería salvo que se redirija de forma explícita. `tee` permite ver y guardar simultáneamente.
-
-#### 🧠 Mapa del subapartado
-
-```mermaid
-flowchart LR
-    A["Conexión de procesos"] --> B["Estado y orden de filtros"]
-    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subsubapartado-3-2-1" "Ir a Conexión de procesos"
-    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#subsubapartado-3-2-2" "Ir a Estado y orden de filtros"
-```
 
 <a id="subsubapartado-3-2-1"></a>
 

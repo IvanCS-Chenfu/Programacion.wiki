@@ -41,6 +41,11 @@ flowchart LR
     C["Fuentes APT"] --> D["Paquetes"]
     B --> E["Acceso efectivo"]
     D --> E
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#subapartado-4-1" "Ir al subapartado 4.1"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#subapartado-4-2" "Ir al subapartado 4.2"
+    click C "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#subapartado-4-3" "Ir al subapartado 4.3"
+    click D "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#subapartado-4-3" "Ir al subapartado 4.3"
+    click E "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#subapartado-4-2" "Ir al subapartado 4.2"
 ```
 
 <a id="subapartado-4-1"></a>
@@ -194,6 +199,11 @@ Consulta antes de instalar y verifica que una copia pueda leerse.
 ```mermaid
 flowchart LR
     A["Síntoma"] --> B["Proceso y estado"] --> C["Recursos"] --> D["Registros"] --> E["Hipótesis comprobada"]
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#subapartado-5-3" "Ir al subapartado 5.3"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#subapartado-5-1" "Ir al subapartado 5.1"
+    click C "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#subapartado-5-2" "Ir al subapartado 5.2"
+    click D "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#subapartado-5-3" "Ir al subapartado 5.3"
+    click E "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#subapartado-5-3" "Ir al subapartado 5.3"
 ```
 
 <a id="subapartado-5-1"></a>

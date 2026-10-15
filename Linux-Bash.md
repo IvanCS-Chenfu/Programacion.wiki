@@ -35,6 +35,10 @@ Usa lo visto sobre flujos, procesos, servicios y entorno: un script no recibe au
 ```mermaid
 flowchart LR
     A["Entrada y argumentos"] --> B["Decisiones y bucles"] --> C["Errores y limpieza"] --> D["Ejecución programada"]
+    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#subapartado-8-1" "Ir al subapartado 8.1"
+    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#subapartado-8-2" "Ir al subapartado 8.2"
+    click C "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#subapartado-8-3" "Ir al subapartado 8.3"
+    click D "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#subapartado-8-4" "Ir al subapartado 8.4"
 ```
 
 <a id="subapartado-8-1"></a>
@@ -130,15 +134,6 @@ Escoge una estructura acorde con el formato de entrada.
 ### 8.3. Errores, limpieza y depuración
 
 `set -euo pipefail` puede ayudar a detectar ciertos fallos, pero sus reglas dependen del contexto de ejecución; no sustituye a comprobar explícitamente los errores esperados. `mktemp` crea nombres temporales de forma segura y `trap` registra una acción de limpieza al salir. `bash -n` comprueba sintaxis sin ejecutar; `bash -x` traza comandos, pero puede mostrar datos sensibles.
-
-#### 🧠 Mapa del subapartado
-
-```mermaid
-flowchart LR
-    A["Fallos esperados"] --> B["Temporales, limpieza y depuración"]
-    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#subsubapartado-8-3-1" "Ir a Fallos esperados"
-    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#subsubapartado-8-3-2" "Ir a Temporales, limpieza y depuración"
-```
 
 <a id="subsubapartado-8-3-1"></a>
 
