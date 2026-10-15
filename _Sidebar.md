@@ -6,9 +6,9 @@
 
 - [Ruta completa de Linux](Linux)
 
-### 💻 Próximo tema
+### 💻 C++: lenguaje y proyectos
 
-- C++ — pendiente de desarrollo
+- [Ruta completa de C++](Cpp)
 
 ### 🌐 Volver
 
