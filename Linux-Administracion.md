@@ -1,89 +1,305 @@
-# Linux — mantenimiento y seguridad
+# 🐧 Linux — Arranque, almacenamiento y seguridad
 
-> Anterior: [Bash y automatización](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash)
+> **Referencia:** Ubuntu 24.04 LTS. Los conceptos generales se distinguen de los procedimientos específicos de Ubuntu. La edición actual desarrolla teoría; las prácticas, scripts y vídeos están planificados.
 
-## Índice de esta página
+⬅️ [Bash y automatización](Linux-Bash) · ➡️ [Trabajo Final](Linux-Trabajo-Final)
 
-1. [Arranque, almacenamiento y mantenimiento](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#9-arranque-almacenamiento-y-mantenimiento)
-2. [Seguridad y operación cotidiana](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#10-seguridad-y-operacion-cotidiana)
+## 📌 Ficha rápida
 
-<a name="9-arranque-almacenamiento-y-mantenimiento"></a>
+| Campo | Información |
+|---|---|
+| Bloque | Arranque, almacenamiento y seguridad |
+| Antes de leer | [Bash y automatización](Linux-Bash) |
+| Al terminar | Ubicar fallos de arranque y almacenamiento, diseñar restauraciones y revisar la exposición de servicios. |
+
+## 🧭 Antes de leer
+
+Relaciona estado de servicios, permisos, red y Bash antes de planear cambios del sistema.
+
+## 📑 Índice de esta hoja
+
+- [9. Arranque, almacenamiento y mantenimiento](#apartado-9)
+  - [9.1. Arranque y recuperación inicial](#subapartado-9-1)
+  - [9.2. Dispositivo, sistema de archivos y montaje](#subapartado-9-2)
+  - [9.3. Copias, restauración y actualizaciones](#subapartado-9-3)
+- [10. Seguridad y operación cotidiana](#apartado-10)
+  - [10.1. Mínimos privilegios y mantenimiento](#subapartado-10-1)
+  - [10.2. Servicios expuestos y firewall](#subapartado-10-2)
+  - [10.3. Cambios y recuperación](#subapartado-10-3)
+
+<a id="apartado-9"></a>
 
 ## 9. Arranque, almacenamiento y mantenimiento
+
+¿Qué capas intervienen al arrancar y cómo se protege el estado del sistema? Este apartado reúne **Arranque y recuperación inicial**, **Dispositivo, sistema de archivos y montaje** y **Copias, restauración y actualizaciones**.
+
+### 🧠 Mapa del apartado
+
+```mermaid
+flowchart LR
+    A["Firmware y kernel"] --> B["systemd"]
+    C["Dispositivo"] --> D["Sistema de archivos"] --> E["Montaje"]
+    E --> F["Copia y restauración"]
+```
+
+<a id="subapartado-9-1"></a>
 
 ### 9.1. Arranque y recuperación inicial
 
 El firmware inicia el proceso de arranque; después se carga el kernel y el sistema de inicio prepara servicios. En Ubuntu 24.04, `systemd` es el gestor de inicio habitual. Para investigar un arranque lento o fallido, primero se reúnen datos de la sesión actual antes de cambiar unidades.
 
+#### 9.1.1. Etapas del arranque
+
 El proceso incluye firmware, gestor de arranque, kernel y servicios de usuario, aunque sus detalles cambian entre equipos. Un problema de arranque puede ocurrir antes o después de que `systemd` esté disponible. Distinguir la etapa evita aplicar soluciones de servicios a un fallo del cargador o del sistema de archivos.
 
-> **Ejemplo previsto:** se hará en el futuro.
+#### 9.1.2. Ubicar el fallo
 
-`systemd-analyze` resume tiempos; una unidad fallida necesita su propio estado y registros para conocer la causa. En un contenedor sin `systemd` estas órdenes pueden no funcionar. **Error frecuente:** desactivar una unidad fallida sin averiguar si otra depende de ella. **En resumen:** documenta el fallo, identifica la unidad y cambia una cosa cada vez. **Relacionado:** [servicios y journal](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#7-servicios-entorno-y-configuracion-de-shell). [Fuentes: manual de `systemd-analyze`](https://www.freedesktop.org/software/systemd/man/255/systemd-analyze.html), [manual de `systemctl`](https://www.freedesktop.org/software/systemd/man/255/systemctl.html).
+`systemd-analyze` resume tiempos; una unidad fallida necesita su propio estado y registros para conocer la causa. En un contenedor sin `systemd` estas órdenes pueden no funcionar.
+
+#### 🧪 Ejemplo integrado pendiente
+
+> [!NOTE]
+> **TODO — Práctica con comandos:** observar tiempos y unidades fallidas en una máquina virtual sin modificar el arranque real. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
+
+#### ⚠️ Error frecuente
+
+- Desactivar una unidad fallida sin averiguar si otra depende de ella.
+
+#### 💡 Resumen
+
+Documenta el fallo, identifica la unidad y cambia una cosa cada vez.
+
+#### 🔗 Contenido relacionado
+
+- [servicios y journal](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#apartado-7)
+
+#### 📚 Fuentes
+
+- [manual de `systemd-analyze`](https://www.freedesktop.org/software/systemd/man/255/systemd-analyze.html), [manual de `systemctl`](https://www.freedesktop.org/software/systemd/man/255/systemctl.html)
+
+<a id="subapartado-9-2"></a>
 
 ### 9.2. Dispositivo, sistema de archivos y montaje
 
 Un disco puede contener particiones; sobre una partición u otro volumen puede haber un sistema de archivos, que se incorpora al árbol de rutas mediante un punto de montaje. `lsblk` muestra dispositivos de bloques; `findmnt` muestra montajes; `df` informa del espacio disponible en sistemas montados y `du` estima el uso de una ruta. Son vistas distintas.
 
+#### 9.2.1. Capas de almacenamiento
+
 Un punto de montaje es una ruta existente cuyo contenido visible pasa a representar otro sistema de archivos mientras el volumen esté montado. `/etc/fstab` puede definir montajes persistentes, pero un error allí puede afectar al arranque. Primero se inspecciona el identificador del volumen y se prueba el montaje de forma reversible.
 
-> **Ejemplo previsto:** se hará en el futuro.
+| Capa | Pregunta |
+|---|---|
+| Dispositivo o volumen | ¿Dónde están los bloques? |
+| Sistema de archivos | ¿Cómo se organizan archivos y metadatos? |
+| Punto de montaje | ¿En qué ruta aparece ese sistema de archivos? |
 
-Los ejemplos futuros de particionado o formateo deberán realizarse únicamente en un disco virtual desechable. **Error frecuente:** comparar directamente `du` y `df` sin considerar archivos borrados aún abiertos, reservas y metadatos. **En resumen:** identifica primero el dispositivo y el montaje, luego mide el espacio desde la vista adecuada. **Relacionado:** [árbol de archivos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#2-sistema-de-archivos-y-operaciones-con-archivos). [Fuentes: manual de GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html), [manual de `findmnt`](https://man7.org/linux/man-pages/man8/findmnt.8.html).
+#### 9.2.2. Medir y montar con criterio
+
+Los ejemplos futuros de particionado o formateo deberán realizarse únicamente en un disco virtual desechable.
+
+#### 🧪 Ejemplo integrado pendiente
+
+> [!NOTE]
+> **TODO — Práctica con comandos:** comparar dispositivo, sistema de archivos y montaje en un volumen virtual desechable. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
+
+#### ⚠️ Error frecuente
+
+- Comparar directamente `du` y `df` sin considerar archivos borrados aún abiertos, reservas y metadatos.
+
+#### 💡 Resumen
+
+Identifica primero el dispositivo y el montaje, luego mide el espacio desde la vista adecuada.
+
+#### 🔗 Contenido relacionado
+
+- [árbol de archivos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#apartado-2)
+
+#### 📚 Fuentes
+
+- [manual de GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html), [manual de `findmnt`](https://man7.org/linux/man-pages/man8/findmnt.8.html)
+
+<a id="subapartado-9-3"></a>
 
 ### 9.3. Copias, restauración y actualizaciones
 
 Una copia útil tiene alcance definido, destino separado y una prueba de restauración. `tar` crea un archivo; `sha256sum` detecta cambios posteriores en sus bytes, pero un checksum por sí solo no demuestra que los archivos puedan restaurarse. En el futuro se practicará con datos desechables.
 
+#### 9.3.1. Diseño de una copia
+
 La política de copias debe considerar frecuencia, retención, destino y tiempo aceptable para recuperar. Una copia en el mismo equipo puede ayudar ante un borrado accidental, pero no ante la pérdida del dispositivo. Las actualizaciones se planifican según el impacto del reinicio y el servicio que puedan interrumpir.
 
-> **Ejemplo previsto:** se hará en el futuro.
+#### 9.3.2. Restauración y actualizaciones
 
-Las actualizaciones de Ubuntu se consultan con `apt update` y `apt list --upgradable`; aplicar `apt upgrade` modifica paquetes y puede requerir reiniciar servicios. Lee antes la lista de cambios en un equipo importante. **Error frecuente:** mantener la copia en el mismo disco y considerarla protección frente a un fallo físico. **En resumen:** separa origen y destino y comprueba una restauración real. **Relacionado:** [APT](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#4-usuarios-permisos-y-software). [Fuentes: Ubuntu, copias con scripts](https://ubuntu.com/server/docs/reference/backups/), [Ubuntu, paquetes](https://ubuntu.com/server/docs/how-to/software/package-management/).
+Las actualizaciones de Ubuntu se consultan con `apt update` y `apt list --upgradable`; aplicar `apt upgrade` modifica paquetes y puede requerir reiniciar servicios. Lee antes la lista de cambios en un equipo importante.
 
-### Ejemplo integrado del apartado
+#### 🧪 Ejemplo integrado pendiente
 
-Se hará en el futuro.
+> [!NOTE]
+> **TODO — Práctica con comandos:** crear y restaurar una copia de archivos de prueba y comparar el resultado con el origen. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-<a name="10-seguridad-y-operacion-cotidiana"></a>
+#### ⚠️ Error frecuente
+
+- Mantener la copia en el mismo disco y considerarla protección frente a un fallo físico.
+
+#### 💡 Resumen
+
+Separa origen y destino y comprueba una restauración real.
+
+#### 🔗 Contenido relacionado
+
+- [APT](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-4)
+
+#### 📚 Fuentes
+
+- [Ubuntu, copias con scripts](https://ubuntu.com/server/docs/reference/backups/), [Ubuntu, paquetes](https://ubuntu.com/server/docs/how-to/software/package-management/)
+
+### 🛠️ Recursos previstos para el apartado
+
+> [!NOTE]
+> **TODO — Diagrama:** capas de arranque y de dispositivo a montaje para ubicar un fallo.
+>
+> **TODO — Vídeo:** restauración de un archivo de prueba desde una copia y comparación con el original.
+
+---
+
+<a id="apartado-10"></a>
 
 ## 10. Seguridad y operación cotidiana
+
+¿Cómo reducir la exposición y mantener cambios reversibles? Este apartado reúne **Mínimos privilegios y mantenimiento**, **Servicios expuestos y firewall** y **Cambios y recuperación**.
+
+### 🧠 Mapa del apartado
+
+```mermaid
+flowchart LR
+    A["Cuenta y privilegios"] --> B["Servicio y dirección"] --> C["Firewall"]
+    D["Estado inicial"] --> E["Cambio único"] --> F["Comprobación o reversión"]
+```
+
+<a id="subapartado-10-1"></a>
 
 ### 10.1. Mínimos privilegios y mantenimiento
 
 Ejecuta tareas ordinarias con una cuenta normal y reserva `sudo` para cambios que lo necesiten. Revisa permisos de archivos, grupos y servicios activos antes de ampliar el acceso. Mantener paquetes al día también forma parte del mantenimiento; Ubuntu puede incorporar correcciones de seguridad a versiones de paquete que conservan su número de versión principal.
 
+#### 10.1.1. Privilegios y acceso
+
 Reducir privilegios limita el daño de errores y de procesos comprometidos. La revisión periódica incluye cuentas que aún necesitan acceso, permisos de datos, paquetes pendientes y servicios que ya no se usan. Cualquier cambio debe tener un motivo y una forma de comprobar su efecto.
 
-> **Ejemplo previsto:** se hará en el futuro.
+#### 10.1.2. Actualizaciones y revisión
 
-La lista de paquetes actualizables depende de un índice local reciente. **Error frecuente:** juzgar la seguridad solo por la versión principal de un programa, sin revisar la revisión del paquete distribuido por Ubuntu. **En resumen:** limita permisos y examina el estado real del sistema. **Relacionado:** [usuarios y permisos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#4-usuarios-permisos-y-software). [Fuentes: Ubuntu, usuarios](https://ubuntu.com/server/docs/security-users/), [Ubuntu, gestión de paquetes](https://ubuntu.com/server/docs/how-to/software/package-management/), [Ubuntu, versiones y parches](https://documentation.ubuntu.com/security/security-features/network/version-banners/).
+La lista de paquetes actualizables depende de un índice local reciente.
+
+#### 🧪 Ejemplo integrado pendiente
+
+> [!NOTE]
+> **TODO — Práctica con comandos:** inspeccionar cuentas, permisos y paquetes pendientes sin aplicar cambios automáticos. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
+
+#### ⚠️ Error frecuente
+
+- Juzgar la seguridad solo por la versión principal de un programa, sin revisar la revisión del paquete distribuido por Ubuntu.
+
+#### 💡 Resumen
+
+Limita permisos y examina el estado real del sistema.
+
+#### 🔗 Contenido relacionado
+
+- [usuarios y permisos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-4)
+
+#### 📚 Fuentes
+
+- [Ubuntu, usuarios](https://ubuntu.com/server/docs/security-users/), [Ubuntu, gestión de paquetes](https://ubuntu.com/server/docs/how-to/software/package-management/), [Ubuntu, versiones y parches](https://documentation.ubuntu.com/security/security-features/network/version-banners/)
+
+<a id="subapartado-10-2"></a>
 
 ### 10.2. Servicios expuestos y firewall
 
 Un servicio puede escuchar solo en la interfaz local o en una dirección accesible desde la red. En Ubuntu, `ufw` ofrece una interfaz sencilla para reglas de firewall; su estado inicial puede ser inactivo. Activarlo en una sesión SSH sin permitir antes ese acceso puede cortar la conexión. Primero se inspeccionan los servicios y reglas existentes.
 
+#### 10.2.1. Superficie de exposición
+
 Un firewall filtra tráfico según reglas, pero no corrige vulnerabilidades del servicio ni sustituye una autenticación adecuada. La exposición se evalúa combinando dirección de escucha, red, reglas y comprobación desde otro host. En IPv6 también deben revisarse las reglas pertinentes si la máquina tiene conectividad IPv6.
 
-> **Ejemplo previsto:** se hará en el futuro.
+| Elemento | Comprobación |
+|---|---|
+| Servicio | ¿Sigue siendo necesario y está actualizado? |
+| Dirección de escucha | ¿Acepta solo conexiones locales o también de red? |
+| Firewall | ¿Qué tráfico se permite realmente? |
+| Cliente externo | ¿Se observa el efecto esperado desde otra máquina? |
 
-En una máquina virtual, planifica una regla y comprueba su efecto con un segundo equipo de prueba. La documentación oficial describe `ufw --dry-run` para ver reglas sin aplicarlas. **Error frecuente:** creer que cerrar un puerto en el firewall detiene el proceso que escucha, o que un servicio escuchando siempre es accesible desde fuera. **En resumen:** revisa servicio, dirección, firewall y prueba externa. **Relacionado:** [red y puertos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#6-red-y-acceso-remoto). [Fuentes: Ubuntu, firewall](https://documentation.ubuntu.com/server/how-to/security/firewalls/index.html), [Ubuntu, puertos abiertos](https://documentation.ubuntu.com/security/security-features/network/open-ports/).
+#### 10.2.2. Reglas y prueba externa
+
+En una máquina virtual, planifica una regla y comprueba su efecto con un segundo equipo de prueba. La documentación oficial describe `ufw --dry-run` para ver reglas sin aplicarlas.
+
+#### 🧪 Ejemplo integrado pendiente
+
+> [!NOTE]
+> **TODO — Práctica con comandos:** inspeccionar un servicio de prueba y comprobar desde otra máquina el efecto de una regla reversible. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
+
+#### ⚠️ Error frecuente
+
+- Creer que cerrar un puerto en el firewall detiene el proceso que escucha, o que un servicio escuchando siempre es accesible desde fuera.
+
+#### 💡 Resumen
+
+Revisa servicio, dirección, firewall y prueba externa.
+
+#### 🔗 Contenido relacionado
+
+- [red y puertos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Red-y-Servicios#apartado-6)
+
+#### 📚 Fuentes
+
+- [Ubuntu, firewall](https://documentation.ubuntu.com/server/how-to/security/firewalls/index.html), [Ubuntu, puertos abiertos](https://documentation.ubuntu.com/security/security-features/network/open-ports/)
+
+<a id="subapartado-10-3"></a>
 
 ### 10.3. Cambios y recuperación
 
 Para operar con criterio, registra estado inicial, hipótesis, cambio, prueba y forma de volver atrás. Si un servicio falla, consulta `systemctl status` y `journalctl -u`; si una conexión falla, separa DNS, ruta, puerto y autenticación. Si falta espacio, compara `df`, `du` y archivos abiertos antes de borrar datos.
 
+#### 10.3.1. Registrar el estado
+
 Un procedimiento repetible empieza por medir el estado inicial y formular una hipótesis comprobable. Después se aplica un solo cambio y se vuelve a medir. Si el resultado empeora o no responde a la hipótesis, se revierte antes de probar otra intervención.
 
-> **Ejemplo previsto:** se hará en el futuro.
+#### 10.3.2. Cambiar, medir y revertir
 
-Una nota breve de incidente puede contener: hora, síntoma, comandos de inspección, observaciones, cambio aplicado y resultado. **Error frecuente:** modificar simultáneamente permisos, firewall y configuración del servicio; después no se sabe qué resolvió el fallo. **En resumen:** cada cambio necesita una prueba observable y un plan de recuperación. **Relacionado:** [diagnóstico del sistema](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#5-procesos-y-diagnostico-del-sistema). [Fuentes: manual de `journalctl`](https://www.freedesktop.org/software/systemd/man/255/journalctl.html), [Ubuntu, firewall](https://documentation.ubuntu.com/server/how-to/security/firewalls/index.html).
+Una nota breve de incidente puede contener: hora, síntoma, comandos de inspección, observaciones, cambio aplicado y resultado.
 
-### Ejemplo integrado del apartado
+#### 🧪 Ejemplo integrado pendiente
 
-Se hará en el futuro.
+> [!NOTE]
+> **TODO — Práctica con comandos:** documentar un incidente simulado con síntoma, hipótesis, cambio y prueba de recuperación. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-## Navegación
+#### ⚠️ Error frecuente
 
-- Anterior: [Bash y automatización](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash)
-- Siguiente: [Trabajo Final](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Trabajo-Final)
+- Modificar simultáneamente permisos, firewall y configuración del servicio; después no se sabe qué resolvió el fallo.
+
+#### 💡 Resumen
+
+Cada cambio necesita una prueba observable y un plan de recuperación.
+
+#### 🔗 Contenido relacionado
+
+- [diagnóstico del sistema](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-5)
+
+#### 📚 Fuentes
+
+- [manual de `journalctl`](https://www.freedesktop.org/software/systemd/man/255/journalctl.html), [Ubuntu, firewall](https://documentation.ubuntu.com/server/how-to/security/firewalls/index.html)
+
+### 🛠️ Recursos previstos para el apartado
+
+> [!NOTE]
+> **TODO — Diagrama:** superficie de exposición desde cuenta y servicio hasta puerto y firewall.
+>
+> **TODO — Vídeo:** revisión de un servicio de prueba antes y después de un cambio reversible.
+
+---
+
+## 🧭 Navegación
+
+- ⬅️ [Bash y automatización](Linux-Bash)
+- ➡️ [Trabajo Final](Linux-Trabajo-Final)
+- 🐧 [Volver al índice maestro de Linux](Linux#indice-maestro)
+- 🏠 [Inicio de la wiki de Programación](Home)

@@ -1,52 +1,164 @@
-# Linux — Trabajo Final
+# 🐧 Linux — Trabajo Final
 
-> Anterior: [mantenimiento y seguridad](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion)
+> **Referencia:** Ubuntu 24.04 LTS. Los conceptos generales se distinguen de los procedimientos específicos de Ubuntu. La edición actual desarrolla teoría; las prácticas, scripts y vídeos están planificados.
 
-## Índice de esta página
+⬅️ [Arranque, almacenamiento y seguridad](Linux-Administracion)
 
-1. [Trabajo Final](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Trabajo-Final#11-trabajo-final)
+## 📌 Ficha rápida
 
-<a name="11-trabajo-final"></a>
+| Campo | Información |
+|---|---|
+| Bloque | Trabajo Final |
+| Antes de leer | [Arranque, almacenamiento y seguridad](Linux-Administracion) |
+| Al terminar | Definir un laboratorio reproducible con servicio, datos, copia y diagnóstico recuperable. |
+
+## 🧭 Antes de leer
+
+Este cierre integra los diez apartados anteriores. Su guía práctica y sus scripts están pendientes; aquí quedan definidos el resultado y la evidencia exigida.
+
+## 📑 Índice de esta hoja
+
+- [11. Trabajo Final](#apartado-11)
+  - [11.1. Entorno y límites](#subapartado-11-1)
+  - [11.2. Observación y automatización](#subapartado-11-2)
+  - [11.3. Fallo controlado y recuperación](#subapartado-11-3)
+
+## 🎯 Objetivo y entregable previstos
+
+El Trabajo Final preparará un entorno aislado de Ubuntu 24.04 con cuentas, datos y un servicio local de prueba. El entregable será una ficha de configuración, una copia restaurable, una comprobación periódica y un informe de diagnóstico de un fallo reversible. Su implementación y validación quedan para la fase práctica.
+
+**Conceptos integrados:** rutas, permisos, paquetes, procesos, red, servicios, registros, Bash, almacenamiento y seguridad. La elección de un servicio de prueba se concretará al preparar el laboratorio.
+
+<a id="apartado-11"></a>
 
 ## 11. Trabajo Final
 
-Este trabajo reunirá terminal, archivos, permisos, procesos, red, servicios, Bash, copias y diagnóstico en un entorno de práctica de Ubuntu 24.04. El objetivo será preparar y mantener un pequeño servicio local con datos propios, observar su estado y resolver un fallo controlado. La implementación concreta, los ejemplos y la demostración se harán en el futuro.
+¿Cómo integrar el recorrido en un entorno de práctica que se pueda comprobar y recuperar? Este apartado reúne **Entorno y límites**, **Observación y automatización** y **Fallo controlado y recuperación**.
+
+### 🧠 Mapa del apartado
+
+```mermaid
+flowchart LR
+    A["Entorno aislado"] --> B["Servicio y datos"] --> C["Observación"] --> D["Copia"] --> E["Fallo reversible"] --> F["Recuperación"]
+```
+
+<a id="subapartado-11-1"></a>
 
 ### 11.1. Entorno y límites
 
 Se usará una máquina virtual o un equipo de prueba y un directorio de datos desechables. Antes de modificar cuentas, servicios o reglas de red se registrará el estado inicial. El ejercicio distinguirá operaciones de usuario normal de las que precisan privilegios administrativos. No requerirá C++, Python ni Git/GitHub.
 
-> **Ejemplo previsto:** se hará en el futuro.
+#### 11.1.1. Límites del laboratorio
 
-**Error frecuente:** comenzar con cambios globales sin poder identificar qué datos y servicios pertenecen al ejercicio. **En resumen:** define alcance, permisos y forma de restaurar el estado inicial. **Relacionado:** [usuarios y permisos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#4-usuarios-permisos-y-software). [Fuentes: Ubuntu, usuarios](https://ubuntu.com/server/docs/security-users/), [Ubuntu, introducción a la terminal](https://ubuntu.com/server/docs/tutorial/welcome-to-the-terminal/).
+El laboratorio debe limitar las modificaciones a una máquina o volumen de prueba. Anota antes de empezar qué datos se pueden borrar, qué usuario ejecutará cada acción y cómo retirar el servicio al terminar. Una cuenta con privilegios administrativos solo se usará para operaciones que lo requieran.
+
+#### 🧪 Ejemplo integrado pendiente
+
+> [!NOTE]
+> **TODO — Práctica con comandos:** preparar una máquina virtual y registrar las cuentas, rutas y servicios que pertenecerán al ejercicio. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
+
+#### ⚠️ Error frecuente
+
+- Comenzar con cambios globales sin poder identificar qué datos y servicios pertenecen al ejercicio.
+
+#### 💡 Resumen
+
+Define alcance, permisos y forma de restaurar el estado inicial.
+
+#### 🔗 Contenido relacionado
+
+- [usuarios y permisos](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-4)
+
+#### 📚 Fuentes
+
+- [Ubuntu, usuarios](https://ubuntu.com/server/docs/security-users/), [Ubuntu, introducción a la terminal](https://ubuntu.com/server/docs/tutorial/welcome-to-the-terminal/)
+
+<a id="subapartado-11-2"></a>
 
 ### 11.2. Observación y automatización
 
 El resultado esperado incluirá una comprobación del estado del servicio, un registro comprensible y una copia de los datos del ejercicio. La automatización deberá validar entradas, distinguir éxito y fallo, limpiar temporales y usar rutas que no dependan del directorio actual. Una programación periódica solo se añadirá después de verificar la ejecución manual.
 
-> **Ejemplo previsto:** se hará en el futuro.
+#### 11.2.1. Servicio observable
 
-**Error frecuente:** considerar suficiente que el script termine sin mensaje de error; también se comprobará el archivo producido y su restauración. **En resumen:** automatizar implica verificar resultados, no solo lanzar comandos. **Relacionado:** [Bash y automatización](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#8-bash-y-automatizacion), [copias y mantenimiento](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#9-arranque-almacenamiento-y-mantenimiento). [Fuentes: manual de Bash](https://www.gnu.org/software/bash/manual/bash.html), [Ubuntu, copias con scripts](https://ubuntu.com/server/docs/reference/backups/).
+La comprobación del servicio tendrá una evidencia observable: estado, registro y respuesta local. La copia tendrá un destino definido, un resultado con fecha y una prueba de restauración. Solo entonces se decidirá la frecuencia de una ejecución programada.
+
+#### 🧪 Ejemplo integrado pendiente
+
+> [!NOTE]
+> **TODO — Práctica con comandos:** comprobar un servicio local y automatizar una copia con estado y registros verificables. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
+
+#### ⚠️ Error frecuente
+
+- Considerar suficiente que el script termine sin mensaje de error; también se comprobará el archivo producido y su restauración.
+
+#### 💡 Resumen
+
+Automatizar implica verificar resultados, no solo lanzar comandos.
+
+#### 🔗 Contenido relacionado
+
+- [Bash y automatización](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Bash#apartado-8), [copias y mantenimiento](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-9)
+
+#### 📚 Fuentes
+
+- [manual de Bash](https://www.gnu.org/software/bash/manual/bash.html), [Ubuntu, copias con scripts](https://ubuntu.com/server/docs/reference/backups/)
+
+<a id="subapartado-11-3"></a>
 
 ### 11.3. Fallo controlado y recuperación
 
 Se introducirá un fallo reversible en el servicio o sus datos dentro del entorno aislado. El lector documentará síntoma, hipótesis, herramientas de observación, cambio aplicado y comprobación final. El criterio de cierre será poder explicar qué evidencia llevó a la corrección y demostrar que el entorno volvió a funcionar.
 
-> **Ejemplo previsto:** se hará en el futuro.
+#### 11.3.1. Fallo reversible
 
-**Error frecuente:** corregir un síntoma por ensayo y error sin guardar el estado anterior. **En resumen:** la recuperación forma parte del trabajo, igual que su configuración inicial. **Relacionado:** [procesos y diagnóstico](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#5-procesos-y-diagnostico-del-sistema), [seguridad y operación](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#10-seguridad-y-operacion-cotidiana). [Fuentes: manual de `systemctl`](https://www.freedesktop.org/software/systemd/man/255/systemctl.html), [manual de `journalctl`](https://www.freedesktop.org/software/systemd/man/255/journalctl.html).
+El fallo elegido debe poder reproducirse y deshacerse dentro del laboratorio. El informe conservará síntoma, hora, hipótesis, pruebas y cambio realizado. La recuperación se demostrará con el estado del servicio y la comparación de los datos restaurados.
 
-## Criterios de revisión previstos
+#### 🧪 Ejemplo integrado pendiente
 
-- El entorno de práctica se puede identificar y restaurar.
-- Los permisos y servicios tienen una justificación.
-- La automatización produce un resultado verificable y comunica sus fallos.
-- La copia se restaura con los datos esperados.
-- El diagnóstico explica el síntoma y la evidencia de su solución.
+> [!NOTE]
+> **TODO — Práctica con comandos:** introducir un fallo controlado, reunir pruebas y demostrar la restauración de servicio y datos. Se incluirán la salida esperada, un caso de error y una comprobación del resultado.
 
-La realización y validación de estos criterios se hará en el futuro, cuando se desarrollen los ejemplos y recursos prácticos.
+#### ⚠️ Error frecuente
 
-## Navegación
+- Corregir un síntoma por ensayo y error sin guardar el estado anterior.
 
-- Anterior: [mantenimiento y seguridad](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion)
-- Volver al [índice general de Linux](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux#indice-del-tema)
+#### 💡 Resumen
+
+La recuperación forma parte del trabajo, igual que su configuración inicial.
+
+#### 🔗 Contenido relacionado
+
+- [procesos y diagnóstico](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Sistema#apartado-5), [seguridad y operación](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux-Administracion#apartado-10)
+
+#### 📚 Fuentes
+
+- [manual de `systemctl`](https://www.freedesktop.org/software/systemd/man/255/systemctl.html), [manual de `journalctl`](https://www.freedesktop.org/software/systemd/man/255/journalctl.html)
+
+### 🛠️ Recursos previstos para el apartado
+
+> [!NOTE]
+> **TODO — Diagrama:** mapa del laboratorio con servicio, datos, copia y puntos de diagnóstico.
+>
+> **TODO — Vídeo:** ciclo completo de preparación, fallo, diagnóstico y recuperación.
+
+---
+
+## ✅ Criterios de revisión del futuro trabajo
+
+| Evidencia esperada | Qué deberá demostrar |
+|---|---|
+| Inventario del laboratorio | Qué cuentas, archivos, servicios y reglas pertenecen al ejercicio |
+| Copia y restauración | Que los datos recuperados coinciden con los de prueba |
+| Automatización | Que informa de éxito y fallo y deja registros útiles |
+| Diagnóstico | Que la corrección procede de una hipótesis y una comprobación |
+| Reversión | Que el entorno vuelve al estado acordado |
+
+> [!NOTE]
+> **TODO — Código y práctica:** crear los scripts de preparación, comprobación y copia; ejecutar las pruebas de éxito y error en Ubuntu 24.04 y documentar los resultados.
+
+## 🧭 Navegación
+
+- ⬅️ [Arranque, almacenamiento y seguridad](Linux-Administracion)
+- 🐧 [Volver al índice maestro de Linux](Linux#indice-maestro)
+- 🏠 [Inicio de la wiki de Programación](Home)
