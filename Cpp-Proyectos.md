@@ -21,15 +21,25 @@ Continúa desde [C++ — Objetos, diseño y biblioteca estándar](Cpp-Objetos). 
 ## 📑 Índice de esta hoja
 
 - [8. Organización de programas y modelo del lenguaje](Cpp-Proyectos#cpp-8)
+
   - [8.1. Declaraciones, definiciones y unidades de traducción](Cpp-Proyectos#cpp-8-1)
+
   - [8.2. Preprocesador, linkage y módulos](Cpp-Proyectos#cpp-8-2)
+
   - [8.3. Excepciones, contratos y comportamiento indefinido](Cpp-Proyectos#cpp-8-3)
+
 - [9. Proyectos, construcción, depuración y pruebas](Cpp-Proyectos#cpp-9)
+
   - [9.1. Estructura del proyecto y opciones de compilación](Cpp-Proyectos#cpp-9-1)
+
   - [9.2. CMake y dependencias](Cpp-Proyectos#cpp-9-2)
+
   - [9.3. Warnings, depurador, sanitizers y pruebas](Cpp-Proyectos#cpp-9-3)
+
 - [10. Características avanzadas y aplicaciones](Cpp-Proyectos#cpp-10)
+
   - [10.1. C++20 con criterio de compatibilidad](Cpp-Proyectos#cpp-10-1)
+
   - [10.2. Bibliotecas externas y rendimiento](Cpp-Proyectos#cpp-10-2)
 
 <a name="cpp-8"></a>

@@ -19,8 +19,11 @@ Este cierre integra los diez apartados anteriores. Su guía práctica y sus scri
 ## 📑 Índice de esta hoja
 
 - [11. Trabajo Final](#apartado-11)
+
   - [11.1. Entorno y límites](#subapartado-11-1)
+
   - [11.2. Observación y automatización](#subapartado-11-2)
+
   - [11.3. Fallo controlado y recuperación](#subapartado-11-3)
 
 ## 🎯 Objetivo y entregable previstos

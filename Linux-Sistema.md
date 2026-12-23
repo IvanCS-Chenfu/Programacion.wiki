@@ -19,12 +19,19 @@ Retoma rutas y redirecciones: los permisos se aplican a archivos y los procesos 
 ## 📑 Índice de esta hoja
 
 - [4. Usuarios, permisos y software](#apartado-4)
+
   - [4.1. Identidad, grupos y privilegios](#subapartado-4-1)
+
   - [4.2. Permisos de archivos y directorios](#subapartado-4-2)
+
   - [4.3. Paquetes y archivos comprimidos](#subapartado-4-3)
+
 - [5. Procesos y diagnóstico del sistema](#apartado-5)
+
   - [5.1. Procesos, trabajos y señales](#subapartado-5-1)
+
   - [5.2. Recursos y dispositivos](#subapartado-5-2)
+
   - [5.3. Diagnóstico basado en evidencia](#subapartado-5-3)
 
 <a id="apartado-4"></a>

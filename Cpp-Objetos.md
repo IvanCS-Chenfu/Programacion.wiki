@@ -21,20 +21,39 @@ Continúa desde [C++ — Fundamentos, tipos y funciones](Cpp). El [índice maest
 ## 📑 Índice de esta hoja
 
 - [4. Referencias, punteros, colecciones y tiempo de vida](Cpp-Objetos#cpp-4)
+
   - [4.1. Referencias, punteros y nullptr](Cpp-Objetos#cpp-4-1)
+
   - [4.2. Arrays, vector, array y span](Cpp-Objetos#cpp-4-2)
+
   - [4.3. Tiempo de vida, propiedad e invalidación](Cpp-Objetos#cpp-4-3)
+
 - [5. Clases y diseño con tipos](Cpp-Objetos#cpp-5)
+
   - [5.1. Clases, invariantes y encapsulación](Cpp-Objetos#cpp-5-1)
-  - [5.2. Composición, interfaces y polimorfismo](Cpp-Objetos#cpp-5-2)
-  - [5.3. Responsabilidades y operadores](Cpp-Objetos#cpp-5-3)
+
+  - [5.2. Atributos y métodos públicos y privados](Cpp-Objetos#cpp-5-2)
+
+  - [5.3. Acceso desde otro archivo `.cpp`](Cpp-Objetos#cpp-5-3)
+
+  - [5.4. Composición, interfaces y polimorfismo](Cpp-Objetos#cpp-5-4)
+
+  - [5.5. Responsabilidades y operadores](Cpp-Objetos#cpp-5-5)
+
 - [6. Copia, movimiento y gestión de recursos](Cpp-Objetos#cpp-6)
+
   - [6.1. Semántica de valor, copia y movimiento](Cpp-Objetos#cpp-6-1)
+
   - [6.2. RAII y funciones especiales](Cpp-Objetos#cpp-6-2)
+
   - [6.3. Punteros inteligentes y seguridad ante errores](Cpp-Objetos#cpp-6-3)
+
 - [7. Biblioteca estándar y programación genérica](Cpp-Objetos#cpp-7)
+
   - [7.1. Contenedores, iteradores y algoritmos](Cpp-Objetos#cpp-7-1)
+
   - [7.2. Lambdas y ranges](Cpp-Objetos#cpp-7-2)
+
   - [7.3. Templates, deducción y concepts](Cpp-Objetos#cpp-7-3)
 
 <a name="cpp-4"></a>
@@ -164,125 +183,198 @@ Todo acceso necesita un objeto cuya vida no haya terminado.
 <a name="cpp-5"></a>
 ## 5. Clases y diseño con tipos
 
-¿Cómo hacer que las reglas del dominio queden representadas en los propios tipos?
+¿Cómo se representa una regla del dominio y qué partes de un objeto deben ser visibles desde otros archivos?
 
 ### 🧠 Mapa del apartado
 
 ```mermaid
 flowchart LR
-    A["5.1. Clases, invariantes y encapsulación"]
-    B["5.2. Composición, interfaces y polimorfismo"]
-    C["5.3. Responsabilidades y operadores"]
-    A -->|protege invariantes| C
-    B -->|reparte responsabilidades| C
-    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-Objetos#cpp-5-1" "Abrir 5.1"
-    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-Objetos#cpp-5-2" "Abrir 5.2"
-    click C "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-Objetos#cpp-5-3" "Abrir 5.3"
+    A["5.1 Clases e invariantes"] --> B["5.2 Acceso público y privado"]
+    B --> C["5.3 Uso desde otro .cpp"]
+    A --> D["5.4 Composición y polimorfismo"]
+    C --> E["5.5 Responsabilidades y operadores"]
+    D --> E
+    click A "#cpp-5-1" "Abrir 5.1"
+    click B "#cpp-5-2" "Abrir 5.2"
+    click C "#cpp-5-3" "Abrir 5.3"
+    click D "#cpp-5-4" "Abrir 5.4"
+    click E "#cpp-5-5" "Abrir 5.5"
 ```
 
 <a name="cpp-5-1"></a>
-### 5.1. Clases, invariantes y encapsulación
+### 5.1. Clases, objetos e invariantes
 
-Una clase reúne estado y operaciones que deben respetar sus invariantes. Un producto de inventario puede requerir identificador no vacío y cantidad no negativa. Si cualquier parte del programa puede escribir campos sin control, cada uso debe volver a comprobarlos. Una interfaz pequeña coloca la validación en las operaciones que crean o cambian el estado.
+Una clase reúne estado y operaciones que deben respetar invariantes. Un inventario puede exigir que el identificador de un producto no esté vacío y que la cantidad no sea negativa. El constructor establece un estado inicial válido; las operaciones públicas deben preservar las reglas del tipo. Encapsular no significa esconder datos sin motivo: permite que los consumidores usen operaciones con significado en lugar de modificar una representación interna arbitraria.
 
-Un constructor establece el estado inicial; un destructor interviene al final de la vida del objeto. Una función miembro `const` promete no modificar el estado observable del objeto por esa operación, con los matices del lenguaje. Encapsular no significa ocultar datos arbitrariamente: significa ofrecer operaciones que preserven las reglas del tipo.
+Una instancia es un objeto creado a partir de una clase. Sus atributos guardan estado y sus métodos implementan operaciones. Un destructor participa en el final de vida, especialmente si el tipo administra recursos; los detalles de propiedad se desarrollan en [6. Copia, movimiento y gestión de recursos](Cpp-Objetos#cpp-6). Una función miembro `const` no modifica el estado observable del objeto a través de `this` por esa operación.
 
-#### 🧪 Aplicación prevista
-
-**TODO — Ejemplo práctico:** Especificar qué operaciones permiten sumar o retirar existencias y qué pasa si el retiro excede la cantidad. Se desarrollará y revisará en la fase de recursos del subapartado.
+**TODO — Ejemplo integrado:** definir una clase de producto con constructor que rechace un identificador vacío y una operación que mantenga cantidad no negativa; mostrará una invariante protegida.
 
 #### ⚠️ Errores frecuentes
 
-| Error frecuente | Cómo reconocerlo o corregirlo |
+| Error | Criterio de corrección |
 |---|---|
-| Crear setters que permiten saltarse todas las invariantes. | Definir operaciones del dominio y validar los cambios en el punto donde ocurren. |
+| Exponer setters que permiten cualquier estado. | Diseñar operaciones del dominio y validar cambios donde se realizan. |
 
 #### 💡 Resumen
 
-Una clase reúne estado y operaciones que deben respetar sus invariantes.
+Una clase define un tipo; sus operaciones deben crear y preservar los estados válidos de cada objeto.
 
 #### 🔗 Contenido relacionado
 
 | Contenido | Relación |
 |---|---|
-| [6.1. Semántica de valor, copia y movimiento](Cpp-Objetos#cpp-6-1) | Una clase que posee recursos necesita semántica de vida coherente. |
+| [6.2. RAII y funciones especiales](Cpp-Objetos#cpp-6-2) | Extiende el ciclo de vida de objetos que poseen recursos. |
 
 #### 📚 Fuentes
 
-| Fuente utilizada | Concepto respaldado |
+| Fuente | Concepto respaldado |
 |---|---|
-| [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) | Orientaciones de diseño, propiedad y recursos usadas para clases, invariantes y encapsulación. |
+| [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) | Diseño de clases, invariantes y encapsulación. |
 
 <a name="cpp-5-2"></a>
-### 5.2. Composición, interfaces y polimorfismo
+### 5.2. Atributos y métodos públicos y privados
 
-Composición expresa que un objeto contiene otros con responsabilidades propias. Un inventario contiene registros de productos y movimientos; esa relación no exige herencia. Herencia pública sirve cuando un subtipo debe poder utilizarse según el contrato de su base. Una interfaz polimórfica permite elegir implementaciones en tiempo de ejecución, pero introduce contratos de vida, destrucción y coste que deben justificarse.
+Los miembros de una clase pueden ser `public`, `private` o `protected`. Un miembro `public` forma parte de la interfaz disponible a los consumidores de la clase. Un miembro `private` solo se puede nombrar desde miembros y amigos autorizados; no es accesible directamente desde una función externa. `protected` permite acceso desde clases derivadas y por eso amplía la interfaz de extensión. Los niveles se aplican hasta que aparece otro especificador de acceso.
 
-Para el primer modelo de inventario, conviene empezar por composición y funciones ordinarias. Una abstracción de almacenamiento solo se añade si existen comportamientos alternativos reales que respeten el mismo contrato. Así se evita una jerarquía creada por anticipar necesidades imaginarias.
+Un atributo privado protege detalles de representación; un método privado puede descomponer operaciones internas sin crear una API externa. La interfaz pública debe ser tan pequeña como permita el uso: cambiar un detalle privado suele afectar menos consumidores que cambiar un miembro público. El acceso no proporciona seguridad frente a memoria corrupta ni es una barrera contra código malicioso; es una regla de compilación que ayuda a expresar diseño.
 
-#### 🧪 Aplicación prevista
+```cpp
+class Contador {
+public:
+    void incrementar() { ++valor_; }
+    int valor() const { return valor_; }
 
-**TODO — Ejemplo práctico:** Dibujar `Inventario` que contiene movimientos y comparar con una interfaz de almacenamiento sustituible. Se desarrollará y revisará en la fase de recursos del subapartado.
+private:
+    int valor_ = 0;
+};
+```
+
+**TODO — Ejemplo integrado:** intentar leer y modificar `valor_` desde una función externa, comparar el error de compilación con la operación pública y explicar por qué la interfaz conserva la invariante.
 
 #### ⚠️ Errores frecuentes
 
-| Error frecuente | Cómo reconocerlo o corregirlo |
+| Error | Criterio de corrección |
 |---|---|
-| Aplicar herencia solo porque dos clases comparten algunos campos. | Preguntar si el objeto derivado cumple el contrato completo de la base. |
+| Tratar `private` como protección de seguridad en runtime. | Entenderlo como control de acceso comprobado por el compilador, no como sandbox. |
+| Hacer públicos los atributos para evitar escribir métodos. | Preguntar si el consumidor debe poder romper la invariante directamente. |
 
 #### 💡 Resumen
 
-Composición expresa que un objeto contiene otros con responsabilidades propias.
+`public` define la interfaz; `private` oculta implementación y permite proteger invariantes frente a accesos ordinarios.
 
 #### 🔗 Contenido relacionado
 
 | Contenido | Relación |
 |---|---|
-| [6.2. RAII y funciones especiales](Cpp-Objetos#cpp-6-2) | La composición deja clara la propiedad de las partes del objeto. |
+| [5.3. Acceso desde otro archivo `.cpp`](Cpp-Objetos#cpp-5-3) | Comprueba cómo los especificadores se aplican a un consumidor separado. |
 
 #### 📚 Fuentes
 
-| Fuente utilizada | Concepto respaldado |
+| Fuente | Concepto respaldado |
 |---|---|
-| [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) | Orientaciones de diseño, propiedad y recursos usadas para composición, interfaces y polimorfismo. |
+| [Borrador C++: miembros de clase](https://eel.is/c++draft/class.access) | Acceso a miembros y niveles `public`, `protected`, `private`. |
 
 <a name="cpp-5-3"></a>
-### 5.3. Responsabilidades y operadores
+### 5.3. Acceso desde otro archivo `.cpp`
 
-Cada tipo debe tener una responsabilidad que pueda describirse con una frase. Producto, movimiento e inventario pueden separar identidad, cambio y conjunto; si todos calculan el mismo saldo, habrá estados duplicados y discrepancias. Un operador sobrecargado ayuda cuando conserva una intuición estable, como comparar dos valores del mismo dominio; no es una abreviatura universal para cualquier acción.
+Separar declaración e implementación permite que un consumidor conozca la interfaz sin depender de cómo se implementa. La cabecera declara la clase y sus miembros; un archivo `.cpp` define métodos no inline, y otro `.cpp` puede incluir la cabecera y usar la clase. En varios archivos fuente, cada unidad se compila y después se enlaza. El hecho de separar archivos no cambia las reglas `public`/`private`: el compilador rechaza el acceso externo a un miembro privado antes del enlace.
 
-El diseño se revisa con escenarios: alta, consulta, retirada inválida y transferencia. Preguntar qué objeto conoce cada dato y quién decide cada regla permite repartir responsabilidades. Los tipos fuertes y las enumeraciones pueden impedir mezclar identificadores, unidades o estados por accidente.
+Una cabecera debe tener protección frente a inclusiones repetidas y evitar definiciones que generen múltiples símbolos. Los métodos definidos dentro del cuerpo de clase son implícitamente `inline` en el sentido del lenguaje; para este recorrido se usarán definiciones separadas cuando ayuden a mostrar interfaz e implementación. Los diagnósticos de acceso y los errores de enlace son categorías distintas.
 
-#### 🧪 Aplicación prevista
-
-**TODO — Ejemplo práctico:** Asignar a cada operación de inventario una clase responsable y una invariante que debe mantener. Se desarrollará y revisará en la fase de recursos del subapartado.
+**TODO — Ejemplo integrado:** repartir `Contador` entre `contador.hpp`, `contador.cpp` y `main.cpp`; compilar una llamada pública y después una lectura privada para observar el diagnóstico de compilación, no un fallo de enlace.
 
 #### ⚠️ Errores frecuentes
 
-| Error frecuente | Cómo reconocerlo o corregirlo |
+| Error | Criterio de corrección |
 |---|---|
-| Usar `operator+` para una acción con efectos laterales sorprendentes. | Preferir un método con nombre cuando el significado matemático del operador no sea claro. |
+| Suponer que dos `.cpp` comparten automáticamente los nombres definidos en uno. | Incluir declaraciones compartidas mediante una cabecera y enlazar las definiciones necesarias. |
+| Buscar un error de acceso privado durante el enlace. | Reconocer que la violación de acceso es error de compilación en el punto de uso. |
 
 #### 💡 Resumen
 
-Cada tipo debe tener una responsabilidad que pueda describirse con una frase.
+La cabecera expone la interfaz a otro archivo; el compilador aplica el acceso al consumidor antes del enlace.
 
 #### 🔗 Contenido relacionado
 
 | Contenido | Relación |
 |---|---|
-| [7.3. Templates, deducción y concepts](Cpp-Objetos#cpp-7-3) | Los contratos genéricos ayudan a separar responsabilidades de tipos. |
+| [8.1. Declaraciones, definiciones y unidades de traducción](Cpp-Proyectos#cpp-8-1) | Profundiza en cabeceras, unidades de traducción y enlace. |
+| [9.1. Estructura del proyecto y opciones de compilación](Cpp-Proyectos#cpp-9-1) | Explica cómo compilar y enlazar varios `.cpp`. |
 
 #### 📚 Fuentes
 
-| Fuente utilizada | Concepto respaldado |
+| Fuente | Concepto respaldado |
 |---|---|
-| [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) | Orientaciones de diseño, propiedad y recursos usadas para responsabilidades y operadores. |
+| [Borrador C++: clases](https://eel.is/c++draft/class) | Declaración y estructura de clases. |
+| [Borrador C++: acceso](https://eel.is/c++draft/class.access) | Restricciones de acceso comprobadas por el compilador. |
+
+<a name="cpp-5-4"></a>
+### 5.4. Composición, interfaces y polimorfismo
+
+La composición expresa que un objeto contiene otros con responsabilidades propias. Una biblioteca puede contener registros de productos y movimientos; esa relación no exige herencia. La herencia pública tiene sentido cuando un derivado puede utilizarse de forma segura bajo el contrato de su base. Una interfaz polimórfica permite escoger una implementación durante la ejecución, pero añade condiciones sobre vida, destrucción y sustitución.
+
+Para un modelo inicial conviene empezar con composición y funciones ordinarias. Una base abstracta se introduce cuando hay implementaciones alternativas reales que cumplen el mismo contrato. Una base polimórfica usada mediante puntero debe tener un destructor virtual cuando la destrucción dinámica a través de ella sea parte del uso previsto.
+
+**TODO — Ejemplo integrado:** comparar un inventario que contiene movimientos con dos almacenamientos que implementan una interfaz; decidir qué relación expresa cada caso.
+
+#### ⚠️ Errores frecuentes
+
+| Error | Criterio de corrección |
+|---|---|
+| Heredar solo porque dos clases comparten campos. | Verificar sustitución y contrato, o usar composición. |
+
+#### 💡 Resumen
+
+Composición modela «contiene»; herencia pública modela sustitución bajo un contrato.
+
+#### 🔗 Contenido relacionado
+
+| Contenido | Relación |
+|---|---|
+| [6.2. RAII y funciones especiales](Cpp-Objetos#cpp-6-2) | La composición también define quién posee cada recurso. |
+
+#### 📚 Fuentes
+
+| Fuente | Concepto respaldado |
+|---|---|
+| [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) | Composición, polimorfismo y diseño de interfaces. |
+
+<a name="cpp-5-5"></a>
+### 5.5. Responsabilidades y operadores
+
+Cada tipo debe tener una responsabilidad explicable. Producto, movimiento e inventario pueden separar identidad, cambio y conjunto; si todos mantienen el mismo saldo, aparecen estados duplicados que pueden discrepar. Los tipos fuertes y enumeraciones evitan mezclar identificadores, unidades o estados por accidente.
+
+Un operador sobrecargado ayuda si conserva una interpretación esperable, como comparar valores del mismo dominio o sumar magnitudes compatibles. Para acciones con efectos laterales o significado ambiguo, un método con nombre suele aclarar la intención. El diseño se evalúa con escenarios concretos: alta, consulta, actualización inválida y transferencia.
+
+**TODO — Ejemplo integrado:** asignar operaciones e invariantes a tipos del inventario y decidir si una operación es un operador natural o requiere un método con nombre.
+
+#### ⚠️ Errores frecuentes
+
+| Error | Criterio de corrección |
+|---|---|
+| Usar un operador para ocultar una acción sorprendente. | Preferir un nombre explícito cuando no exista una interpretación estable del operador. |
+
+#### 💡 Resumen
+
+Una buena interfaz distribuye responsabilidades y usa operadores solo cuando su significado resulta claro.
+
+#### 🔗 Contenido relacionado
+
+| Contenido | Relación |
+|---|---|
+| [7.3. Templates, deducción y concepts](Cpp-Objetos#cpp-7-3) | Los contratos genéricos deben respetar las responsabilidades de los tipos. |
+
+#### 📚 Fuentes
+
+| Fuente | Concepto respaldado |
+|---|---|
+| [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) | Responsabilidad, interfaces y sobrecarga de operadores. |
 
 ### 🛠️ Recursos previstos para el apartado
 
 > [!NOTE]
-> **TODO — Recursos de la fase práctica:** Código: modelo de inventario que mantenga invariantes con composición e interfaz clara. Imagen: responsabilidades y relaciones; herencia solo si aporta sustitución real. Vídeo: construcción de una operación y comprobación de un estado inválido. Estos materiales aún no existen y se acordarán antes de implementarlos.
+> **TODO — Código:** modelo de inventario en cabecera, implementación y consumidor `.cpp`; el consumidor llamará miembros públicos y se intentará compilar un acceso privado para comprobar el diagnóstico. **TODO — Figura:** clase, interfaz y detalles internos distribuidos entre archivos. **TODO — Vídeo:** compilar, observar el error de acceso y corregir el consumidor usando la interfaz.
 
 <a name="cpp-6"></a>
 ## 6. Copia, movimiento y gestión de recursos

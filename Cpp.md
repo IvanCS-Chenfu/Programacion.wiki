@@ -20,59 +20,121 @@ Se presupone el [recorrido de Linux](Linux), en particular terminal, archivos y 
 ## 📑 Índice maestro del tema
 
 - [1. Programación, C++ y construcción de un programa](Cpp#cpp-1)
+
   - [1.1. Problema, algoritmo y lenguaje](Cpp#cpp-1-1)
+
   - [1.2. Fuente, traducción y enlace](Cpp#cpp-1-2)
+
   - [1.3. La función main y la primera salida](Cpp#cpp-1-3)
+
 - [2. Tipos, objetos, expresiones y entrada/salida](Cpp#cpp-2)
+
   - [2.1. Valores, objetos e inicialización](Cpp#cpp-2-1)
+
   - [2.2. Tipos fundamentales, expresiones y conversiones](Cpp#cpp-2-2)
+
   - [2.3. Entrada, cadenas y enumeraciones](Cpp#cpp-2-3)
+
 - [3. Control de flujo y funciones](Cpp#cpp-3)
+
   - [3.1. Condiciones, selección y bucles](Cpp#cpp-3-1)
+
   - [3.2. Ámbito y duración de variables locales](Cpp#cpp-3-2)
+
   - [3.3. Funciones, parámetros y retorno](Cpp#cpp-3-3)
+
 - [4. Referencias, punteros, colecciones y tiempo de vida](Cpp-Objetos#cpp-4)
+
   - [4.1. Referencias, punteros y nullptr](Cpp-Objetos#cpp-4-1)
+
   - [4.2. Arrays, vector, array y span](Cpp-Objetos#cpp-4-2)
+
   - [4.3. Tiempo de vida, propiedad e invalidación](Cpp-Objetos#cpp-4-3)
+
 - [5. Clases y diseño con tipos](Cpp-Objetos#cpp-5)
+
   - [5.1. Clases, invariantes y encapsulación](Cpp-Objetos#cpp-5-1)
-  - [5.2. Composición, interfaces y polimorfismo](Cpp-Objetos#cpp-5-2)
-  - [5.3. Responsabilidades y operadores](Cpp-Objetos#cpp-5-3)
+
+  - [5.2. Atributos y métodos públicos y privados](Cpp-Objetos#cpp-5-2)
+
+  - [5.3. Acceso desde otro archivo `.cpp`](Cpp-Objetos#cpp-5-3)
+
+  - [5.4. Composición, interfaces y polimorfismo](Cpp-Objetos#cpp-5-4)
+
+  - [5.5. Responsabilidades y operadores](Cpp-Objetos#cpp-5-5)
+
 - [6. Copia, movimiento y gestión de recursos](Cpp-Objetos#cpp-6)
+
   - [6.1. Semántica de valor, copia y movimiento](Cpp-Objetos#cpp-6-1)
+
   - [6.2. RAII y funciones especiales](Cpp-Objetos#cpp-6-2)
+
   - [6.3. Punteros inteligentes y seguridad ante errores](Cpp-Objetos#cpp-6-3)
+
 - [7. Biblioteca estándar y programación genérica](Cpp-Objetos#cpp-7)
+
   - [7.1. Contenedores, iteradores y algoritmos](Cpp-Objetos#cpp-7-1)
+
   - [7.2. Lambdas y ranges](Cpp-Objetos#cpp-7-2)
+
   - [7.3. Templates, deducción y concepts](Cpp-Objetos#cpp-7-3)
+
 - [8. Organización de programas y modelo del lenguaje](Cpp-Proyectos#cpp-8)
+
   - [8.1. Declaraciones, definiciones y unidades de traducción](Cpp-Proyectos#cpp-8-1)
+
   - [8.2. Preprocesador, linkage y módulos](Cpp-Proyectos#cpp-8-2)
+
   - [8.3. Excepciones, contratos y comportamiento indefinido](Cpp-Proyectos#cpp-8-3)
+
 - [9. Proyectos, construcción, depuración y pruebas](Cpp-Proyectos#cpp-9)
+
   - [9.1. Estructura del proyecto y opciones de compilación](Cpp-Proyectos#cpp-9-1)
+
   - [9.2. CMake y dependencias](Cpp-Proyectos#cpp-9-2)
+
   - [9.3. Warnings, depurador, sanitizers y pruebas](Cpp-Proyectos#cpp-9-3)
+
 - [10. Características avanzadas y aplicaciones](Cpp-Proyectos#cpp-10)
+
   - [10.1. C++20 con criterio de compatibilidad](Cpp-Proyectos#cpp-10-1)
+
   - [10.2. Bibliotecas externas y rendimiento](Cpp-Proyectos#cpp-10-2)
+
 - [11. Concurrencia y multithreading en C++](Cpp-Paralelismo#cpp-11)
+
   - [11.1. Concurrencia, paralelismo y vida de los threads](Cpp-Paralelismo#cpp-11-1)
-  - [11.2. Datos compartidos, mutex y comunicación](Cpp-Paralelismo#cpp-11-2)
-  - [11.3. Tareas asíncronas y atomics](Cpp-Paralelismo#cpp-11-3)
+
+  - [11.2. Carreras de datos y exclusión mutua](Cpp-Paralelismo#cpp-11-2)
+
+  - [11.3. Variables de condición y semáforos](Cpp-Paralelismo#cpp-11-3)
+
+  - [11.4. Barreras y latches](Cpp-Paralelismo#cpp-11-4)
+
+  - [11.5. Tareas asíncronas, atomics y elección del mecanismo](Cpp-Paralelismo#cpp-11-5)
+
 - [12. Paralelismo con OpenMP y SIMD](Cpp-Paralelismo#cpp-12)
+
   - [12.1. Regiones paralelas, bucles y reducciones](Cpp-Paralelismo#cpp-12-1)
+
   - [12.2. SIMD y relación con multithreading](Cpp-Paralelismo#cpp-12-2)
+
   - [12.3. Coste, corrección y medición](Cpp-Paralelismo#cpp-12-3)
+
 - [13. Fundamentos de programación de GPU](Cpp-Paralelismo#cpp-13)
+
   - [13.1. Host, dispositivo y movimiento de datos](Cpp-Paralelismo#cpp-13-1)
+
   - [13.2. OpenMP target y ejecución efectiva](Cpp-Paralelismo#cpp-13-2)
+
   - [13.3. Portabilidad, límites y comparación con CPU](Cpp-Paralelismo#cpp-13-3)
+
 - [14. Trabajo Final](Cpp-Trabajo-Final#cpp-14)
+
   - [14.1. Producto, entradas y arquitectura](Cpp-Trabajo-Final#cpp-14-1)
+
   - [14.2. Corrección, construcción y pruebas](Cpp-Trabajo-Final#cpp-14-2)
+
   - [14.3. Medición y entrega crítica](Cpp-Trabajo-Final#cpp-14-3)
 
 ## 🧠 Mapa del tema

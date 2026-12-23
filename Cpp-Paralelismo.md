@@ -21,141 +21,221 @@ Continúa desde [C++ — Organización, herramientas y aplicaciones](Cpp-Proyect
 ## 📑 Índice de esta hoja
 
 - [11. Concurrencia y multithreading en C++](Cpp-Paralelismo#cpp-11)
+
   - [11.1. Concurrencia, paralelismo y vida de los threads](Cpp-Paralelismo#cpp-11-1)
-  - [11.2. Datos compartidos, mutex y comunicación](Cpp-Paralelismo#cpp-11-2)
-  - [11.3. Tareas asíncronas y atomics](Cpp-Paralelismo#cpp-11-3)
+
+  - [11.2. Carreras de datos y exclusión mutua](Cpp-Paralelismo#cpp-11-2)
+
+  - [11.3. Variables de condición y semáforos](Cpp-Paralelismo#cpp-11-3)
+
+  - [11.4. Barreras y latches](Cpp-Paralelismo#cpp-11-4)
+
+  - [11.5. Tareas asíncronas, atomics y elección del mecanismo](Cpp-Paralelismo#cpp-11-5)
+
 - [12. Paralelismo con OpenMP y SIMD](Cpp-Paralelismo#cpp-12)
+
   - [12.1. Regiones paralelas, bucles y reducciones](Cpp-Paralelismo#cpp-12-1)
+
   - [12.2. SIMD y relación con multithreading](Cpp-Paralelismo#cpp-12-2)
+
   - [12.3. Coste, corrección y medición](Cpp-Paralelismo#cpp-12-3)
+
 - [13. Fundamentos de programación de GPU](Cpp-Paralelismo#cpp-13)
+
   - [13.1. Host, dispositivo y movimiento de datos](Cpp-Paralelismo#cpp-13-1)
+
   - [13.2. OpenMP target y ejecución efectiva](Cpp-Paralelismo#cpp-13-2)
+
   - [13.3. Portabilidad, límites y comparación con CPU](Cpp-Paralelismo#cpp-13-3)
 
 <a name="cpp-11"></a>
 ## 11. Concurrencia y multithreading en C++
 
-¿Cómo coordinar tareas simultáneas sin introducir accesos conflictivos a datos?
+¿Cómo organizar tareas simultáneas, proteger estado compartido y sincronizar fases completas?
 
 ### 🧠 Mapa del apartado
 
 ```mermaid
 flowchart LR
-    A["11.1. Concurrencia, paralelismo y vida de los threads"]
-    B["11.2. Datos compartidos, mutex y comunicación"]
-    C["11.3. Tareas asíncronas y atomics"]
-    A -->|comparte datos| B
-    B -->|condiciona| C
-    C -. "requiere vida controlada" .-> A
-    click A "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-Paralelismo#cpp-11-1" "Abrir 11.1"
-    click B "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-Paralelismo#cpp-11-2" "Abrir 11.2"
-    click C "https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp-Paralelismo#cpp-11-3" "Abrir 11.3"
+    A["11.1 Concurrencia y vida"] --> B["11.2 Carreras y mutex"]
+    B --> C["11.3 Esperas, condición y semáforo"]
+    C --> D["11.4 Barreras y latches"]
+    D --> E["11.5 Tareas y atomics"]
+    A --> E
+    click A "#cpp-11-1" "Abrir 11.1"
+    click B "#cpp-11-2" "Abrir 11.2"
+    click C "#cpp-11-3" "Abrir 11.3"
+    click D "#cpp-11-4" "Abrir 11.4"
+    click E "#cpp-11-5" "Abrir 11.5"
 ```
 
 <a name="cpp-11-1"></a>
 ### 11.1. Concurrencia, paralelismo y vida de los threads
 
-Concurrencia describe tareas que progresan solapadas en el tiempo; paralelismo indica trabajo ejecutado simultáneamente en recursos distintos. Crear un thread no asegura aceleración ni un orden fijo. `std::thread` representa un hilo que debe terminarse o separarse antes de destruir un objeto aún asociable; `std::jthread` facilita la unión al destruirse y puede colaborar con una petición de parada. El contrato de vida de los objetos usados por un worker debe cubrir toda su ejecución.
+Concurrencia describe tareas cuyo progreso se solapa; paralelismo describe ejecución simultánea en recursos distintos. Crear threads no garantiza aceleración ni un orden de salida fijo. `std::thread` debe unirse o separarse antes de destruirse si sigue asociado; `std::jthread` facilita la unión automática y admite petición de parada cooperativa. Una solicitud de parada no mata el thread: el worker debe observarla y terminar según el diseño.
 
-Una aplicación de tareas necesita decidir quién produce trabajo, cuándo deja de producirlo y cómo saben los workers que pueden salir. Si un thread observa referencias a objetos locales, la función que los contiene no puede terminar mientras sigan en uso. La terminación limpia es parte del diseño, no un detalle posterior.
+Los objetos observados por un worker deben vivir hasta que el worker deje de acceder a ellos. Conviene definir quién crea tareas, cuándo deja de producir y cómo se espera su finalización. La terminación forma parte del contrato de vida del programa, igual que cerrar un recurso.
 
-#### 🧪 Aplicación prevista
-
-**TODO — Ejemplo práctico:** Dibujar productor, dos workers y el punto en que cada objeto compartido puede destruirse. Se desarrollará y revisará en la fase de recursos del subapartado.
+**TODO — Ejemplo integrado:** seguir productor, worker y objetos capturados desde creación hasta join; mostrar un cierre ordenado con petición de parada.
 
 #### ⚠️ Errores frecuentes
 
-| Error frecuente | Cómo reconocerlo o corregirlo |
+| Error | Criterio de corrección |
 |---|---|
-| Suponer que el orden de mensajes de dos threads será siempre el mismo. | Comprobar propiedades de resultado y sincronización, no una intercalación concreta. |
+| Suponer que `request_stop()` interrumpe inmediatamente cualquier operación. | Hacer que el worker consulte el token en puntos apropiados y diseñar salida cooperativa. |
 
 #### 💡 Resumen
 
-Concurrencia describe tareas que progresan solapadas en el tiempo; paralelismo indica trabajo ejecutado simultáneamente en recursos distintos.
+Concurrencia y paralelismo son conceptos distintos; la vida de threads y datos debe estar coordinada.
 
 #### 🔗 Contenido relacionado
 
 | Contenido | Relación |
 |---|---|
-| [11.2. Datos compartidos, mutex y comunicación](Cpp-Paralelismo#cpp-11-2) | El tiempo de vida de los datos compartidos se coordina entre threads. |
+| [6.2. RAII y funciones especiales](Cpp-Objetos#cpp-6-2) | El join automático de `jthread` aplica el control de vida de recursos. |
 
 #### 📚 Fuentes
 
-| Fuente utilizada | Concepto respaldado |
+| Fuente | Concepto respaldado |
 |---|---|
-| [Borrador WG21 N4861 (C++20)](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2020/n4861.pdf) | Reglas del lenguaje y la biblioteca que sustentan concurrencia, paralelismo y vida de los threads. |
+| [Borrador C++: threads](https://eel.is/c++draft/thread.threads) | Construcción, join y vida de threads. |
 
 <a name="cpp-11-2"></a>
-### 11.2. Datos compartidos, mutex y comunicación
+### 11.2. Carreras de datos y exclusión mutua
 
-Una carrera de datos aparece cuando acciones potencialmente concurrentes acceden de forma conflictiva a una ubicación, al menos una modifica y no existe la relación de orden requerida ni acceso atómico pertinente. En C++ produce comportamiento indefinido. Un `mutex` permite proteger una región crítica; un guardia de ámbito libera el bloqueo al salir. La sección protegida debe contener tanto la lectura como la actualización que forman una operación indivisible.
+Una carrera de datos aparece cuando evaluaciones potencialmente concurrentes acceden conflictivamente a una ubicación, al menos una modifica y no hay la sincronización requerida ni una operación atómica pertinente. En C++ una carrera de datos causa comportamiento indefinido. No basta con que una variable sea un entero ni con observar que un programa «funcionó» durante una ejecución.
 
-Una variable de condición permite esperar un cambio sin consumir CPU en un bucle ocupado. La espera debe comprobar un predicado, ya que puede despertar sin que el estado deseado se cumpla. Proteger datos con un mutex no implica que otra variable relacionada esté protegida: se documenta qué invariante cubre cada bloqueo y se evita mantenerlo durante trabajo que no necesita exclusión.
+Un `std::mutex` protege una región crítica; `std::lock_guard` o `std::scoped_lock` vinculan el desbloqueo a la salida del ámbito. Todas las lecturas y escrituras que participan en una misma invariante deben seguir un protocolo coherente. Mantener el bloqueo lo más acotado posible reduce contención; adquirir varios bloqueos en órdenes inconsistentes puede causar interbloqueos.
 
-#### 🧪 Aplicación prevista
-
-**TODO — Ejemplo práctico:** Razonar por qué dos workers que incrementan un contador compartido necesitan una operación sincronizada. Se desarrollará y revisará en la fase de recursos del subapartado.
+**TODO — Ejemplo integrado:** identificar una carrera en un contador compartido, proteger su operación y contrastar el resultado funcional con una ejecución instrumentada por ThreadSanitizer.
 
 #### ⚠️ Errores frecuentes
 
-| Error frecuente | Cómo reconocerlo o corregirlo |
+| Error | Criterio de corrección |
 |---|---|
-| Bloquear solo la escritura y dejar la lectura de la misma variable sin coordinación. | Proteger todas las operaciones conflictivas con el mismo protocolo de sincronización. |
+| Bloquear solo la escritura dejando una lectura conflictiva sin sincronizar. | Proteger cada operación conflictiva con el mismo protocolo. |
+| Creer que observar el resultado correcto prueba ausencia de carrera. | Usar razonamiento del modelo de memoria y herramientas como apoyo, no como prueba total. |
 
 #### 💡 Resumen
 
-Una carrera de datos aparece cuando acciones potencialmente concurrentes acceden de forma conflictiva a una ubicación, al menos una modifica y no existe la relación de orden requerida ni acceso atómico pertinente.
+Los accesos conflictivos requieren sincronización; un mutex protege una invariante si todas las rutas respetan el bloqueo.
 
 #### 🔗 Contenido relacionado
 
 | Contenido | Relación |
 |---|---|
-| [11.3. Tareas asíncronas y atomics](Cpp-Paralelismo#cpp-11-3) | Los atomics resuelven ciertos accesos compartidos con otro contrato. |
+| [11.4. Barreras y latches](Cpp-Paralelismo#cpp-11-4) | La exclusión mutua protege estado; las barreras coordinan fases de grupo. |
 
 #### 📚 Fuentes
 
-| Fuente utilizada | Concepto respaldado |
+| Fuente | Concepto respaldado |
 |---|---|
-| [Borrador C++: carreras de datos](https://eel.is/c++draft/intro.races) | Relaciones de orden y carreras de datos en datos compartidos, mutex y comunicación. |
+| [Borrador C++: carreras de datos](https://eel.is/c++draft/intro.races) | Conflicto, relación de orden y comportamiento de carreras. |
+| [Borrador C++: mutex](https://eel.is/c++draft/thread.mutex) | Exclusión mutua y operaciones de bloqueo. |
 
 <a name="cpp-11-3"></a>
-### 11.3. Tareas asíncronas y atomics
+### 11.3. Variables de condición y semáforos
 
-`std::future` representa un resultado que estará disponible más adelante; `std::async` puede organizar una tarea, pero su política de lanzamiento importa para saber si se ejecuta en otro thread o se difiere. Un atómico permite determinadas operaciones sobre un dato compartido sin carrera de datos sobre ese dato; no vuelve atómicas varias variables ni sustituye el diseño de una invariante compuesta. Los órdenes de memoria exigen una justificación precisa.
+Una variable de condición permite que un thread duerma hasta que otro notifique un posible cambio de estado. Se usa junto con un mutex y un predicado: el waiter libera el mutex mientras espera, lo recupera al despertar y vuelve a comprobar el predicado. Puede despertar sin que la condición deseada se cumpla, por lo que `wait(lock, predicado)` expresa el patrón correcto. La notificación no almacena por sí sola el estado; ese estado vive en los datos protegidos.
 
-Para un procesador de tareas pequeño se empieza por colas y bloqueo comprensibles. Si se optimiza, se mide primero el coste de contención y se preserva la corrección. ThreadSanitizer puede ayudar a detectar carreras durante ejecuciones instrumentadas, pero no demuestra que todas las intercalaciones posibles sean seguras.
+Un semáforo mantiene un contador de permisos. `acquire` espera y consume un permiso; `release` lo devuelve. Puede limitar cuántos workers acceden a una capacidad concurrente, mientras que una variable de condición suele expresar espera por un predicado sobre estado compartido. Elegir una primitiva por analogía superficial puede ocultar la invariante; conviene decidir si se cuenta disponibilidad o se espera una condición.
 
-#### 🧪 Aplicación prevista
-
-**TODO — Ejemplo práctico:** Comparar contador atómico con actualización conjunta de contador y suma que exige una invariante compartida. Se desarrollará y revisará en la fase de recursos del subapartado.
+**TODO — Ejemplo integrado:** cola productor-consumidor con predicado y una capacidad fija con semáforo; comparar qué estado representa cada herramienta.
 
 #### ⚠️ Errores frecuentes
 
-| Error frecuente | Cómo reconocerlo o corregirlo |
+| Error | Criterio de corrección |
 |---|---|
-| Usar un atómico para una variable y asumir que toda la estructura ya es segura. | Definir la operación que debe verse de forma coherente y escoger el mecanismo que la proteja. |
+| Usar `wait` sin volver a comprobar el predicado. | Esperar con el predicado bajo el mutex, considerando despertares espurios. |
+| Suponer que una notificación queda guardada como permiso. | Actualizar el estado protegido y notificar; la condición se deriva de ese estado. |
 
 #### 💡 Resumen
 
-`std::future` representa un resultado que estará disponible más adelante; `std::async` puede organizar una tarea, pero su política de lanzamiento importa para saber si se ejecuta en otro thread o se difiere.
+La condición espera un predicado de estado; el semáforo cuenta permisos disponibles.
 
 #### 🔗 Contenido relacionado
 
 | Contenido | Relación |
 |---|---|
-| [12.1. Regiones paralelas, bucles y reducciones](Cpp-Paralelismo#cpp-12-1) | OpenMP ofrece una forma distinta de repartir trabajo entre threads. |
+| [11.2. Carreras de datos y exclusión mutua](Cpp-Paralelismo#cpp-11-2) | Condiciones y semáforos coordinan estado concurrente con reglas distintas. |
 
 #### 📚 Fuentes
 
-| Fuente utilizada | Concepto respaldado |
+| Fuente | Concepto respaldado |
 |---|---|
-| [Borrador C++: carreras de datos](https://eel.is/c++draft/intro.races) | Relaciones de orden y carreras de datos en tareas asíncronas y atomics. |
+| [Borrador C++: condition_variable](https://eel.is/c++draft/thread.condition) | Espera, predicados y notificaciones. |
+| [Borrador C++: semáforos](https://eel.is/c++draft/thread.sema) | Contadores de permisos y operaciones de semáforo. |
+
+<a name="cpp-11-4"></a>
+### 11.4. Barreras y latches
+
+Un `std::barrier` coordina fases repetidas entre un conjunto esperado de participantes. Cada participante llega a la barrera; la fase avanza cuando han llegado los participantes requeridos, y los threads pueden continuar en la fase siguiente. Puede adjuntarse una completion step que se ejecuta al completar una fase. El número de participantes puede reducirse mediante `arrive_and_drop` cuando un worker deja de participar en fases futuras. El diseño debe garantizar que los participantes esperados realmente lleguen o se descuelguen.
+
+Un `std::latch` es una cuenta de llegada que solo se reduce; los threads esperan a que llegue a cero. Es apropiado para una fase única de inicialización o preparación. No se reinicia. Una barrera es reutilizable por fases; un latch es de una sola dirección. Ninguna de las dos reemplaza un mutex para proteger datos mutables entre accesos arbitrarios.
+
+**TODO — Ejemplo integrado:** tres workers calculan parciales, llegan a una barrera y continúan con el resultado de fase; contrastar con un latch de inicialización que se espera una sola vez.
+
+#### ⚠️ Errores frecuentes
+
+| Error | Criterio de corrección |
+|---|---|
+| Configurar más participantes de los que llegarán a la barrera. | Contabilizar salidas y usar `arrive_and_drop` cuando un participante abandone fases futuras. |
+| Usar una barrera para proteger cualquier actualización compartida. | Separar coordinación de fase de la exclusión mutua necesaria para estado conflictivo. |
+
+#### 💡 Resumen
+
+Una barrera coordina fases repetidas; un latch espera una única cuenta de llegadas que alcanza cero.
+
+#### 🔗 Contenido relacionado
+
+| Contenido | Relación |
+|---|---|
+| [12.1. Regiones paralelas, bucles, tareas y reducciones](Cpp-Paralelismo#cpp-12-1) | OpenMP también separa fases de trabajo mediante barreras implícitas o explícitas. |
+
+#### 📚 Fuentes
+
+| Fuente | Concepto respaldado |
+|---|---|
+| [Borrador C++: barreras](https://eel.is/c++draft/thread.barrier) | Fases, llegadas, finalización y descarte de participantes. |
+| [Borrador C++: latches](https://eel.is/c++draft/thread.latch) | Cuenta de llegada y espera de latch. |
+
+<a name="cpp-11-5"></a>
+### 11.5. Tareas asíncronas, atomics y elección del mecanismo
+
+`std::future` representa un resultado disponible posteriormente. `std::async` puede lanzar trabajo concurrente o diferirlo según la política elegida; la política debe ser explícita cuando el diseño depende del lanzamiento inmediato. Un atómico permite operaciones individuales sobre un objeto sin carrera de datos sobre ese objeto, pero no protege por sí solo una relación entre varias variables. `memory_order` controla relaciones de sincronización y no debe relajarse sin comprender qué comunicación garantiza.
+
+El mecanismo más simple que preserve la invariante suele ser el mejor punto de partida. Para un dato aislado puede bastar un atómico; para un conjunto coherente, un mutex suele expresar con mayor claridad la sección crítica. Las tareas, workers y sincronización deben seleccionarse por estructura del trabajo, ciclo de vida y medición, no por una expectativa abstracta de velocidad.
+
+**TODO — Ejemplo integrado:** comparar contador atómico con actualización conjunta de contador y suma bajo mutex; medir sin depender del orden de mensajes y documentar por qué las operaciones requieren mecanismos distintos.
+
+#### ⚠️ Errores frecuentes
+
+| Error | Criterio de corrección |
+|---|---|
+| Suponer que hacer atómico un contador vuelve segura una invariante que incluye otros datos. | Proteger conjuntamente la operación que mantiene la invariante. |
+| Asumir que `async` siempre crea un thread. | Elegir o verificar política de lanzamiento y separar asincronía de paralelismo. |
+
+#### 💡 Resumen
+
+Futures transportan resultados; atomics protegen operaciones individuales y mutexes pueden proteger invariantes compuestas.
+
+#### 🔗 Contenido relacionado
+
+| Contenido | Relación |
+|---|---|
+| [12.1. Regiones paralelas, bucles, tareas y reducciones](Cpp-Paralelismo#cpp-12-1) | OpenMP ofrece otra forma de expresar reparto y sincronización. |
+
+#### 📚 Fuentes
+
+| Fuente | Concepto respaldado |
+|---|---|
+| [Borrador C++: carreras y atomics](https://eel.is/c++draft/intro.races) | Orden de memoria, atomicidad y carreras. |
+| [Borrador C++: `std::async`](https://eel.is/c++draft/futures.async) | Políticas de lanzamiento y estado compartido de futuros. |
 
 ### 🛠️ Recursos previstos para el apartado
 
 > [!NOTE]
-> **TODO — Recursos de la fase práctica:** Código: dos workers con acceso no sincronizado analizado de forma controlada y versión corregida; probar resultados sin depender del orden de salida. Imagen: línea temporal de accesos y región crítica. Vídeo: inspección de threads y espera en GDB. Estos materiales aún no existen y se acordarán antes de implementarlos.
+> **TODO — Código:** procesador con workers, condición, mutex, semáforo y una barrera de fase; incluir carrera controlada y versión corregida. **TODO — Imagen:** línea temporal que contraste exclusión mutua, espera por predicado y sincronización de fase. **TODO — Vídeo:** depurar una espera incompleta y observar la fase que libera la barrera.
 
 <a name="cpp-12"></a>
 ## 12. Paralelismo con OpenMP y SIMD

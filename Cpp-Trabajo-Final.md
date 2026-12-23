@@ -20,8 +20,11 @@ Continúa desde [C++ — Concurrencia, OpenMP y GPU](Cpp-Paralelismo). El [índi
 ## 📑 Índice de esta hoja
 
 - [14. Trabajo Final](Cpp-Trabajo-Final#cpp-14)
+
   - [14.1. Producto, entradas y arquitectura](Cpp-Trabajo-Final#cpp-14-1)
+
   - [14.2. Corrección, construcción y pruebas](Cpp-Trabajo-Final#cpp-14-2)
+
   - [14.3. Medición y entrega crítica](Cpp-Trabajo-Final#cpp-14-3)
 
 ## 🎯 Entregable y criterio de revisión

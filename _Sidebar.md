@@ -2,14 +2,15 @@
 
 - [Portal de Programación](Home)
 
-### 🐧 Linux: fundamentos y sistema
+### 🐧 Sistemas
 
-- [Ruta completa de Linux](Linux)
+- [Linux: fundamentos y operación](Linux)
 
-### 💻 C++: lenguaje y proyectos
+### 💻 Lenguajes de programación
 
-- [Ruta completa de C++](Cpp)
+- [C++: lenguaje y proyectos](Cpp)
+- [Python: lenguaje y herramientas](Python)
 
 ### 🌐 Volver
 
-- [Wiki principal del ecosistema](https://github.com/IvanCS-Chenfu/IvanCS-Chenfu/wiki)
+- [Wiki principal](https://github.com/IvanCS-Chenfu/IvanCS-Chenfu/wiki)

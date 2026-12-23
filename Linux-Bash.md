@@ -19,9 +19,13 @@ Usa lo visto sobre flujos, procesos, servicios y entorno: un script no recibe au
 ## 📑 Índice de esta hoja
 
 - [8. Bash y automatización](#apartado-8)
+
   - [8.1. Scripts, argumentos y comillas](#subapartado-8-1)
+
   - [8.2. Condiciones, bucles y funciones](#subapartado-8-2)
+
   - [8.3. Errores, limpieza y depuración](#subapartado-8-3)
+
   - [8.4. Ejecución programada](#subapartado-8-4)
 
 <a id="apartado-8"></a>

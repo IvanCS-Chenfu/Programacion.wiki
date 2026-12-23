@@ -20,49 +20,93 @@ Una máquina virtual o un equipo de prueba permitirá practicar más adelante si
 ## 📑 Índice maestro del tema
 
 - [1. Linux, terminal y comandos](Linux#apartado-1)
+
   - [1.1. Sistema, distribución, terminal y shell](Linux#subapartado-1-1)
+
   - [1.2. Forma de un comando y ayuda](Linux#subapartado-1-2)
+
   - [1.3. Historial y práctica segura](Linux#subapartado-1-3)
+
 - [2. Sistema de archivos y operaciones con archivos](Linux#apartado-2)
+
   - [2.1. Árbol y rutas](Linux#subapartado-2-1)
+
   - [2.2. Crear, leer, mover y borrar](Linux#subapartado-2-2)
+
   - [2.3. Patrones, enlaces y metadatos](Linux#subapartado-2-3)
+
 - [3. Flujos de datos y procesamiento de texto](Linux#apartado-3)
+
   - [3.1. Tres flujos y redirecciones](Linux#subapartado-3-1)
+
   - [3.2. Tuberías](Linux#subapartado-3-2)
+
   - [3.3. Búsqueda y transformación](Linux#subapartado-3-3)
+
 - [4. Usuarios, permisos y software](Linux-Sistema#apartado-4)
+
   - [4.1. Identidad, grupos y privilegios](Linux-Sistema#subapartado-4-1)
+
   - [4.2. Permisos de archivos y directorios](Linux-Sistema#subapartado-4-2)
+
   - [4.3. Paquetes y archivos comprimidos](Linux-Sistema#subapartado-4-3)
+
 - [5. Procesos y diagnóstico del sistema](Linux-Sistema#apartado-5)
+
   - [5.1. Procesos, trabajos y señales](Linux-Sistema#subapartado-5-1)
+
   - [5.2. Recursos y dispositivos](Linux-Sistema#subapartado-5-2)
+
   - [5.3. Diagnóstico basado en evidencia](Linux-Sistema#subapartado-5-3)
+
 - [6. Red y acceso remoto](Linux-Red-y-Servicios#apartado-6)
+
   - [6.1. Dirección, ruta, DNS y puerto](Linux-Red-y-Servicios#subapartado-6-1)
+
   - [6.2. Conexiones y puertos locales](Linux-Red-y-Servicios#subapartado-6-2)
+
   - [6.3. SSH y transferencia](Linux-Red-y-Servicios#subapartado-6-3)
+
 - [7. Servicios, entorno y configuración de shell](Linux-Red-y-Servicios#apartado-7)
+
   - [7.1. Unidades y estado de servicios](Linux-Red-y-Servicios#subapartado-7-1)
+
   - [7.2. Registros con `journalctl`](Linux-Red-y-Servicios#subapartado-7-2)
+
   - [7.3. Variables, `PATH` y archivos de inicio](Linux-Red-y-Servicios#subapartado-7-3)
+
 - [8. Bash y automatización](Linux-Bash#apartado-8)
+
   - [8.1. Scripts, argumentos y comillas](Linux-Bash#subapartado-8-1)
+
   - [8.2. Condiciones, bucles y funciones](Linux-Bash#subapartado-8-2)
+
   - [8.3. Errores, limpieza y depuración](Linux-Bash#subapartado-8-3)
+
   - [8.4. Ejecución programada](Linux-Bash#subapartado-8-4)
+
 - [9. Arranque, almacenamiento y mantenimiento](Linux-Administracion#apartado-9)
+
   - [9.1. Arranque y recuperación inicial](Linux-Administracion#subapartado-9-1)
+
   - [9.2. Dispositivo, sistema de archivos y montaje](Linux-Administracion#subapartado-9-2)
+
   - [9.3. Copias, restauración y actualizaciones](Linux-Administracion#subapartado-9-3)
+
 - [10. Seguridad y operación cotidiana](Linux-Administracion#apartado-10)
+
   - [10.1. Mínimos privilegios y mantenimiento](Linux-Administracion#subapartado-10-1)
+
   - [10.2. Servicios expuestos y firewall](Linux-Administracion#subapartado-10-2)
+
   - [10.3. Cambios y recuperación](Linux-Administracion#subapartado-10-3)
+
 - [11. Trabajo Final](Linux-Trabajo-Final#apartado-11)
+
   - [11.1. Entorno y límites](Linux-Trabajo-Final#subapartado-11-1)
+
   - [11.2. Observación y automatización](Linux-Trabajo-Final#subapartado-11-2)
+
   - [11.3. Fallo controlado y recuperación](Linux-Trabajo-Final#subapartado-11-3)
 
 ## 🧠 Mapa del tema

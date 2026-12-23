@@ -19,12 +19,19 @@ Relaciona estado de servicios, permisos, red y Bash antes de planear cambios del
 ## 📑 Índice de esta hoja
 
 - [9. Arranque, almacenamiento y mantenimiento](#apartado-9)
+
   - [9.1. Arranque y recuperación inicial](#subapartado-9-1)
+
   - [9.2. Dispositivo, sistema de archivos y montaje](#subapartado-9-2)
+
   - [9.3. Copias, restauración y actualizaciones](#subapartado-9-3)
+
 - [10. Seguridad y operación cotidiana](#apartado-10)
+
   - [10.1. Mínimos privilegios y mantenimiento](#subapartado-10-1)
+
   - [10.2. Servicios expuestos y firewall](#subapartado-10-2)
+
   - [10.3. Cambios y recuperación](#subapartado-10-3)
 
 <a id="apartado-9"></a>

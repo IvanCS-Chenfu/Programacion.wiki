@@ -19,12 +19,19 @@ Necesitarás reconocer procesos, usuarios y permisos. Una sesión remota y una u
 ## 📑 Índice de esta hoja
 
 - [6. Red y acceso remoto](#apartado-6)
+
   - [6.1. Dirección, ruta, DNS y puerto](#subapartado-6-1)
+
   - [6.2. Conexiones y puertos locales](#subapartado-6-2)
+
   - [6.3. SSH y transferencia](#subapartado-6-3)
+
 - [7. Servicios, entorno y configuración de shell](#apartado-7)
+
   - [7.1. Unidades y estado de servicios](#subapartado-7-1)
+
   - [7.2. Registros con `journalctl`](#subapartado-7-2)
+
   - [7.3. Variables, `PATH` y archivos de inicio](#subapartado-7-3)
 
 <a id="apartado-6"></a>
